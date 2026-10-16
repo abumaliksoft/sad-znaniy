@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Прототип детского приложения по основам ислама: сад-прогресс, режим «Я слушаю» и пять игр.">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Сад знаний</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Nunito:wght@400;600;700;800&family=Amiri:wght@700&display=swap">
+<style>
+/* Layout: a phone-sized app on a tiled "zellige" desk; the app's home is a chahar-bagh garden whose beds are the lessons. Single bright look by choice. */
+:root {
+  color-scheme: light;
+  --desk: #D9E8E4;
+  --sky: #EEF6F3;
+  --paper: #FFFDF8;
+  --ink: #1F2F3A;
+  --muted: #5B6E7B;
+  --line: #D3E2DE;
+  --lapis: #2C5BA8;
+  --lapis-tint: #E3ECF9;
+  --leaf: #3D8B57;
+  --leaf-tint: #E2F2E6;
+  --saffron: #EFA437;
+  --saffron-tint: #FCEFD8;
+  --pome: #C9473F;
+  --pome-tint: #F8E3E0;
+  --water: #8FCFE0;
+  --soil: #C2915F;
+  --f-display: "Comfortaa", "Nunito", "Trebuchet MS", sans-serif;
+  --f-body: "Nunito", "Segoe UI", system-ui, sans-serif;
+  --f-arabic: "Amiri", "Traditional Arabic", "Noto Naskh Arabic", serif;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--desk); color: var(--ink); }
+body {
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px;
+  background-image: var(--pattern);
+}
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--saffron); outline-offset: 2px; }
+
+.stage {
+  display: flex; gap: 40px; justify-content: center; align-items: flex-start;
+  max-width: 1040px; margin: 0 auto;
+}
+.phone {
+  width: 390px; height: 800px; max-height: calc(100dvh - 48px); min-height: 640px;
+  flex: none;
+  background: var(--sky);
+  border: 10px solid var(--ink);
+  border-radius: 44px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px -30px rgba(31,47,58,.45);
+}
+#app { height: 100%; display: flex; flex-direction: column; }
+.notes { max-width: 420px; min-width: 0; padding-top: 8px; }
+.notes .eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--lapis); font-weight: 800; margin: 0 0 6px; }
+.notes h1 { font-family: var(--f-display); font-size: 34px; margin: 0 0 12px; text-wrap: balance; }
+.notes h3 { font-family: var(--f-display); font-size: 17px; margin: 22px 0 8px; }
+.notes p, .notes li { color: var(--ink); }
+.notes ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.notes .src { color: var(--muted); font-size: 14px; }
+
+@media (max-width: 860px) {
+  .stage { flex-direction: column; align-items: stretch; gap: 28px; }
+  .phone { width: 100%; height: auto; max-height: none; min-height: 0; border-width: 0; border-radius: 24px; }
+  #app { height: auto; }
+  .notes { max-width: none; }
+}
+
+/* ---------- app chrome ---------- */
+.bar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 16px 12px;
+  background: var(--paper);
+  position: relative;
+}
+.bar::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 8px;
+  background-image: var(--band); background-size: 16px 8px;
+}
+.bar-title { flex: 1; min-width: 0; font-family: var(--f-display); font-weight: 700; font-size: 18px; }
+.icon-btn {
+  width: 44px; height: 44px; flex: none; border-radius: 14px; border: 2px solid var(--line);
+  background: var(--paper); display: grid; place-items: center; cursor: pointer;
+}
+.icon-btn[aria-pressed="false"] { opacity: .55; }
+.icon-btn svg { width: 24px; height: 24px; }
+.body { flex: 1; overflow: auto; padding: 24px 16px 28px; display: flex; flex-direction: column; gap: 16px; }
+@media (max-width: 860px) { .body { overflow: visible; } }
+
+.btn {
+  min-height: 56px; border-radius: 18px; border: 0; cursor: pointer; padding: 0 22px;
+  font-family: var(--f-display); font-weight: 700; font-size: 17px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+}
+.btn.primary { background: var(--lapis); color: #fff; box-shadow: 0 4px 0 #1E4482; }
+.btn.primary:active { transform: translateY(3px); box-shadow: 0 1px 0 #1E4482; }
+.btn.ghost { background: var(--paper); color: var(--lapis); border: 2px solid var(--line); }
+.btn.block { width: 100%; }
+.row { display: flex; gap: 12px; }
+.row > * { flex: 1; }
+.fine { font-size: 13px; color: var(--muted); margin: 0; text-align: center; }
+.h2 { font-family: var(--f-display); font-size: 18px; margin: 4px 0 0; }
+
+/* ---------- start ---------- */
+.start-hero { background: var(--lapis); color: #fff; padding: 28px 20px 26px; text-align: center; position: relative; overflow: hidden; }
+.start-hero::before { content: ""; position: absolute; inset: 0; background-image: var(--pattern-light); opacity: .9; }
+.start-hero > * { position: relative; }
+.start-hero h1 { font-family: var(--f-display); font-size: 30px; margin: 8px 0 4px; }
+.start-hero p { margin: 0; opacity: .9; }
+.mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mode {
+  border: 3px solid var(--line); background: var(--paper); border-radius: 22px; padding: 16px 12px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; text-align: center;
+}
+.mode svg { width: 64px; height: 64px; }
+.mode b { font-family: var(--f-display); font-size: 16px; }
+.mode small { color: var(--muted); font-size: 13px; line-height: 1.3; }
+.mode[aria-pressed="true"] { border-color: var(--lapis); background: var(--lapis-tint); }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip {
+  border: 2px solid var(--line); background: var(--paper); border-radius: 999px; padding: 10px 16px;
+  font-weight: 700; cursor: pointer; min-height: 44px;
+}
+.chip[aria-pressed="true"] { border-color: var(--lapis); background: var(--lapis); color: #fff; }
+
+/* ---------- garden ---------- */
+.garden-head { display: flex; align-items: center; gap: 12px; background: var(--paper); border-radius: 20px; padding: 14px 16px; border: 2px solid var(--line); }
+.garden-head .txt { flex: 1; min-width: 0; }
+.garden-head b { font-family: var(--f-display); font-size: 17px; display: block; }
+.garden-head span { color: var(--muted); font-size: 14px; }
+.star-total { font-family: var(--f-display); font-weight: 700; color: #9A6110; background: var(--saffron-tint); border-radius: 999px; padding: 6px 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.garden { position: relative; display: grid; grid-template-columns: 1fr 1fr; column-gap: 26px; row-gap: 14px; padding-top: 4px; }
+.garden::before { content: ""; position: absolute; top: 56px; bottom: 0; left: 50%; width: 12px; margin-left: -6px; border-radius: 6px; background: var(--water); opacity: .8; }
+.fountain { grid-column: 1 / -1; display: flex; justify-content: center; position: relative; }
+.fountain svg { width: 120px; height: 56px; }
+.plot {
+  position: relative; background: var(--paper); border: 2px solid var(--line); border-radius: 20px;
+  padding: 10px 10px 12px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  cursor: pointer; text-align: center; min-width: 0;
+}
+.plot:hover { border-color: var(--lapis); }
+.plot .t, .plot .s { display: block; }
+.plot .t { font-family: var(--f-display); font-weight: 700; font-size: 15px; line-height: 1.2; }
+.plot .s { font-size: 12.5px; color: var(--muted); line-height: 1.25; }
+.plot .stars { margin-top: 4px; }
+.plot.locked { cursor: default; background: transparent; border-style: dashed; color: var(--muted); }
+.plot.locked:hover { border-color: var(--line); }
+.stars { display: inline-flex; gap: 2px; }
+.stars svg { width: 18px; height: 18px; }
+
+/* ---------- games ---------- */
+.dots { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.dots i.done { background: var(--leaf); }
+.dots i.cur { background: var(--lapis); transform: scale(1.3); }
+.prompt { background: var(--paper); border-radius: 22px; border: 2px solid var(--line); padding: 16px; display: flex; gap: 14px; align-items: center; }
+.prompt p { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.35; flex: 1; min-width: 0; text-wrap: balance; }
+.say {
+  width: 56px; height: 56px; flex: none; border-radius: 50%; border: 0; cursor: pointer;
+  background: var(--saffron); display: grid; place-items: center; box-shadow: 0 3px 0 #C47F17;
+}
+.say svg { width: 28px; height: 28px; }
+.say[disabled] { opacity: .35; cursor: default; }
+.opts { display: grid; gap: 10px; }
+.opt {
+  display: flex; align-items: center; gap: 14px; text-align: left;
+  padding: 14px 16px; min-height: 64px; border-radius: 18px; border: 2px solid var(--line); background: var(--paper);
+  font-size: 17px; font-weight: 700; cursor: pointer;
+}
+.opt svg { width: 30px; height: 30px; flex: none; }
+.opt span { min-width: 0; }
+.opt.sel { border-color: var(--lapis); background: var(--lapis-tint); }
+.opt.ok { border-color: var(--leaf); background: var(--leaf-tint); }
+.opt.bad { border-color: var(--pome); background: var(--pome-tint); opacity: .6; cursor: default; }
+.opt[disabled] { cursor: default; }
+.hint { margin: 0; text-align: center; color: var(--muted); font-size: 14px; }
+.feedback { border-radius: 18px; background: var(--leaf-tint); border: 2px solid var(--leaf); padding: 14px 16px; }
+.feedback b { font-family: var(--f-display); color: var(--leaf); font-size: 17px; }
+.feedback p { margin: 4px 0 0; }
+.shake { animation: shake .4s; }
+@keyframes shake { 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+
+.sura-card { background: var(--paper); border-radius: 24px; border: 2px solid var(--line); padding: 20px 16px; text-align: center; }
+.sura-card .ar { font-family: var(--f-arabic); font-size: 40px; line-height: 1.3; color: var(--lapis); direction: rtl; }
+.sura-card .ru { font-family: var(--f-display); font-weight: 700; font-size: 20px; }
+.sura-card .meta { color: var(--muted); font-size: 14px; }
+.baskets { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.basket {
+  border: 3px solid var(--line); background: var(--paper); border-radius: 22px; padding: 12px 8px 14px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.basket svg { width: 84px; height: 84px; }
+.basket b { font-family: var(--f-display); font-size: 17px; }
+.basket .cnt { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.basket.sel { border-color: var(--lapis); background: var(--lapis-tint); }
+.flash-ok { animation: pop .5s; }
+@keyframes pop { 0% { transform: scale(.94); } 60% { transform: scale(1.03); } 100% { transform: scale(1); } }
+
+.keybox { background: var(--paper); border-radius: 22px; border: 2px solid var(--line); padding: 12px 10px; }
+.keybox svg { width: 100%; height: auto; display: block; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; justify-content: center; }
+.legend span { font-size: 12.5px; background: var(--saffron-tint); color: #8A560C; border-radius: 999px; padding: 3px 10px; font-weight: 700; }
+.chipgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.kchip {
+  min-height: 56px; border-radius: 16px; border: 2px solid var(--line); background: var(--paper);
+  font-weight: 800; font-size: 15.5px; cursor: pointer; padding: 8px 10px; line-height: 1.2;
+}
+.kchip.sel { border-color: var(--lapis); background: var(--lapis-tint); }
+.kchip.ok { border-color: var(--leaf); background: var(--leaf-tint); color: var(--leaf); cursor: default; }
+.kchip.bad { border-color: var(--pome); background: var(--pome-tint); color: var(--pome); opacity: .65; cursor: default; }
+
+.seq { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.seq li { display: flex; gap: 10px; align-items: center; background: var(--leaf-tint); border-radius: 14px; padding: 8px 12px; font-weight: 700; font-size: 15px; }
+.seq li.empty { background: transparent; border: 2px dashed var(--line); color: var(--muted); font-weight: 600; }
+.num { width: 28px; height: 28px; border-radius: 50%; background: var(--leaf); color: #fff; display: grid; place-items: center; font-size: 14px; flex: none; font-variant-numeric: tabular-nums; }
+.seq li.empty .num { background: var(--line); color: var(--muted); }
+.cards { display: grid; gap: 10px; }
+.scard { display: flex; align-items: center; gap: 12px; text-align: left; padding: 12px 14px; min-height: 58px; border-radius: 16px; border: 2px solid var(--line); background: var(--paper); font-weight: 700; font-size: 15.5px; cursor: pointer; }
+.scard svg { width: 34px; height: 34px; flex: none; }
+.scard.sel { border-color: var(--lapis); background: var(--lapis-tint); }
+
+/* ---------- result ---------- */
+.result { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.result h2 { font-family: var(--f-display); font-size: 24px; margin: 0; text-wrap: balance; }
+.result p { margin: 0; color: var(--muted); max-width: 30ch; }
+.result .stars svg { width: 40px; height: 40px; }
+.grow { animation: grow 1.1s cubic-bezier(.2,.9,.3,1.2) both; transform-origin: 50% 92%; }
+@keyframes grow { from { transform: scale(.55); opacity: .4; } to { transform: scale(1); opacity: 1; } }
+.door .leaf-l { transform-origin: 24px 0; animation: openL 1.4s .2s ease-in-out both; }
+.door .leaf-r { transform-origin: 136px 0; animation: openR 1.4s .2s ease-in-out both; }
+@keyframes openL { to { transform: scaleX(.12); } }
+@keyframes openR { to { transform: scaleX(.12); } }
+
+/* ---------- parent ---------- */
+.panel { background: var(--paper); border: 2px solid var(--line); border-radius: 20px; padding: 14px 16px; display: grid; gap: 10px; }
+.panel h3 { font-family: var(--f-display); font-size: 16px; margin: 0; }
+.stat { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+.stat:first-of-type { border-top: 0; }
+.stat .n { font-weight: 800; }
+.stat .m { grid-column: 1 / -1; font-size: 13.5px; color: var(--muted); }
+.seg { display: flex; gap: 6px; flex-wrap: wrap; }
+.danger { color: var(--pome); border-color: var(--pome-tint); }
+.confirm { background: var(--pome-tint); border-radius: 14px; padding: 12px; display: grid; gap: 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+
+</head>
+<body>
+<div class="stage">
+  <div class="phone" aria-label="Прототип приложения">
+    <div id="app"></div>
+  </div>
+  <aside class="notes">
+    <p class="eyebrow">Прототип</p>
+    <h1>Сад знаний</h1>
+    <p>Игровое приложение по основам ислама для детей. Материал взят из «Разъяснения „Важных уроков“» шейха Ибн База с комментарием шейха Хейсама Сархана.</p>
+    <h3>Что попробовать</h3>
+    <ul>
+      <li>Режим «Я слушаю»: каждое задание озвучено. Нажал один раз, и вариант прозвучал. Нажал ещё раз, и он выбран.</li>
+      <li>Пять игр: суры (Мекка или Медина), ключ от Рая, вопрос-ответ, порядок омовения, что сказать.</li>
+      <li>После игры растение на своей грядке подрастает. Три звезды дают дерево с плодами.</li>
+      <li>Раздел для родителей за шестерёнкой: успехи, частые ошибки, режим и возраст.</li>
+    </ul>
+    <h3>Правила оформления</h3>
+    <ul>
+      <li>Нет изображений живых существ: только растения, вода, геометрия и здания.</li>
+      <li>Нет музыки: отклик голосом и цветом.</li>
+      <li>За ошибку не наказываем: ребёнок пробует ещё раз, звёзд становится меньше.</li>
+    </ul>
+    <h3>Ограничения прототипа</h3>
+    <ul>
+      <li>Озвучка идёт через синтез речи браузера. Арабские фразы он читает плохо, в приложении будет запись чтеца.</li>
+      <li>Ответы взяты из текста пособия и требуют проверки преподавателем.</li>
+      <li>Прогресс хранится только в этом браузере.</li>
+    </ul>
+    <p class="src">Рабочее название «Сад знаний» можно заменить.</p>
+  </aside>
+</div>
+
+<script>
+(function () {
+  // ---------- decorative tiles ----------
+  const tile = (stroke, op) => `<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'><g fill='none' stroke='${stroke}' stroke-opacity='${op}' stroke-width='1.2'><rect x='16' y='16' width='24' height='24'/><rect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/><path d='M0 0L16 16M56 0L40 16M0 56L16 40M56 56L40 40'/></g></svg>`;
+  const band = `<svg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8'><path d='M0 0 L8 8 L16 0Z' fill='#EFA437'/></svg>`;
+  const root = document.documentElement.style;
+  root.setProperty('--pattern', `url("data:image/svg+xml,${encodeURIComponent(tile('#2C5BA8', .16))}")`);
+  root.setProperty('--pattern-light', `url("data:image/svg+xml,${encodeURIComponent(tile('#FFFFFF', .22))}")`);
+  root.setProperty('--band', `url("data:image/svg+xml,${encodeURIComponent(band)}")`);
+
+  // ---------- content (from «Разъяснение „Важных уроков“») ----------
+  const SURAS = [
+    { ru: 'Аз-Залзала', tr: 'Сотрясение', ar: 'الزلزلة', p: 'medina' },
+    { ru: 'Аль-Адият', tr: 'Скачущие', ar: 'العاديات', p: 'mecca' },
+    { ru: 'Аль-Кариа', tr: 'Великое бедствие', ar: 'القارعة', p: 'mecca' },
+    { ru: 'Ат-Такасур', tr: 'Страсть к приумножению', ar: 'التكاثر', p: 'mecca' },
+    { ru: 'Аль-Аср', tr: 'Предвечернее время', ar: 'العصر', p: 'mecca' },
+    { ru: 'Аль-Хумаза', tr: 'Хулитель', ar: 'الهمزة', p: 'mecca' },
+    { ru: 'Аль-Филь', tr: 'Слон', ar: 'الفيل', p: 'mecca' },
+    { ru: 'Курайш', tr: 'Курайшиты', ar: 'قريش', p: 'mecca' },
+    { ru: 'Аль-Маун', tr: 'Мелочь', ar: 'الماعون', p: 'mecca' },
+    { ru: 'Аль-Каусар', tr: 'Изобилие', ar: 'الكوثر', p: 'mecca' },
+    { ru: 'Аль-Кафирун', tr: 'Неверующие', ar: 'الكافرون', p: 'mecca' },
+    { ru: 'Ан-Наср', tr: 'Помощь', ar: 'النصر', p: 'medina' },
+    { ru: 'Аль-Масад', tr: 'Пальмовые волокна', ar: 'المسد', p: 'mecca' },
+    { ru: 'Аль-Ихлас', tr: 'Очищение веры', ar: 'الإخلاص', p: 'mecca' },
+    { ru: 'Аль-Фаляк', tr: 'Рассвет', ar: 'الفلق', p: 'mecca' },
+    { ru: 'Ан-Нас', tr: 'Люди', ar: 'الناس', p: 'medina' }
+  ];
+  const KEY_OK = [
+    { t: 'Знание', why: 'Знать, что значат слова «Ля иляха илля-Ллах».' },
+    { t: 'Убеждённость', why: 'Верить без всякого сомнения.' },
+    { t: 'Искренность', why: 'Говорить это только ради Аллаха.' },
+    { t: 'Правдивость', why: 'Говорить от сердца, а не только языком.' },
+    { t: 'Любовь', why: 'Любить Аллаха больше всех.' },
+    { t: 'Подчинение', why: 'Поступать так, как велят эти слова.' },
+    { t: 'Принятие', why: 'Ничего из них не отвергать.' },
+    { t: 'Отказ от ложных богов', why: 'Не верить ни во что, чему поклоняются кроме Аллаха.' }
+  ];
+  const KEY_BAD = [
+    { t: 'Сомнение', why: 'Сомнение не подходит. Нужна убеждённость.' },
+    { t: 'Ложь', why: 'Ложь не подходит. Нужна правдивость.' },
+    { t: 'Показуха', why: 'Показуха не подходит. Нужна искренность.' },
+    { t: 'Незнание', why: 'Незнание не подходит. Нужно знание.' }
+  ];
+  const WUDU = [
+    { t: 'Намерение и «Бисми-Ллях»', say: 'Сначала намерение и слова «Бисми-Ллях».', x: 0 },
+    { t: 'Помыть кисти рук', say: 'Помыть кисти рук три раза.', x: 3 },
+    { t: 'Прополоскать рот и нос', say: 'Прополоскать рот и нос три раза.', x: 3 },
+    { t: 'Умыть лицо', say: 'Умыть лицо три раза.', x: 3 },
+    { t: 'Руки до локтей: правую, потом левую', say: 'Помыть руки до локтей, сначала правую, потом левую.', x: 3 },
+    { t: 'Протереть голову', say: 'Протереть голову влажными руками один раз.', x: 1 },
+    { t: 'Протереть уши', say: 'Протереть уши.', x: 1 },
+    { t: 'Ноги со щиколотками', say: 'Помыть ноги вместе со щиколотками три раза.', x: 3 }
+  ];
+  const QUIZ = [
+    { q: 'Сколько столпов у ислама?', a: ['Пять', 'Шесть', 'Семь'], note: 'Свидетельство, намаз, закят, пост в Рамадан и хадж.' },
+    { q: 'Сколько столпов у имана?', a: ['Шесть', 'Пять', 'Четыре'], note: 'Вера в Аллаха, в ангелов, в Писания, в посланников, в Последний день и в предопределение.' },
+    { q: 'С какой суры начинают учить Коран?', a: ['Аль-Фатиха', 'Аль-Аляк', 'Аль-Ихлас'], note: 'Её читают в каждом ракате намаза.' },
+    { q: 'Какой аят Корана самый великий?', a: ['Аят аль-Курси', 'Аят о десяти обязанностях'], note: 'Так сказал Пророк ﷺ. Его читают после намаза и перед сном.' },
+    { q: 'Награда за чтение суры аль-Ихлас равна награде за чтение…', a: ['трети Корана', 'половины Корана', 'четверти Корана'], note: 'Сура аль-Ихлас целиком говорит об Аллахе.' },
+    { q: 'В какой год родился Пророк ﷺ?', a: ['В год Слона', 'В год Печали', 'В год Пепла'], note: 'В тот год Аллах защитил Каабу от войска со слоном.' },
+    { q: 'Сколько лет прожил Пророк ﷺ?', a: ['63 года', '40 лет', '70 лет'], note: '40 лет до пророчества и 23 года пророком и посланником.' },
+    { q: 'Кто из мужчин первым уверовал в Пророка ﷺ?', a: ['Абу Бакр ас-Сыддик', 'Умар ибн аль-Хаттаб', 'Халид ибн аль-Валид'], note: 'Из женщин первой была Хадиджа, из детей Али.' },
+    { q: 'Сколько обязательных намазов в сутки?', a: ['Пять', 'Три', 'Два'], note: 'Их узаконил Аллах в ночь вознесения.' },
+    { q: 'Какой ангел приносил откровение?', a: ['Джибриль', 'Микаиль', 'Исрафиль'], note: 'Джибриль передавал откровение пророкам.' },
+    { q: 'Какой ангел отвечает за дождь?', a: ['Микаиль', 'Джибриль', 'Исрафиль'], note: 'Мы верим во всех ангелов, о которых сообщил Аллах.' },
+    { q: 'Сколько условий у намаза?', a: ['Девять', 'Восемь', 'Одиннадцать'], note: 'Среди них омовение, наступление времени, обращение к Каабе и намерение.' },
+    { q: 'О каком дяде Пророка ﷺ ниспослана сура аль-Масад?', a: ['Об Абу Ляхабе', 'Об Абу Талибе', 'Об Аббасе'], note: 'Абу Ляхаб враждовал с Пророком ﷺ.' }
+  ];
+  const ADAB = [
+    { q: 'Ты чихнул. Что нужно сказать?', a: ['Аль-хамду ли-Ллях', 'Бисми-Ллях', 'Ярхамукя-Ллах'], note: 'Это значит «Хвала Аллаху».' },
+    { q: 'Брат чихнул и сказал «Аль-хамду ли-Ллях». Что ты ответишь?', a: ['Ярхамукя-Ллах', 'Аль-хамду ли-Ллях', 'Гуфранака'], note: 'Это значит «Да смилуется над тобой Аллах».' },
+    { q: 'Тебе сказали «Ярхамукя-Ллах». Что ответишь?', a: ['Яхдикуму-Ллаху ва юслиху балякум', 'Ас-саляму алейкум', 'Бисми-Ллях'], note: 'Это значит «Да наставит вас Аллах и исправит ваше положение».' },
+    { q: 'Ты садишься есть. Что скажешь?', a: ['Бисми-Ллях', 'Гуфранака', 'Ярхамукя-Ллах'], note: 'Это значит «С именем Аллаха».' },
+    { q: 'Ты закончил есть. Что скажешь?', a: ['Аль-хамду ли-Ллях', 'Гуфранака', 'Ярхамукя-Ллах'], note: 'Хвала Аллаху, Который накормил нас.' },
+    { q: 'Какой рукой едят и пьют?', a: ['Правой', 'Левой', 'Любой'], note: 'Давать и брать вещи тоже лучше правой рукой.' },
+    { q: 'С какой ноги входят в мечеть?', a: ['С правой', 'С левой'], note: 'А выходят из мечети с левой.' },
+    { q: 'С какой ноги входят в уборную?', a: ['С левой', 'С правой'], note: 'А выходят из уборной с правой.' },
+    { q: 'Ты вышел из уборной. Что скажешь?', a: ['Гуфранака', 'Бисми-Ллях', 'Аль-хамду ли-Ллях'], note: 'Это значит «Прошу Твоего прощения».' },
+    { q: 'Ты встретил мусульманина. Какое приветствие самое лучшее?', a: ['Ас-саляму алейкум ва рахмату-Ллахи ва баракятух', 'Ас-саляму алейкум', 'Привет'], note: 'А отвечать на приветствие обязательно.' }
+  ];
+  const GAMES = [
+    { id: 'suras', kind: 'sort', title: 'Короткие суры', sub: 'Мекка или Медина', plant: 'palm' },
+    { id: 'key', kind: 'key', title: 'Ключ от Рая', sub: 'Условия свидетельства', plant: 'pome' },
+    { id: 'quiz', kind: 'quiz', title: 'Вопрос-ответ', sub: 'Столпы, сира, ангелы', plant: 'olive', bank: QUIZ },
+    { id: 'wudu', kind: 'order', title: 'Омовение', sub: 'Шаги по порядку', plant: 'fig' },
+    { id: 'adab', kind: 'quiz', title: 'Что сказать?', sub: 'Этикет на каждый день', plant: 'rose', bank: ADAB },
+    { id: 'salah', locked: true, title: 'Намаз', sub: 'Условия и столпы' },
+    { id: 'sawm', locked: true, title: 'Пост', sub: 'Рамадан' },
+    { id: 'hajj', locked: true, title: 'Хадж', sub: 'Дни и обряды' }
+  ];
+  const BY = Object.fromEntries(GAMES.map(g => [g.id, g]));
+  const PLANT_NAME = { palm: 'Финиковая пальма', pome: 'Гранат', olive: 'Олива', fig: 'Инжир', rose: 'Розовый куст' };
+  const grewWord = t => (t === 'palm' || t === 'olive') ? 'подросла' : 'подрос';
+  const COUNT = {
+    quiz: { '4-6': 5, '7-9': 8, '10+': 12 },
+    sort: { '4-6': 6, '7-9': 10, '10+': 16 },
+    keyBad: { '4-6': 2, '7-9': 3, '10+': 4 }
+  };
+
+  // ---------- storage ----------
+  const LS = 'sad-znaniy-v1';
+  let store = { profile: null, games: {} };
+  try { const s = JSON.parse(localStorage.getItem(LS)); if (s && typeof s === 'object') store = Object.assign(store, s); } catch (e) {}
+  function save() { try { localStorage.setItem(LS, JSON.stringify(store)); } catch (e) {} }
+  function rec(id) { return store.games[id] || (store.games[id] = { best: 0, plays: 0, mist: {} }); }
+
+  // ---------- voice ----------
+  const canSpeak = 'speechSynthesis' in window;
+  let ruVoice = null;
+  function pickVoice() { try { ruVoice = speechSynthesis.getVoices().find(v => /^ru/i.test(v.lang)) || null; } catch (e) {} }
+  if (canSpeak) { pickVoice(); try { speechSynthesis.onvoiceschanged = pickVoice; } catch (e) {} }
+  function say(text, force) {
+    if (!canSpeak) return;
+    if (!force && !(store.profile && store.profile.voice)) return;
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text.replace(/ﷺ/g, ', да благословит его Аллах и приветствует,'));
+      u.lang = 'ru-RU'; u.rate = 0.92;
+      if (ruVoice) u.voice = ruVoice;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  // ---------- svg helpers ----------
+  const SHAPE_NAMES = ['Круг', 'Треугольник', 'Квадрат', 'Ромб'];
+  const SHAPE_COLORS = ['var(--lapis)', 'var(--saffron)', 'var(--leaf)', 'var(--pome)'];
+  function shape(i) {
+    const c = SHAPE_COLORS[i % 4];
+    const d = [
+      `<circle cx="15" cy="15" r="12" fill="${c}"/>`,
+      `<path d="M15 3 L28 26 H2Z" fill="${c}"/>`,
+      `<rect x="4" y="4" width="22" height="22" rx="3" fill="${c}"/>`,
+      `<path d="M15 2 L28 15 L15 28 L2 15Z" fill="${c}"/>`
+    ][i % 4];
+    return `<svg viewBox="0 0 30 30" aria-hidden="true">${d}</svg>`;
+  }
+  const I = {
+    speaker: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#1F2F3A"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#1F2F3A" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+    back: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#1F2F3A" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    gear: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l1.6 2.4 2.8-.6.6 2.8 2.4 1.6-1.2 2.6 1.2 2.6-2.4 1.6-.6 2.8-2.8-.6L12 21.5l-1.6-2.4-2.8.6-.6-2.8-2.4-1.6L5.8 12 4.6 9.3 7 7.7l.6-2.8 2.8.6z" fill="none" stroke="#1F2F3A" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="#1F2F3A" stroke-width="1.8"/></svg>`,
+    book: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 14c8-3 16-3 24 2v36c-8-5-16-5-24-2z" fill="var(--lapis)"/><path d="M56 14c-8-3-16-3-24 2v36c8-5 16-5 24-2z" fill="#4C7BC8"/><path d="M14 22h12M14 28h12M14 34h10M38 22h12M38 28h12M38 34h10" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`,
+    listen: `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="var(--saffron)"/><path d="M16 26h8l10-8v28l-10-8h-8z" fill="#1F2F3A"/><path d="M40 24a10 10 0 0 1 0 16M45 19a17 17 0 0 1 0 26" stroke="#1F2F3A" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+    drop: `<path d="M17 4 C17 4 7 16 7 22 a10 10 0 0 0 20 0 C27 16 17 4 17 4Z" fill="var(--water)" stroke="var(--lapis)" stroke-width="1.6"/>`
+  };
+  function starRow(n, of = 3) {
+    let s = '';
+    for (let k = 0; k < of; k++) s += `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="${k < n ? 'var(--saffron)' : 'var(--line)'}"/></svg>`;
+    return `<span class="stars" aria-label="${n} из ${of} звёзд">${s}</span>`;
+  }
+  function dropIcon(x) {
+    return `<svg viewBox="0 0 34 34" aria-hidden="true">${x === 0 ? '<circle cx="17" cy="17" r="12" fill="var(--saffron-tint)" stroke="var(--saffron)" stroke-width="2"/><path d="M11 17h12" stroke="var(--saffron)" stroke-width="2.4" stroke-linecap="round"/>' : I.drop + (x > 1 ? `<text x="17" y="27" text-anchor="middle" font-size="10" font-weight="800" fill="#1F2F3A" font-family="Nunito, sans-serif">×${x}</text>` : '')}</svg>`;
+  }
+  const KAABA = `<svg viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="72" rx="30" ry="5" fill="var(--line)"/><path d="M14 26 L40 16 L66 26 L66 62 L40 72 L14 62Z" fill="#1F2A30"/><path d="M14 26 L40 36 L66 26 M40 36 V72" fill="none" stroke="#3E5059" stroke-width="1.5"/><path d="M14 33 L40 43 L66 33 L66 38 L40 48 L14 38Z" fill="var(--saffron)"/></svg>`;
+  const DOME = `<svg viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="72" rx="30" ry="5" fill="var(--line)"/><rect x="16" y="44" width="48" height="26" fill="#ECE4CF"/><path d="M20 44 C20 22 60 22 60 44Z" fill="#2E8B57"/><path d="M40 26 V16" stroke="var(--saffron)" stroke-width="2.5"/><circle cx="40" cy="14" r="3" fill="var(--saffron)"/><path d="M34 70 V60 a6 6 0 0 1 12 0 V70Z" fill="#B9AE90"/><rect x="66" y="22" width="6" height="48" fill="#ECE4CF"/><path d="M66 22 L69 12 L72 22Z" fill="#2E8B57"/></svg>`;
+  const FOUNTAIN = `<svg viewBox="0 0 120 56" aria-hidden="true"><path d="M30 30 L42 20 H78 L90 30 L78 40 H42Z" fill="var(--water)" stroke="var(--lapis)" stroke-width="2"/><path d="M60 30 C56 18 58 10 60 6 C62 10 64 18 60 30Z" fill="#BFE6F0"/><circle cx="60" cy="30" r="4" fill="var(--lapis)"/></svg>`;
+
+  function plant(type, stage, size) {
+    size = size || 84;
+    let g = '';
+    if (stage <= 0) {
+      g = `<ellipse cx="50" cy="96" rx="5" ry="3.6" fill="#7A5232"/><path d="M44 92 l-3 -4 M56 92 l3 -4" stroke="#7A5232" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>`;
+    } else if (stage === 1) {
+      g = `<path d="M50 98 V80" stroke="var(--leaf)" stroke-width="3" stroke-linecap="round"/><path d="M50 85 C40 81 37 73 41 70 C48 72 50 79 50 85Z" fill="var(--leaf)"/><path d="M50 83 C60 79 63 71 59 68 C52 70 50 77 50 83Z" fill="#5FAE72"/>`;
+    } else {
+      const ripe = stage >= 3;
+      let t = '';
+      if (type === 'palm') {
+        t = `<path d="M50 99 C49 80 50 60 53 42" stroke="#9B7046" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M47 88h6M47 78h6M48 68h6M49 58h6" stroke="#7E5833" stroke-width="1.6"/>
+          <g stroke="var(--leaf)" stroke-width="5" fill="none" stroke-linecap="round">
+            <path d="M53 42 C40 34 28 36 18 46"/><path d="M53 42 C44 28 34 24 24 26"/><path d="M53 42 C56 28 62 22 72 22"/><path d="M53 42 C66 34 78 36 86 46"/><path d="M53 42 C52 30 50 22 46 16"/>
+          </g>` + (ripe ? `<g fill="#C9822F"><circle cx="48" cy="48" r="3.4"/><circle cx="54" cy="49" r="3.4"/><circle cx="51" cy="54" r="3.4"/><circle cx="57" cy="45" r="3"/><circle cx="45" cy="44" r="3"/></g>` : '');
+      } else if (type === 'rose') {
+        t = `<g fill="var(--leaf)"><circle cx="36" cy="86" r="13"/><circle cx="64" cy="86" r="13"/><circle cx="50" cy="76" r="16"/></g><g fill="#5FAE72"><circle cx="44" cy="70" r="7"/><circle cx="58" cy="82" r="6"/></g>`;
+        const spots = [[40, 74], [60, 72], [50, 63], [66, 86], [34, 88]];
+        t += spots.map(([x, y]) => ripe
+          ? `<circle cx="${x}" cy="${y}" r="6.5" fill="#E07A93"/><circle cx="${x}" cy="${y}" r="3" fill="#B84C6B"/>`
+          : `<circle cx="${x}" cy="${y}" r="3" fill="#E9A2B4"/>`).join('');
+      } else {
+        const can = { pome: '#4E9A5E', olive: '#829E6F', fig: '#3F8A55' }[type];
+        const fr = { pome: '#D2463C', olive: '#4B3B5C', fig: '#7B4A8C' }[type];
+        t = `<path d="M50 99 V60" stroke="#8C6239" stroke-width="7" stroke-linecap="round"/><path d="M50 74 L40 64 M50 70 L60 60" stroke="#8C6239" stroke-width="4" stroke-linecap="round"/>
+          <g fill="${can}"><circle cx="50" cy="46" r="22"/><circle cx="33" cy="57" r="15"/><circle cx="67" cy="57" r="15"/><circle cx="41" cy="35" r="13"/><circle cx="60" cy="35" r="13"/></g>`;
+        if (ripe) t += [[38, 54], [60, 50], [50, 62], [65, 63], [45, 41], [30, 62]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${type === 'olive' ? 3.2 : 4.6}" fill="${fr}"/>`).join('');
+      }
+      g = stage === 2 ? `<g transform="translate(50 100) scale(.72) translate(-50 -100)">${t}</g>` : t;
+    }
+    return `<svg viewBox="0 0 100 108" width="${size}" height="${Math.round(size * 1.08)}" aria-hidden="true"><ellipse cx="50" cy="100" rx="34" ry="7" fill="var(--soil)"/>${g}</svg>`;
+  }
+  function fence() {
+    return `<svg viewBox="0 0 100 108" width="84" height="91" aria-hidden="true"><ellipse cx="50" cy="100" rx="34" ry="7" fill="var(--line)"/><g stroke="var(--muted)" stroke-width="3" stroke-linecap="round" opacity=".5"><path d="M22 98 V72 M36 98 V68 M50 98 V66 M64 98 V68 M78 98 V72 M18 80 H82 M18 90 H82"/></g></svg>`;
+  }
+  function keySvg(filled) {
+    const H = [26, 18, 32, 22, 30, 20, 28, 24];
+    let teeth = '';
+    for (let k = 0; k < 8; k++) {
+      const x = 100 + k * 25, h = H[k], on = k < filled;
+      teeth += on
+        ? `<rect x="${x}" y="58" width="19" height="${h}" rx="3" fill="var(--saffron)"/><text x="${x + 9.5}" y="${58 + h - 6}" text-anchor="middle" font-size="11" font-weight="800" fill="#1F2F3A" font-family="Nunito, sans-serif">${k + 1}</text>`
+        : `<rect x="${x + 1}" y="59" width="17" height="${h - 2}" rx="3" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="3 3"/>`;
+    }
+    return `<svg viewBox="0 0 320 100" role="img" aria-label="Ключ: ${filled} из 8 зубцов">
+      <circle cx="52" cy="50" r="33" fill="none" stroke="var(--lapis)" stroke-width="10"/>
+      <rect x="40" y="38" width="24" height="24" fill="var(--saffron)"/><rect x="40" y="38" width="24" height="24" fill="var(--saffron)" transform="rotate(45 52 50)"/>
+      <circle cx="52" cy="50" r="5" fill="var(--paper)"/>
+      <rect x="84" y="42" width="222" height="16" rx="4" fill="var(--lapis)"/>${teeth}</svg>`;
+  }
+  const DOOR = `<svg class="door" viewBox="0 0 160 180" width="150" height="168" aria-hidden="true">
+    <defs><radialGradient id="glow" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#FFF6DD"/><stop offset="1" stop-color="#F7D58C"/></radialGradient></defs>
+    <path d="M14 180 V80 A66 66 0 0 1 146 80 V180Z" fill="var(--saffron)"/>
+    <path d="M24 180 V82 A56 56 0 0 1 136 82 V180Z" fill="url(#glow)"/>
+    <g transform="translate(36 70) scale(.9)">${'PLANT'}</g>
+    <path class="leaf-l" d="M24 180 V82 A56 56 0 0 1 80 26 V180Z" fill="var(--lapis)"/>
+    <path class="leaf-r" d="M136 180 V82 A56 56 0 0 0 80 26 V180Z" fill="#3D6DBA"/>
+  </svg>`;
+
+  // ---------- state ----------
+  const $app = document.getElementById('app');
+  let screen = 'home';
+  let run = null;
+  let draft = { mode: 'listen', age: '4-6' };
+  let confirmReset = false;
+  const listen = () => store.profile && store.profile.mode === 'listen';
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  function header(title, back) {
+    const v = store.profile && store.profile.voice;
+    return `<header class="bar">
+      ${back ? `<button class="icon-btn" data-act="home" aria-label="Вернуться в сад">${I.back}</button>` : ''}
+      <div class="bar-title">${esc(title)}</div>
+      <button class="icon-btn" data-act="voice" aria-pressed="${v ? 'true' : 'false'}" aria-label="Озвучка" ${canSpeak ? '' : 'disabled title="В этом браузере озвучка недоступна"'}>${I.speaker}</button>
+      ${back ? '' : `<button class="icon-btn" data-act="parent" aria-label="Для родителей">${I.gear}</button>`}
+    </header>`;
+  }
+
+  // ---------- screens ----------
+  function startScreen() {
+    return `<div class="start-hero">
+        ${FOUNTAIN.replace('viewBox', 'width="120" height="56" viewBox')}
+        <h1>Сад знаний</h1>
+        <p>Учим основы ислама и растим свой сад</p>
+      </div>
+      <div class="body">
+        <h2 class="h2">Как ты будешь учиться?</h2>
+        <div class="mode-grid">
+          <button class="mode" data-act="draft-mode" data-v="read" aria-pressed="${draft.mode === 'read'}">${I.book}<b>Я читаю</b><small>Текст на экране, голос по кнопке</small></button>
+          <button class="mode" data-act="draft-mode" data-v="listen" aria-pressed="${draft.mode === 'listen'}">${I.listen}<b>Я слушаю</b><small>Всё озвучено, ответы с фигурами</small></button>
+        </div>
+        <h2 class="h2">Сколько лет ребёнку?</h2>
+        <div class="chips">
+          ${[['4-6', '4–6 лет'], ['7-9', '7–9 лет'], ['10+', '10 лет и старше']].map(([v, l]) => `<button class="chip" data-act="draft-age" data-v="${v}" aria-pressed="${draft.age === v}">${l}</button>`).join('')}
+        </div>
+        <button class="btn primary block" data-act="start-go">Начать</button>
+        <p class="fine">Режим и возраст можно поменять в разделе «Для родителей».</p>
+      </div>`;
+  }
+
+  function homeScreen() {
+    const total = GAMES.filter(g => !g.locked).reduce((s, g) => s + (store.games[g.id] ? store.games[g.id].best : 0), 0);
+    const max = GAMES.filter(g => !g.locked).length * 3;
+    const plots = GAMES.map(g => {
+      if (g.locked) return `<div class="plot locked">${fence()}<div class="t">${g.title}</div><div class="s">Скоро</div></div>`;
+      const b = store.games[g.id] ? store.games[g.id].best : 0;
+      return `<button class="plot" data-act="open" data-game="${g.id}">${plant(g.plant, b)}<span class="t">${g.title}</span><span class="s">${g.sub}</span>${starRow(b)}</button>`;
+    }).join('');
+    return header('Ас-саляму алейкум!') + `<div class="body">
+      <div class="garden-head"><div class="txt"><b>Мой сад</b><span>Пройди урок, и растение подрастёт</span></div><span class="star-total">★ ${total} из ${max}</span></div>
+      <div class="garden"><div class="fountain">${FOUNTAIN}</div>${plots}</div>
+    </div>`;
+  }
+
+  function dots() {
+    let s = '';
+    for (let k = 0; k < run.total; k++) s += `<i class="${k < run.i ? 'done' : k === run.i ? 'cur' : ''}"></i>`;
+    return `<div class="dots" aria-label="Задание ${Math.min(run.i + 1, run.total)} из ${run.total}">${s}</div>`;
+  }
+  const hintTap = () => listen() ? `<p class="hint">Нажми один раз, чтобы послушать. Ещё раз, чтобы выбрать.</p>` : '';
+  const sayBtn = () => `<button class="say" data-act="say-again" aria-label="Послушать задание" ${canSpeak ? '' : 'disabled'}>${I.speaker}</button>`;
+
+  function quizScreen() {
+    const g = BY[run.game], q = run.items[run.i];
+    const opts = q.opts.map((o, k) => {
+      const cls = run.answered === k ? 'ok' : run.bad.includes(k) ? 'bad' : run.sel === k ? 'sel' : '';
+      const dis = run.answered != null || run.bad.includes(k) ? 'disabled' : '';
+      return `<button class="opt ${cls} ${run.shake === k ? 'shake' : ''}" data-act="q-opt" data-i="${k}" ${dis}>${shape(k)}<span>${esc(o)}</span></button>`;
+    }).join('');
+    const after = run.answered != null
+      ? `<div class="feedback"><b>Верно!</b>${q.note ? `<p>${esc(q.note)}</p>` : ''}</div><button class="btn primary block" data-act="next">${run.i + 1 < run.total ? 'Дальше' : 'Готово'}</button>`
+      : hintTap();
+    return header(g.title, true) + `<div class="body">${dots()}
+      <div class="prompt">${sayBtn()}<p>${esc(q.q)}</p></div>
+      <div class="opts">${opts}</div>${after}</div>`;
+  }
+
+  function sortScreen() {
+    const s = run.items[Math.min(run.i, run.total - 1)];
+    const b = (id, label, svg) => `<button class="basket ${run.sel === id ? 'sel' : ''} ${run.shake === id ? 'shake' : ''}" data-act="sort-pick" data-b="${id}">${svg}<b>${label}</b><span class="cnt">${run.placed[id]} сур</span></button>`;
+    return header('Короткие суры', true) + `<div class="body">${dots()}
+      <div class="prompt">${sayBtn()}<p>Где ниспослана эта сура?</p></div>
+      <div class="sura-card ${run.flash ? 'flash-ok' : ''}"><div class="ar" lang="ar">${s.ar}</div><div class="ru">${s.ru}</div><div class="meta">«${s.tr}»</div></div>
+      <div class="baskets">${b('mecca', 'Мекка', KAABA)}${b('medina', 'Медина', DOME)}</div>
+      ${hintTap()}<p class="fine">Место ниспослания указано по пособию.</p></div>`;
+  }
+
+  function keyScreen() {
+    const chips = run.chips.map((c, k) => {
+      const done = run.filled.includes(c.t), bad = run.bad.includes(k);
+      const cls = done ? 'ok' : bad ? 'bad' : run.sel === k ? 'sel' : '';
+      return `<button class="kchip ${cls} ${run.shake === k ? 'shake' : ''}" data-act="key-pick" data-i="${k}" ${done || bad ? 'disabled' : ''}>${esc(c.t)}</button>`;
+    }).join('');
+    return header('Ключ от Рая', true) + `<div class="body">
+      <div class="prompt">${sayBtn()}<p>«Ля иляха илля-Ллах» – ключ от Рая. Найди его восемь зубцов.</p></div>
+      <div class="keybox">${keySvg(run.filled.length)}
+        <div class="legend">${run.filled.map(t => `<span>${esc(t)}</span>`).join('') || '<span>Зубцов пока нет</span>'}</div></div>
+      <div class="chipgrid">${chips}</div>${hintTap()}</div>`;
+  }
+
+  function orderScreen() {
+    const seq = WUDU.map((w, k) => k < run.next
+      ? `<li><span class="num">${k + 1}</span>${esc(w.t)}</li>`
+      : `<li class="empty"><span class="num">${k + 1}</span>${k === run.next ? 'Что дальше?' : ''}</li>`).join('');
+    const cards = run.cards.map((n, k) => n == null ? '' :
+      `<button class="scard ${run.sel === k ? 'sel' : ''} ${run.shake === k ? 'shake' : ''}" data-act="ord-pick" data-i="${k}">${dropIcon(WUDU[n].x)}<span>${esc(WUDU[n].t)}</span></button>`).join('');
+    return header('Омовение', true) + `<div class="body">
+      <div class="prompt">${sayBtn()}<p>Расставь шаги омовения по порядку.</p></div>
+      <ol class="seq">${seq}</ol>
+      <div class="cards">${cards}</div>${hintTap()}</div>`;
+  }
+
+  function resultScreen() {
+    const g = BY[run.game], r = run.result;
+    const grew = r.now > r.prev;
+    const pic = g.id === 'key' ? DOOR.replace('PLANT', plant(g.plant, r.now, 90)) : `<div class="grow">${plant(g.plant, r.now, 150)}</div>`;
+    const msg = grew ? `${PLANT_NAME[g.plant]} ${grewWord(g.plant)}!` : r.stars === 3 ? 'Сад в полном цвету' : 'Хорошая работа!';
+    const sub = run.mistakes === 0 ? 'Без единой ошибки.' : grew ? 'Пройди ещё раз без ошибок, и сад станет ещё красивее.' : 'Пройди без ошибок, и растение подрастёт.';
+    return header(g.title, true) + `<div class="body"><div class="result">
+      ${g.id === 'key' ? '<h2>Дверь открыта!</h2>' : ''}
+      ${pic}
+      ${starRow(r.stars)}
+      <h2>${msg}</h2><p>${sub}</p>
+      </div>
+      <div class="row"><button class="btn ghost" data-act="open" data-game="${g.id}">Ещё раз</button><button class="btn primary" data-act="home">В сад</button></div></div>`;
+  }
+
+  function parentScreen() {
+    const p = store.profile;
+    const stats = GAMES.filter(g => !g.locked).map(g => {
+      const r = store.games[g.id];
+      if (!r || !r.plays) return `<div class="stat"><span>${g.title}</span><span class="n">не проходили</span></div>`;
+      const top = Object.entries(r.mist || {}).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k, v]) => `«${esc(k)}» (${v})`).join(', ');
+      return `<div class="stat"><span>${g.title} · ${r.plays} раз</span>${starRow(r.best)}<span class="m">${top ? 'Чаще ошибается: ' + top : 'Ошибок не было'}</span></div>`;
+    }).join('');
+    const seg = (act, cur, list) => `<div class="seg">${list.map(([v, l]) => `<button class="chip" data-act="${act}" data-v="${v}" aria-pressed="${cur === v}">${l}</button>`).join('')}</div>`;
+    return header('Для родителей', true) + `<div class="body">
+      <div class="panel"><h3>Успехи</h3>${stats}</div>
+      <div class="panel"><h3>Режим</h3>${seg('set-mode', p.mode, [['read', 'Читает'], ['listen', 'Слушает']])}
+        <h3>Возраст</h3>${seg('set-age', p.age, [['4-6', '4–6'], ['7-9', '7–9'], ['10+', '10+']])}
+        <p class="fine" style="text-align:left">От возраста зависит число заданий в игре.</p></div>
+      <div class="panel"><h3>Начать заново</h3>
+        ${confirmReset
+          ? `<div class="confirm"><span>Сад и звёзды удалятся. Продолжить?</span><div class="row"><button class="btn ghost" data-act="reset-no">Отмена</button><button class="btn primary" data-act="reset-yes">Удалить</button></div></div>`
+          : `<button class="btn ghost danger" data-act="reset">Очистить прогресс</button>`}
+        <p class="fine" style="text-align:left">В прототипе прогресс хранится только в этом браузере.</p></div>
+    </div>`;
+  }
+
+  function render(resetScroll) {
+    if (!store.profile) { $app.innerHTML = startScreen(); return; }
+    const f = { home: homeScreen, parent: parentScreen, quiz: quizScreen, sort: sortScreen, key: keyScreen, order: orderScreen, result: resultScreen }[screen] || homeScreen;
+    const body = $app.querySelector('.body');
+    const top = body ? body.scrollTop : 0;
+    $app.innerHTML = f();
+    const nb = $app.querySelector('.body');
+    if (nb && !resetScroll) nb.scrollTop = top;
+    if (run) { run.shake = null; run.flash = false; }
+  }
+  function go(s) { screen = s; render(true); }
+
+  // ---------- game flow ----------
+  function startGame(id) {
+    const g = BY[id], age = store.profile.age;
+    rec(id);
+    run = { game: id, i: 0, mistakes: 0, sel: null, bad: [], answered: null };
+    if (g.kind === 'quiz') {
+      run.items = shuffle(g.bank).slice(0, COUNT.quiz[age]).map(x => ({ ...x, correct: x.a[0], opts: shuffle(x.a) }));
+      run.total = run.items.length;
+    } else if (g.kind === 'sort') {
+      run.items = shuffle(SURAS).slice(0, COUNT.sort[age]);
+      run.total = run.items.length;
+      run.placed = { mecca: 0, medina: 0 };
+    } else if (g.kind === 'key') {
+      run.chips = shuffle(KEY_OK.map(c => ({ ...c, ok: true })).concat(shuffle(KEY_BAD).slice(0, COUNT.keyBad[age])));
+      run.filled = []; run.total = 8;
+    } else {
+      run.cards = shuffle(WUDU.map((_, k) => k)); run.next = 0; run.total = 8;
+    }
+    go(g.kind);
+    setTimeout(sayPrompt, 120);
+  }
+  function sayPrompt() {
+    if (!run) return;
+    if (screen === 'quiz') {
+      const q = run.items[run.i];
+      say(q.q + (listen() ? ' ' + q.opts.map((o, k) => SHAPE_NAMES[k] + ': ' + o).join('. ') + '.' : ''));
+    } else if (screen === 'sort') {
+      const s = run.items[run.i];
+      say('Сура ' + s.ru + '. Где она ниспослана: в Мекке или в Медине?');
+    } else if (screen === 'key') {
+      say('Слова «Ля иляха илля-Ллах» – ключ от Рая. У ключа восемь зубцов, это восемь условий. Найди их.');
+    } else if (screen === 'order') {
+      say(run.next === 0 ? 'Расставь шаги омовения по порядку. Что делаем сначала?' : 'Что делаем после того, как ' + WUDU[run.next - 1].t.toLowerCase() + '?');
+    }
+  }
+  function miss(label) { run.mistakes++; const r = rec(run.game); r.mist[label] = (r.mist[label] || 0) + 1; save(); }
+  function finish() {
+    const r = rec(run.game);
+    const tol = Math.max(1, Math.round(run.total / 4));
+    const stars = run.mistakes === 0 ? 3 : run.mistakes <= tol ? 2 : 1;
+    const prev = r.best;
+    r.best = Math.max(prev, stars); r.plays++; save();
+    run.result = { stars, prev, now: r.best };
+    go('result');
+    const g = BY[run.game];
+    say((g.id === 'key' ? 'Дверь открыта! ' : '') + (r.best > prev ? PLANT_NAME[g.plant] + ' ' + grewWord(g.plant) + '! ' : 'Хорошая работа! ') + 'Звёзд: ' + stars + '.');
+  }
+  // In listen mode a first tap on a choice only reads it aloud; the second tap commits.
+  function firstTapListens(k, text) {
+    if (listen() && run.sel !== k) { run.sel = k; say(text); render(); return true; }
+    run.sel = null; return false;
+  }
+
+  function onQuiz(k) {
+    const q = run.items[run.i];
+    if (run.answered != null || run.bad.includes(k)) return;
+    if (firstTapListens(k, q.opts[k])) return;
+    if (q.opts[k] === q.correct) { run.answered = k; say('Верно! ' + (q.note || '')); }
+    else { run.bad.push(k); run.shake = k; miss(q.q); say('Подумай ещё.'); }
+    render();
+  }
+  function onNext() {
+    run.i++; run.answered = null; run.bad = []; run.sel = null;
+    if (run.i >= run.total) return finish();
+    render(true); sayPrompt();
+  }
+  function onSort(b) {
+    if (run.i >= run.total || run.done) return;
+    const s = run.items[run.i];
+    if (firstTapListens(b, b === 'mecca' ? 'Мекка' : 'Медина')) return;
+    if (s.p === b) {
+      run.placed[b]++;
+      const where = b === 'mecca' ? 'в Мекке' : 'в Медине';
+      if (run.i + 1 >= run.total) { run.done = true; say('Верно! Сура ' + s.ru + ' ниспослана ' + where + '.'); render(); return setTimeout(finish, 1500); }
+      run.i++; run.flash = true;
+      const nx = run.items[run.i];
+      say('Верно, ' + where + '! Следующая: сура ' + nx.ru + '.');
+      render();
+    } else {
+      run.shake = b; miss('Сура ' + s.ru); say('Не здесь. Попробуй другое место.'); render();
+    }
+  }
+  function onKey(k) {
+    const c = run.chips[k];
+    if (run.filled.includes(c.t) || run.bad.includes(k)) return;
+    if (firstTapListens(k, c.t)) return;
+    if (c.ok) {
+      run.filled.push(c.t); say(c.t + '. ' + c.why); render();
+      if (run.filled.length === 8) setTimeout(finish, 2200);
+    } else {
+      run.bad.push(k); run.shake = k; miss(c.t); say(c.why); render();
+    }
+  }
+  function onOrder(k) {
+    const n = run.cards[k];
+    if (n == null) return;
+    if (firstTapListens(k, WUDU[n].t)) return;
+    if (n === run.next) {
+      run.cards[k] = null; run.next++; say(WUDU[n].say); render();
+      if (run.next === 8) setTimeout(finish, 2000);
+    } else {
+      run.shake = k; miss(WUDU[n].t);
+      say(run.next === 0 ? 'Это позже. Что делаем в самом начале?' : 'Это позже. Что идёт после: ' + WUDU[run.next - 1].t + '?');
+      render();
+    }
+  }
+
+  // ---------- events ----------
+  $app.addEventListener('click', e => {
+    const el = e.target.closest('[data-act]');
+    if (!el || el.disabled) return;
+    const a = el.dataset.act, v = el.dataset.v;
+    switch (a) {
+      case 'draft-mode': draft.mode = v; say(v === 'listen' ? 'Я слушаю. Всё будет озвучено.' : 'Я читаю.', true); render(); break;
+      case 'draft-age': draft.age = v; render(); break;
+      case 'start-go':
+        store.profile = { mode: draft.mode, age: draft.age, voice: canSpeak && draft.mode === 'listen' };
+        save(); go('home');
+        say('Ас-саляму алейкум! Это твой сад. Нажми на грядку, чтобы начать урок.');
+        break;
+      case 'home': try { speechSynthesis.cancel(); } catch (x) {} run = null; confirmReset = false; go('home'); break;
+      case 'parent': go('parent'); break;
+      case 'voice':
+        store.profile.voice = !store.profile.voice; save(); render();
+        if (store.profile.voice) say('Озвучка включена.');
+        else try { speechSynthesis.cancel(); } catch (x) {}
+        break;
+      case 'say-again': if (canSpeak) { const was = store.profile.voice; store.profile.voice = true; sayPrompt(); store.profile.voice = was; } break;
+      case 'open': startGame(el.dataset.game); break;
+      case 'q-opt': onQuiz(+el.dataset.i); break;
+      case 'next': onNext(); break;
+      case 'sort-pick': onSort(el.dataset.b); break;
+      case 'key-pick': onKey(+el.dataset.i); break;
+      case 'ord-pick': onOrder(+el.dataset.i); break;
+      case 'set-mode': store.profile.mode = v; if (v === 'listen' && canSpeak) store.profile.voice = true; save(); render(); break;
+      case 'set-age': store.profile.age = v; save(); render(); break;
+      case 'reset': confirmReset = true; render(); break;
+      case 'reset-no': confirmReset = false; render(); break;
+      case 'reset-yes': store.games = {}; save(); confirmReset = false; go('home'); break;
+    }
+  });
+
+  render(true);
+})();
+</script>
+
+</body>
+</html>
