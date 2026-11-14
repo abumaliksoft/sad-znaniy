@@ -1,0 +1,904 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><style>*,*::before,*::after{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Дуа на каждый день</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Amiri:wght@400;700&display=swap');
+:root{
+  --page:#EFE6DA; --cream:#FBF4EA; --card:#FFFAF2; --card2:#FFF3E2; --line:#EADBC6; --ink:#3B2F27; --muted:#7A6B5E;
+  --amber:#C27630; --amber-soft:#FBE8D2; --amber-ink:#8E4F17; --green:#4F8A5B; --green-soft:#E3F1E3;
+  --sand:#F3E3CC; --night:#2E3262; --night-ink:#F5F1FF; --focus:#2F6FA0;
+  --font:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --ar:'Amiri','Scheherazade New','Noto Naskh Arabic','Geeza Pro','Times New Roman',serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.45;overflow-x:hidden}
+button{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:10px}
+.app{max-width:440px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--cream);position:relative}
+@media (min-width:700px){
+  body{padding:24px 0}
+  .app{min-height:calc(100vh - 48px);border-radius:32px;box-shadow:0 20px 60px rgba(59,47,39,.18),0 0 0 10px #fff;overflow:clip}
+}
+main{flex:1;padding-bottom:12px}
+.pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.badge{position:absolute;top:max(8px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));z-index:30;font-size:12px;font-weight:700;letter-spacing:.04em;background:rgba(255,255,255,.85);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+h1{font-size:28px;line-height:1.15;margin:0 0 4px;font-weight:800}
+h2{font-size:22px;line-height:1.2;margin:0 0 6px;font-weight:800}
+h3{font-size:18px;line-height:1.2;margin:0;font-weight:800}
+p{margin:0 0 10px}
+.small{font-size:14px;color:var(--muted)}
+svg.i{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* buttons */
+.btn{min-height:48px;padding:10px 16px;border-radius:16px;border:1.5px solid var(--line);background:#fff;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation;text-decoration:none;text-align:center}
+.btn svg.i{width:22px;height:22px}
+.btn.primary{background:var(--amber);border-color:var(--amber);color:#fff}
+.btn.ghost{background:transparent}
+.btn.on{background:var(--green);border-color:var(--green);color:#fff}
+.btn.wide{width:100%}
+.btn[disabled]{opacity:.45;cursor:default}
+.ib{width:48px;height:48px;border-radius:14px;border:1.5px solid var(--line);background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;color:var(--amber-ink)}
+.ib svg.i{width:22px;height:22px}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:10px;padding-top:max(12px,env(safe-area-inset-top,0px));padding-bottom:8px;min-height:64px;position:sticky;top:0;z-index:10;background:var(--cream);border-bottom:1px solid transparent}
+.top .ttl{font-weight:800;font-size:18px;line-height:1.2;flex:1;padding-right:76px}
+.back{width:48px;height:48px;border-radius:14px;border:1.5px solid var(--line);background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;text-decoration:none}
+
+/* bottom nav */
+.nav{position:sticky;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);background:#fffaf3;border-top:1px solid var(--line);padding:4px max(8px,env(safe-area-inset-right,0px)) max(6px,env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+.nav a{min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;font-size:12.5px;font-weight:700;color:var(--muted);border-radius:14px}
+.nav a svg.i{width:24px;height:24px}
+.nav a[aria-current="page"]{color:var(--amber-ink);background:var(--amber-soft)}
+
+/* day feed */
+.feed{background:#FCE1CF}
+.hero{padding-top:max(22px,env(safe-area-inset-top,0px));padding-bottom:6px;background:linear-gradient(#FBD6C2,#FCE1CF);position:relative;overflow:hidden}
+.hero h1{padding-right:80px}
+.hero .lead{color:#7a5a46;margin:0 0 12px}
+.hero-sun{display:block;width:100%;height:56px;margin-top:4px}
+.prog{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:#6a4c38;margin-bottom:6px}
+.bar{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.7);overflow:hidden;border:1px solid rgba(194,118,48,.25)}
+.bar i{display:block;height:100%;background:var(--green);border-radius:99px;width:0;transition:width .4s}
+.phase{padding-top:10px;padding-bottom:14px}
+.ph-dawn{background:linear-gradient(#FCE1CF,#FDEFD9)}
+.ph-morning{background:linear-gradient(#FDEFD9,#E6F1F2)}
+.ph-day{background:linear-gradient(#E6F1F2,#F6E8CF)}
+.ph-evening{background:linear-gradient(#F6E8CF,#EDB08F 60%,#857AB2)}
+.ph-night{background:linear-gradient(#857AB2,#2E3262)}
+.ph-any{background:linear-gradient(#2E3262,#252950);padding-bottom:28px}
+.ph-label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8a6247;margin:4px 2px 10px}
+.ph-label::after{content:"";flex:1;height:1px;background:currentColor;opacity:.3}
+.ph-night .ph-label,.ph-any .ph-label{color:#E8E2FF}
+.ph-any .ph-note{color:#D6D0F0;font-size:14px;margin:-4px 2px 12px}
+.stars{display:block;width:100%;height:30px;margin:-4px 0 4px}
+.moment{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px;margin:0 0 12px;box-shadow:0 2px 0 rgba(59,47,39,.05)}
+.m-head{display:flex;align-items:center;gap:12px;margin:2px 2px 8px}
+.m-ico{width:48px;height:48px;border-radius:16px;background:var(--amber-soft);color:var(--amber-ink);display:flex;align-items:center;justify-content:center;flex:none}
+.m-ico svg.i{width:28px;height:28px}
+.m-sub{font-size:13.5px;color:var(--muted);font-weight:600}
+.m-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.row{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 10px 8px 12px;border-radius:16px;background:var(--card2);text-decoration:none;border:1px solid transparent}
+.row:hover{border-color:var(--line)}
+.row-body{flex:1;min-width:0}
+.row-t{display:block;font-weight:700;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.row-s{display:block;font-size:14px;color:var(--muted);line-height:1.3;margin-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.row-ok{width:28px;height:28px;border-radius:50%;border:2px solid #DCCBB3;display:flex;align-items:center;justify-content:center;color:transparent;flex:none}
+.row-ok svg.i{width:16px;height:16px;stroke-width:3}
+.row-ok.on{background:var(--green);border-color:var(--green);color:#fff}
+.m-link{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:8px;border-radius:14px;font-weight:700;color:var(--amber-ink);text-decoration:none;border:1.5px dashed #E4C9A8}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:104px;padding:12px;border-radius:20px;background:var(--card);border:1px solid var(--line);text-decoration:none}
+.tile .m-ico{width:44px;height:44px}
+.tile b{font-size:16px;line-height:1.2}
+.tile span.n{font-size:13px;color:var(--muted);font-weight:600;margin-top:auto}
+
+/* dua card */
+.dua{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;margin:4px 0 14px;box-shadow:0 2px 0 rgba(59,47,39,.05)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;color:var(--amber-ink);background:var(--amber-soft);border-radius:99px;padding:4px 12px 4px 8px;margin-bottom:10px}
+.chip svg.i{width:20px;height:20px}
+.ar{font-family:var(--ar);font-size:31px;line-height:1.9;text-align:center;margin:6px 0 12px;padding:10px 6px;border-radius:18px;background:linear-gradient(#FFF6E8,#FDEFDB);color:#3a2a1c;word-spacing:.08em}
+.blk{margin:0 0 12px}
+.lbl{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.tr{font-size:21px;font-weight:700;line-height:1.45;margin:0;color:#4a3324}
+.ru{font-size:18px;margin:0}
+.when{display:flex;gap:10px;align-items:flex-start;background:#F5EEE3;border-radius:16px;padding:10px 10px 10px 12px}
+.when > div{flex:1}
+.when p{margin:0}
+.note{background:#F5EEE3;border-radius:14px;padding:10px 12px;font-size:15px;color:var(--muted)}
+.actions{display:grid;gap:8px;margin:14px 0 6px}
+.src{font-size:12.5px;color:var(--muted);line-height:1.4;margin:12px 0 0;overflow-wrap:anywhere;border-top:1px dashed var(--line);padding-top:10px}
+.pt{border-radius:8px;padding:1px 3px;transition:background .2s,color .2s,opacity .2s}
+.pt.todo{opacity:.45}
+.pt.done{opacity:.8}
+.pt.cur{background:#FFE1A8;color:#3a2410;box-shadow:0 0 0 2px #F3BE63}
+.parts{background:#FFF1DA;border:1.5px solid #F1D2A2;border-radius:18px;padding:12px;margin:8px 0 4px}
+.parts-ctl{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+.pc-n{text-align:center;font-weight:800;font-size:15px}
+.sib h3{font-size:16px;margin:4px 2px 8px}
+
+/* screens */
+.screen-title{padding-top:max(22px,env(safe-area-inset-top,0px));padding-bottom:6px}
+.screen-title h1{padding-right:80px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;margin:0 0 12px}
+.g-tile{display:flex;align-items:center;gap:14px;min-height:88px;padding:14px;border-radius:22px;background:var(--card);border:1px solid var(--line);text-decoration:none;margin:0 0 10px}
+.g-tile .m-ico{width:56px;height:56px;border-radius:18px}
+.g-tile b{display:block;font-size:18px}
+.g-tile span{display:block;font-size:14px;color:var(--muted);line-height:1.3}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:18px;padding:4px;margin:0 0 12px}
+.seg a{min-height:48px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:14px;text-decoration:none;font-weight:800;color:var(--muted)}
+.seg a[aria-current="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(59,47,39,.12)}
+.ae-m{background:linear-gradient(#FCE1CF,#FBF4EA 280px)}
+.ae-e{background:linear-gradient(#E3C7D6,#FBF4EA 280px)}
+.ae-m .top,.ae-e .top{background:transparent}
+.chk-row{display:flex;align-items:stretch;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px;margin:0 0 10px}
+.chk{width:52px;min-height:52px;border-radius:16px;border:2px solid #DCCBB3;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;color:transparent;align-self:center}
+.chk svg.i{width:26px;height:26px;stroke-width:3}
+.chk[aria-checked="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.chk-body{flex:1;min-width:0;text-decoration:none;display:block;padding:2px 0}
+.chk-body .cnt{display:inline-block;font-size:12.5px;font-weight:800;color:var(--amber-ink);background:var(--amber-soft);border-radius:99px;padding:1px 9px;margin-bottom:4px}
+.chk-body .t{display:block;font-weight:700;line-height:1.3}
+.chk-body .s{display:block;font-size:14px;color:var(--muted);line-height:1.3;margin-top:3px}
+
+/* games */
+.q-card{background:linear-gradient(#FFF3E0,#FFE8CC);border:1px solid #EFD3AE;border-radius:22px;padding:14px;display:flex;gap:12px;align-items:center;margin:0 0 12px}
+.q-card .m-ico{background:#fff}
+.q-card .q-body{flex:1;min-width:0}
+.q-lbl{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-ink)}
+.q-card h2{margin:2px 0 0;font-size:20px}
+.ask{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 2px 8px;font-weight:800;font-size:18px}
+.opt{display:block;width:100%;text-align:left;min-height:56px;padding:12px 14px;border-radius:18px;border:2px solid var(--line);background:#fff;font-weight:700;cursor:pointer;margin:0 0 8px;line-height:1.35}
+.opt.right{border-color:var(--green);background:var(--green-soft)}
+.opt.miss{border-color:#E2C9A6;background:#F6EEE2;color:#8b7a69}
+.opt .why{display:block;font-size:13.5px;font-weight:600;margin-top:4px;color:var(--muted)}
+.fb{min-height:24px;margin:6px 2px 10px;font-weight:700}
+.fb .tr2{display:block;font-weight:700;color:#4a3324;margin-top:4px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.steps{font-size:14px;font-weight:800;color:var(--muted);margin:0 2px 8px}
+.built{min-height:72px;border:2px dashed #E1C49E;border-radius:18px;padding:10px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;background:#FFFCF6;margin:0 0 12px}
+.built .pc{background:var(--green-soft);border:1.5px solid #B9D8BC;border-radius:12px;padding:6px 10px;font-weight:700}
+.built .ph{color:#B9A58C;font-weight:600;padding:6px 4px}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.piece{min-height:48px;padding:8px 14px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:700;cursor:pointer;line-height:1.3;text-align:left}
+.piece.hint{border-color:#F3BE63;background:#FFF4DC}
+.piece.nope{animation:nope .35s}
+@keyframes nope{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.slots{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+.slot{display:flex;align-items:center;gap:10px;min-height:56px;border-radius:16px;padding:6px 10px;border:2px dashed #DFC9AA;background:#FFFCF6;width:100%;cursor:pointer;text-align:left}
+.slot.full{border-style:solid;background:#fff}
+.slot.bad{border-color:#E8A86A;background:#FFF1E2}
+.slot .no{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff;flex:none}
+.slot .lb{font-weight:700;flex:1}
+.slot .m-ico{width:36px;height:36px;border-radius:12px}
+.slot .m-ico svg.i{width:22px;height:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.mchip{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:6px 14px 6px 8px;border-radius:16px;border:2px solid var(--line);background:#fff;font-weight:700;cursor:pointer}
+.mchip .m-ico{width:34px;height:34px;border-radius:11px}
+.mchip .m-ico svg.i{width:20px;height:20px}
+.sum-item{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line)}
+.sum-item:last-child{border-bottom:0}
+.sum-item .m-ico{width:40px;height:40px;border-radius:13px}
+.sum-item .t{font-weight:800}
+.sum-item .s{font-size:15px;color:#4a3324;font-weight:700}
+.sum-item .r{font-size:14px;color:var(--muted)}
+details.lg{background:var(--card);border:1px solid var(--line);border-radius:20px;margin:0 0 10px;overflow:hidden}
+details.lg summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 12px;cursor:pointer}
+details.lg summary::-webkit-details-marker{display:none}
+.lg-body{flex:1;min-width:0}
+.lg-body .mini{height:8px;border-radius:99px;background:#F0E3D1;overflow:hidden;margin-top:6px}
+.lg-body .mini i{display:block;height:100%;background:var(--green);border-radius:99px}
+.lg-n{font-weight:800;font-size:15px;color:var(--muted);flex:none}
+.lg-list{padding:0 10px 10px;display:grid;gap:6px}
+.lchk{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 10px;border-radius:14px;background:var(--card2);border:0;width:100%;text-align:left;cursor:pointer}
+.lchk .box{width:28px;height:28px;border-radius:9px;border:2px solid #DCCBB3;display:flex;align-items:center;justify-content:center;color:transparent;flex:none;background:#fff}
+.lchk .box svg.i{width:18px;height:18px;stroke-width:3}
+.lchk[aria-checked="true"] .box{background:var(--green);border-color:var(--green);color:#fff}
+.lchk .tx{flex:1;font-weight:700;line-height:1.3}
+.lchk .tx small{display:block;font-weight:600;color:var(--muted);font-size:13px}
+.about h3{margin:14px 0 6px}
+.about ul{margin:0 0 10px;padding-left:20px}
+.about li{margin:0 0 4px}
+.done-box{text-align:center;padding:18px 14px}
+.done-box svg.big{width:72px;height:72px;display:block;margin:0 auto 8px}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+
+<div class="app" id="app">
+  <span class="badge" aria-hidden="true">прототип</span>
+  <main id="main" tabindex="-1"></main>
+  <nav class="nav" aria-label="Разделы">
+    <a href="#day" data-tab="day"><svg class="i" viewBox="0 0 32 32"><circle cx="16" cy="16" r="5"/><path d="M16 4v3M16 25v3M4 16h3M25 16h3M7.5 7.5l2 2M22.5 22.5l2 2M24.5 7.5l-2 2M9.5 22.5l-2 2"/></svg>Мой день</a>
+    <a href="#ae/m" data-tab="ae"><svg class="i" viewBox="0 0 32 32"><path d="M4 22h24M9 22a7 7 0 0 1 14 0M16 8v4M8 13l2 2M24 13l-2 2M10 27h12"/></svg>Утро и вечер</a>
+    <a href="#games" data-tab="games"><svg class="i" viewBox="0 0 32 32"><rect x="5" y="5" width="9" height="9" rx="2.5"/><rect x="18" y="5" width="9" height="9" rx="2.5"/><rect x="5" y="18" width="9" height="9" rx="2.5"/><path d="M22.5 18l1.4 2.9 3.1.4-2.3 2.2.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.2 3.1-.4z"/></svg>Игры</a>
+    <a href="#about" data-tab="about"><svg class="i" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M16 15v7M16 10.5v.5"/></svg>Что здесь</a>
+  </nav>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* Дуа — дословно из material/local/duas_daily.jsonl, только kid_fit = "yes".
+   text_ar заполнен только при ar_status = "clean". */
+const DUAS = [
+{"id": "dua-son-01", "occasion": "son", "occasion_title": "Перед сном", "kind": "dua", "text_ar": "بسمك اللهم أموت وأحيا", "translit": "Бисмика Аллахумма амуту уа ахья", "text_ru": "С именем твоим, о Аллах, я умираю и оживаю.", "context_ru": "", "ref": "", "book": "Книга приложения «Детям об Исламе» (islam_kids), гл. 1 «Вопросы и ответы для детей…» (Салим ат-Тавиль, пер. abuhanifa.ru), раздел 11. Поминания Аллаха, вопрос 91"},
+{"id": "dua-probuzhdenie-01", "occasion": "probuzhdenie", "occasion_title": "После пробуждения", "kind": "dua", "text_ar": "الحمد لله الذي أحينا بعدما أماتنا وإليه النشور", "translit": "Аль-хамду ли-Лляхи-ллязи ахйана баъдама аматана уа иляйхи-н-нушур", "text_ru": "Хвала Аллаху, который оживил нас после того как умертвил, и к Нему возвращение.", "context_ru": "", "ref": "", "book": "Книга приложения «Детям об Исламе» (islam_kids), гл. 1 «Вопросы и ответы для детей…» (Салим ат-Тавиль, пер. abuhanifa.ru), раздел 11. Поминания Аллаха, вопрос 92"},
+{"id": "dua-privetstvie-01", "occasion": "privetstvie", "occasion_title": "Приветствие", "kind": "zikr", "text_ar": "السلام عليكم ورحمة الله وبركاته", "translit": "Ассаляму ъаляйкум уа рахмату-Ллахи уа баракатуху", "text_ru": "Мир вам, милость Аллаха и Его благословение.", "context_ru": "", "ref": "", "book": "Книга приложения «Детям об Исламе» (islam_kids), гл. 1 «Вопросы и ответы для детей…» (Салим ат-Тавиль, пер. abuhanifa.ru), раздел 11. Поминания Аллаха, вопрос 93"},
+{"id": "dua-eda_do-01", "occasion": "eda_do", "occasion_title": "Перед едой и питьём", "kind": "zikr", "text_ar": "", "translit": "Бисми-Ллях", "text_ru": "С именем Аллаха", "context_ru": "1) Перед едой и питьем", "ref": "", "book": "Книга приложения «Детям об Исламе» (islam_kids), гл. 1 «Вопросы и ответы для детей…» (Салим ат-Тавиль, пер. abuhanifa.ru), раздел 11. Поминания Аллаха, вопрос 95"},
+{"id": "dua-tualet_vhod-01", "occasion": "tualet_vhod", "occasion_title": "Перед входом в туалет", "kind": "zikr", "text_ar": "", "translit": "Бисми-Ллях", "text_ru": "С именем Аллаха", "context_ru": "2) Перед входом в туалет", "ref": "", "book": "Книга приложения «Детям об Исламе» (islam_kids), гл. 1 «Вопросы и ответы для детей…» (Салим ат-Тавиль, пер. abuhanifa.ru), раздел 11. Поминания Аллаха, вопрос 95"},
+{"id": "dua-mechet_vhod-01", "occasion": "mechet_vhod", "occasion_title": "При входе в мечеть", "kind": "zikr", "text_ar": "", "translit": "Бисми-Ллях", "text_ru": "С именем Аллаха", "context_ru": "3) Перед входом в мечеть", "ref": "", "book": "Книга приложения «Детям об Исламе» (islam_kids), гл. 1 «Вопросы и ответы для детей…» (Салим ат-Тавиль, пер. abuhanifa.ru), раздел 11. Поминания Аллаха, вопрос 95"},
+{"id": "dua-mechet_vyhod-01", "occasion": "mechet_vyhod", "occasion_title": "При выходе из мечети", "kind": "zikr", "text_ar": "", "translit": "Бисми-Ллях", "text_ru": "С именем Аллаха", "context_ru": "4) При выходе из мечети", "ref": "", "book": "Книга приложения «Детям об Исламе» (islam_kids), гл. 1 «Вопросы и ответы для детей…» (Салим ат-Тавиль, пер. abuhanifa.ru), раздел 11. Поминания Аллаха, вопрос 95"},
+{"id": "dua-odezhda-01", "occasion": "odezhda", "occasion_title": "Перед снятием одежды", "kind": "zikr", "text_ar": "", "translit": "Бисми-Ллях", "text_ru": "С именем Аллаха", "context_ru": "5) Перед снятием одежды", "ref": "", "book": "Книга приложения «Детям об Исламе» (islam_kids), гл. 1 «Вопросы и ответы для детей…» (Салим ат-Тавиль, пер. abuhanifa.ru), раздел 11. Поминания Аллаха, вопрос 95"},
+{"id": "dua-vhod_v_dom-01", "occasion": "vhod_v_dom", "occasion_title": "При входе в дом", "kind": "zikr", "text_ar": "", "translit": "Бисми-Ллях", "text_ru": "С именем Аллаха", "context_ru": "6) При входе в дом", "ref": "", "book": "Книга приложения «Детям об Исламе» (islam_kids), гл. 1 «Вопросы и ответы для детей…» (Салим ат-Тавиль, пер. abuhanifa.ru), раздел 11. Поминания Аллаха, вопрос 95"},
+{"id": "dua-eda_posle-01", "occasion": "eda_posle", "occasion_title": "После еды и питья", "kind": "zikr", "text_ar": "", "translit": "Аль-хамду ли-Ллях", "text_ru": "Вся хвала Аллаху", "context_ru": "1) После еды и питья", "ref": "", "book": "Книга приложения «Детям об Исламе» (islam_kids), гл. 1 «Вопросы и ответы для детей…» (Салим ат-Тавиль, пер. abuhanifa.ru), раздел 11. Поминания Аллаха, вопрос 96"},
+{"id": "dua-chihanie-01", "occasion": "chihanie", "occasion_title": "Чихнувший", "kind": "zikr", "text_ar": "", "translit": "Аль-хамду ли-Ллях", "text_ru": "Вся хвала Аллаху", "context_ru": "2) После чихания", "ref": "", "book": "Книга приложения «Детям об Исламе» (islam_kids), гл. 1 «Вопросы и ответы для детей…» (Салим ат-Тавиль, пер. abuhanifa.ru), раздел 11. Поминания Аллаха, вопрос 96"},
+{"id": "dua-blagodarnost-01", "occasion": "blagodarnost", "occasion_title": "За любую милость", "kind": "zikr", "text_ar": "", "translit": "Аль-хамду ли-Ллях", "text_ru": "Вся хвала Аллаху", "context_ru": "3) После каждой милости Аллаха, проявленной тебе", "ref": "", "book": "Книга приложения «Детям об Исламе» (islam_kids), гл. 1 «Вопросы и ответы для детей…» (Салим ат-Тавиль, пер. abuhanifa.ru), раздел 11. Поминания Аллаха, вопрос 96"},
+{"id": "dua-otvet_chihnuvshemu-01", "occasion": "otvet_chihnuvshemu", "occasion_title": "Ответ чихнувшему", "kind": "zikr", "text_ar": "", "translit": "Ярхамука-Ллах", "text_ru": "да помилует тебя Аллах", "context_ru": "Женщине говорится: «Ярхамуки-Ллях»", "ref": "", "book": "Книга приложения «Детям об Исламе» (islam_kids), гл. 1 «Вопросы и ответы для детей…» (Салим ат-Тавиль, пер. abuhanifa.ru), раздел 11. Поминания Аллаха, вопрос 97"},
+{"id": "dua-pered_chteniem_korana-01", "occasion": "pered_chteniem_korana", "occasion_title": "Перед чтением Корана", "kind": "zikr", "text_ar": "أعوذ بالله من الشيطان الرجيم", "translit": "Аъузу биЛляхи мин-аш-шайтани-р-раджим", "text_ru": "", "context_ru": "Совершить омовение, а затем произнести слова прибегания к Аллаху за защитой от побиваемого шайтана (аль-истиъаза)", "ref": "", "book": "Книга приложения «Детям об Исламе» (islam_kids), гл. 1 «Вопросы и ответы для детей…» (Салим ат-Тавиль, пер. abuhanifa.ru), раздел 8. Священный Коран, вопрос 69"},
+{"id": "dua-tualet_vhod-02", "occasion": "tualet_vhod", "occasion_title": "Перед входом в туалет", "kind": "zikr", "text_ar": "أعوذ بالله من الشيطان الرجيم", "translit": "Аъузу биЛляхи мин-аш-шайтани-р-раджим", "text_ru": "", "context_ru": "2) Перед входом в туалет", "ref": "", "book": "Книга приложения «Детям об Исламе» (islam_kids), гл. 1 «Вопросы и ответы для детей…» (Салим ат-Тавиль, пер. abuhanifa.ru), раздел 9. Шайтан и лицемеры, вопрос 81; слова истиазы — из вопроса 69 той же книги"},
+{"id": "dua-gnev-01", "occasion": "gnev", "occasion_title": "При гневе", "kind": "zikr", "text_ar": "أعوذ بالله من الشيطان الرجيم", "translit": "Аъузу биЛляхи мин-аш-шайтани-р-раджим", "text_ru": "", "context_ru": "3) При сердитости и злобе", "ref": "", "book": "Книга приложения «Детям об Исламе» (islam_kids), гл. 1 «Вопросы и ответы для детей…» (Салим ат-Тавиль, пер. abuhanifa.ru), раздел 9. Шайтан и лицемеры, вопрос 81; слова истиазы — из вопроса 69 той же книги"},
+{"id": "dua-zikr-01", "occasion": "zikr", "occasion_title": "В любое время", "kind": "zikr", "text_ar": "سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر", "translit": "Субхана-Ллах, уа-ль-хамду ли-Ллях, уа ля иляха илля-Ллах, уа-Ллаху акбар", "text_ru": "Пречист Аллах, Вся хвала принадлежит Аллаху, нет божества достойного поклонения, кроме Аллаха, Аллах Велик.", "context_ru": "", "ref": "", "book": "Книга приложения «Детям об Исламе» (islam_kids), гл. 1 «Вопросы и ответы для детей…» (Салим ат-Тавиль, пер. abuhanifa.ru), раздел 11. Поминания Аллаха, вопрос 87"},
+{"id": "dua-zikr-02", "occasion": "zikr", "occasion_title": "В любое время («сокровище Рая»)", "kind": "zikr", "text_ar": "لا حول ولاقوة إلا بالله", "translit": "Ля хауля уа ля къууата илля би-Лляхи", "text_ru": "Нет силы и мощи кроме как у Аллаха.", "context_ru": "", "ref": "", "book": "Книга приложения «Детям об Исламе» (islam_kids), гл. 1 «Вопросы и ответы для детей…» (Салим ат-Тавиль, пер. abuhanifa.ru), раздел 11. Поминания Аллаха, вопрос 88"},
+{"id": "dua-zikr-03", "occasion": "zikr", "occasion_title": "В любое время", "kind": "zikr", "text_ar": "", "translit": "субхана-Ллахи уа бихамдихи, субхана-Ллахи-ль-Ъазым", "text_ru": "Пречист Аллах и вся хвала Ему, Пречист Превеликий Аллах", "context_ru": "Два слова легки для языка, но весомы на Весах Судного Дня, и любимы для Милостивого", "ref": "Бухари (8563) и Муслим (2694)", "book": "Книга приложения «Детям об Исламе» (islam_kids), гл. 1 «Вопросы и ответы для детей…» (Салим ат-Тавиль, пер. abuhanifa.ru), раздел 11. Поминания Аллаха, вопрос 89"},
+{"id": "dua-za_roditeley-01", "occasion": "za_roditeley", "occasion_title": "Мольба за родителей", "kind": "dua", "text_ar": "رَّبِّ ٱرْحَمْهُمَا كَمَا رَبَّيَانِى صَغِيرًا", "translit": "", "text_ru": "«Господи! Помилуй их, ведь они растили меня ребенком»", "context_ru": "", "ref": "Сура «аль-Исра» 17, аят 24", "book": "Книга приложения «Детям об Исламе» (islam_kids), гл. 1 «Вопросы и ответы для детей…» (Салим ат-Тавиль, пер. abuhanifa.ru), раздел 7. Благочестие к людям, вопрос 65"},
+{"id": "dua-pered_omoveniem-01", "occasion": "pered_omoveniem", "occasion_title": "Перед омовением", "kind": "zikr", "text_ar": "", "translit": "Бисми Ллях", "text_ru": "С именем Аллаха", "context_ru": "Также перед омовением обязательно нужно произнести «Бисми Ллях»", "ref": "", "book": "Книга приложения «Молитва и омовение», 3. Условия молитвы · 4.3. Произнести «Бисми Ллях»"},
+{"id": "dua-utro-02", "occasion": "utro", "occasion_title": "Утром", "kind": "dua", "text_ar": "اللَّهُـمَّ بِكَ أَصْـبَحْنَا، وَبِكَ أَمْسَـيْنَا، وَبِكَ نَـحْـيَا، وَبِكَ نَـمـُوتُ، وَإِلَـيْكَ النُّـشُورُ.", "translit": "Аллахумма, бикя асбахна, ва бикя амсайна, ва бикя нахйа, ва бикя наму-ту ва иляй-кя-н-нушур", "text_ru": "О Аллах, благодаря Тебе мы дожили до утра и благодаря Тебе мы доживём до вечера, благодаря Тебе мы живём, и Ты лишаешь нас жизни, и к Тебе возвращение", "context_ru": "", "ref": "аль-Бухари в «аль-Адаб аль-Муфрад» (1199), Абу Дауд (5068), ат-Тирмизи (3391), ибн Маджах (3868)", "book": "№93 «Утренние и вечерние поминания Аллаха» (подгот. Зиганшин Ильшат, 2-е изд., Эр-Рияд 1438/2016; DOC), утренние поминания №2"},
+{"id": "dua-vecher-02", "occasion": "vecher", "occasion_title": "Вечером", "kind": "dua", "text_ar": "اللَّهُـمَّ بِكَ أَمْسَـيْنَا، وَبِكَ أَصْـبَحْنَا، وَبِكَ نَـحْـيَا، وَبِكَ نَـمـُوتُ، وَإِلَـيْكَ الـمَصِيرُ.", "translit": "Аллахумма, бикя амсайна, ва бикя асбахна, ва бикя нахйа, ва бикя наму-ту ва иляйкя аль-масыйр", "text_ru": "О Аллах благодаря Тебе мы дожили до вечера и благодаря Тебе мы доживём до утра, благодаря Тебе мы живём, и Ты лишаешь нас жизни, и к Тебе возвращение", "context_ru": "", "ref": "аль-Бухари в «аль-Адаб аль-Муфрад» (1199), Абу Дауд (5068), ат-Тирмизи (3391), ибн Маджах (3868)", "book": "№93 «Утренние и вечерние поминания Аллаха» (подгот. Зиганшин Ильшат, 2-е изд., Эр-Рияд 1438/2016; DOC), вечерние поминания №2"},
+{"id": "dua-utro_vecher-03", "occasion": "utro_vecher", "occasion_title": "Утром и вечером (по 3 раза)", "kind": "surah", "text_ar": "", "translit": "", "text_ru": "Скажи: \"Он – Аллах Единый, Аллах Самодостаточный. Он не родил и не был рожден, и нет никого, равного Ему\"", "context_ru": "Чтение суры «аль-Ихлас» (Искренность) три раза", "ref": "ат-Тирмизи (3575), ан-Насаи (5430)", "book": "№93 «Утренние и вечерние поминания Аллаха» (подгот. Зиганшин Ильшат, 2-е изд., Эр-Рияд 1438/2016; DOC), утренние №5 и вечерние №7 — сура «аль-Ихлас»"},
+{"id": "dua-utro_vecher-04", "occasion": "utro_vecher", "occasion_title": "Утром и вечером (по 3 раза)", "kind": "surah", "text_ar": "", "translit": "", "text_ru": "Скажи: \"Я прибегаю к защите Господа рассвета от зла того, что Он сотворил, и от зла мрака, когда он покрывает, и от зла колдуний, дующих на узлы, и от зла завистника, когда он завидует\"", "context_ru": "Чтение суры «аль-Фаляк» (Рассвет) три раза", "ref": "ат-Тирмизи (3575), ан-Насаи (5430)", "book": "№93 «Утренние и вечерние поминания Аллаха» (подгот. Зиганшин Ильшат, 2-е изд., Эр-Рияд 1438/2016; DOC), утренние №5 и вечерние №7 — сура «аль-Фаляк»"},
+{"id": "dua-utro_vecher-05", "occasion": "utro_vecher", "occasion_title": "Утром и вечером (по 3 раза)", "kind": "surah", "text_ar": "", "translit": "", "text_ru": "Скажи: \"Я прибегаю к защите Господа людей, Царя людей, Бога людей, От зла наущателя  исчезающего (при поминании Аллаха), который наущает в груди людей, из числа джиннов и людей\"", "context_ru": "Чтение суры «ан-Нас» («Люди») три раза", "ref": "ат-Тирмизи (3575), ан-Насаи (5430)", "book": "№93 «Утренние и вечерние поминания Аллаха» (подгот. Зиганшин Ильшат, 2-е изд., Эр-Рияд 1438/2016; DOC), утренние №5 и вечерние №7 — сура «ан-Нас»"},
+{"id": "dua-utro_vecher-06", "occasion": "utro_vecher", "occasion_title": "Утром и вечером (по 3 раза)", "kind": "dua", "text_ar": "بِسْـمِ اللهِ الَّذِيْ لَا يَضُـرُّ مَعَ اسْـمِـهِ شَيْءٌ فـِي الأَرْضِ وَ لَا فـِي السَّمـَاءِ، وَهُـوَ السَّمِـيْعُ العَلِـيْمُ.", "translit": "Бисми-Лляхи аллязи ля йадурру ма'а исмихи шайун филь арди ва ля фис-самаи ва хуа ас-Сами'уль 'Алиму", "text_ru": "С именем Аллаха, с именем Которого ничто не причинит вреда ни на земле, ни на небе, ведь Он - Слышащий, Знающий!", "context_ru": "Эти слова следует произносить трижды", "ref": "Абу Дауд (5088), ат-Тирмизи (3388), ибн Маджах (3869", "book": "№93 «Утренние и вечерние поминания Аллаха» (подгот. Зиганшин Ильшат, 2-е изд., Эр-Рияд 1438/2016; DOC), утренние №6 и вечерние №8"},
+{"id": "dua-utro_vecher-07", "occasion": "utro_vecher", "occasion_title": "Утром и вечером (по 7 раз)", "kind": "dua", "text_ar": "حَسْبِـيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ، عَلَـيْهِ تَوَكَّـلْتُ، وَهُوَ رَبُّ العَرْشِ العَظـِيمِ.", "translit": "Хасбия-Ллаху, ля иляха илля хуа, 'аляйхи таваккяльту ва хуа Раббуль 'аршиль 'азыйм", "text_ru": "Достаточно мне Аллаха, нет божества, достойного поклонения, кроме Него, только на Него я уповаю, и Он - Господь великого трона", "context_ru": "Эти слова следует произносить семь раз", "ref": "Абу Дауд (5081)", "book": "№93 «Утренние и вечерние поминания Аллаха» (подгот. Зиганшин Ильшат, 2-е изд., Эр-Рияд 1438/2016; DOC), утренние №8 и вечерние №6"},
+{"id": "dua-utro-05", "occasion": "utro", "occasion_title": "Утром (3 раза)", "kind": "dua", "text_ar": "أَصْبَحْتُ أُثْنِـي عَلَيْكَ حَـمْدًا، وَ أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللهُ.", "translit": "Асбахту усний 'алайкя хамдан ва ашхаду ан ля иляха илля-Ллаху", "text_ru": "Поистине, этим утром я воздаю Тебе хвалу и свидетельствую, что нет никого, достойного поклонения, кроме Аллаха", "context_ru": "Эти слова следует произносить три раза", "ref": "Ан-Насаи в «ас-Сунан аль-кубра» (6/147)", "book": "№93 «Утренние и вечерние поминания Аллаха» (подгот. Зиганшин Ильшат, 2-е изд., Эр-Рияд 1438/2016; DOC), утренние поминания №13"},
+{"id": "dua-vecher-04", "occasion": "vecher", "occasion_title": "Вечером (3 раза)", "kind": "dua", "text_ar": "أَمْسَيْتُ أُثْنِـي عَلَيْكَ حَـمْدًا، وَ أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللهُ.", "translit": "Амсайту усний 'алайкя хамдан dа ашхаду ан ля иляха илля-Ллаху", "text_ru": "Поистине, этим вечером я воздаю Тебе хвалу и свидетельствую, что нет никого, достойного поклонения, кроме Аллаха", "context_ru": "Эти слова следует произносить три раза", "ref": "Ан-Насаи в «ас-Сунан аль-кубра» (6/147)", "book": "№93 «Утренние и вечерние поминания Аллаха» (подгот. Зиганшин Ильшат, 2-е изд., Эр-Рияд 1438/2016; DOC), вечерние поминания №11"},
+{"id": "dua-utro_vecher-11", "occasion": "utro_vecher", "occasion_title": "Утром и вечером (по 100 раз)", "kind": "dua", "text_ar": "سُبْحَـانَ اللهِ وَبِـحَمْـدِهِ.", "translit": "Субхана-Ллахи ва бихамдихи", "text_ru": "Пречист Аллах от всяких недостатков и хвала Ему", "context_ru": "Эти слова следует произносить сто раз", "ref": "Муслим, (2692)", "book": "№93 «Утренние и вечерние поминания Аллаха» (подгот. Зиганшин Ильшат, 2-е изд., Эр-Рияд 1438/2016; DOC), утренние №14 и вечерние №13"},
+{"id": "dua-vecher-05", "occasion": "vecher", "occasion_title": "Вечером", "kind": "dua", "text_ar": "أَعُـوذُ بِكَلِمَـاتِ اللَّهِ الـتَّـامَّـاتِ مِنْ شَـرِّ مَا خَلَقَ.", "translit": "А'узу би-кялимати Лляхи-т-таммати мин шарри ма халяк", "text_ru": "Я прибегаю за защитой к совершенным словам Аллаха от зла того, что Он сотворил", "context_ru": "Эти слова следует произносить один раз вечером", "ref": "Муслим (2709)", "book": "№93 «Утренние и вечерние поминания Аллаха» (подгот. Зиганшин Ильшат, 2-е изд., Эр-Рияд 1438/2016; DOC), вечерние поминания №14"},
+{"id": "dua-posle_omoveniya-01", "occasion": "posle_omoveniya", "occasion_title": "После омовения", "kind": "dua", "text_ar": "أَشْهَدُ أَنْ لا إِلَـهَ إِلاّ اللهُ وَحْدَهُ لا شَريـكَ لَـهُ وَأَشْهَدُ أَنَّ مُحَمّـداً عَبْـدُهُ وَرَسـولُـه", "translit": "Ашхаду ан ля иляха илля-Ллах уахдаху ля шарика лях, уа ашхаду анна Мухаммадан ‘абдуху уа расулюху", "text_ru": "Свидетельствую, что нет божества достойного поклонения, кроме одного лишь Аллаха, у которого нет сотоварища, и свидетельствую, что Мухаммад — Его раб и Его посланник", "context_ru": "", "ref": "Муслим 234", "book": "toislam.ws, рубрика «Азкары и дуа»: «Что следует говорить после омовения?» (https://toislam.ws/athkar_ua_dua/dua_after_wudu)"},
+{"id": "dua-posle_omoveniya-02", "occasion": "posle_omoveniya", "occasion_title": "После омовения", "kind": "dua", "text_ar": "اللّهُـمَّ اجْعَلنـي مِنَ التَّـوّابينَ وَاجْعَـلْني مِنَ المتَطَهّـرين", "translit": "Аллахумма джальни мина ттауабин уа джальни миналь-мутатаххирин", "text_ru": "О Аллах, сделай меня одним из кающихся и сделай меня (одним) из очищающихся", "context_ru": "", "ref": "ат-Тирмизи 55", "book": "toislam.ws, рубрика «Азкары и дуа»: «Что следует говорить после омовения?» (https://toislam.ws/athkar_ua_dua/dua_after_wudu)"},
+{"id": "dua-razgovenie-01", "occasion": "razgovenie", "occasion_title": "При разговении (ифтар)", "kind": "dua", "text_ar": "", "translit": "Захаба ззама-у уабталлятиль-‘урукъ, уа сабаталь-аджру инша-Аллах.", "text_ru": "Ушла жажда, и жилы наполнились влагой, и награда уже ждет, если будет угодно Аллаху", "context_ru": "Пророк, мир ему и благословение Аллаха, после разговения говорил", "ref": "Абу Дауд 2357, аль-Байхакъи 4/239", "book": "toislam.ws, рубрика «Азкары и дуа»: «Мольба при разговении (ифтар)» (https://toislam.ws/athkar_ua_dua/dua_iftar)"},
+{"id": "dua-laylat_al_qadr-01", "occasion": "laylat_al_qadr", "occasion_title": "В Ночь предопределения", "kind": "dua", "text_ar": "", "translit": "Аллахумма иннака ‘афуун, тухиббуль-‘афуа фа‘фу‘анни", "text_ru": "О Аллах, поистине, Ты – Прощающий, Ты любишь прощать, так прости же меня!", "context_ru": "", "ref": "ат-Тирмизи, Ибн Маджах, аль-Хаким", "book": "toislam.ws, рубрика «Азкары и дуа»: «О мольбе в Ночь предопределения (Лейлятуль-къадр)» (https://toislam.ws/athkar_ua_dua/dua_lyailyatul_qadr)"},
+{"id": "dua-vyhod_iz_doma-01", "occasion": "vyhod_iz_doma", "occasion_title": "При выходе из дома", "kind": "dua", "text_ar": "بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلاَحَوْلَ وَلاَقُوَّةَ إِلاَّ بِاللَّهِ", "translit": "Бисми-Лляхи тауаккальту ‘аля-Ллахи уа ля хауля уа ля къууата илля би-Ллях", "text_ru": "С именем Аллаха, на Аллаха я уповаю, и нет мощи и силы кроме, как от Аллаха", "context_ru": "", "ref": "Абу Дауд 5090, ат-Тирмизи 3426", "book": "toislam.ws, рубрика «Азкары и дуа»: «Деяния, оберегающие раба Аллаха (статья)» (https://toislam.ws/athkar_ua_dua/190-deyaniya)"},
+{"id": "dua-vhod_v_dom-02", "occasion": "vhod_v_dom", "occasion_title": "При входе в пустой дом", "kind": "zikr", "text_ar": "", "translit": "ас-Саляму ’алейна уа ’аля ’ибади-Лляхи ссалихин", "text_ru": "Мир нам и праведным рабам Аллаха!", "context_ru": "", "ref": "аль-Бухари в «аль-Адабуль-муфрад» 1055", "book": "toislam.ws, рубрика «Азкары и дуа»: «О саламе при входе в пустой дом или дом, где спит человек» (https://toislam.ws/athkar_ua_dua/o_salame_pri_vhode_v_pustoi_dom)"},
+{"id": "dua-udivlenie-01", "occasion": "udivlenie", "occasion_title": "При удивлении", "kind": "zikr", "text_ar": "", "translit": "Аллаху акбар", "text_ru": "", "context_ru": "При удивлении и т.п. узаконено произносить слова «Аллаху акбар» или «Субхана-Ллах»", "ref": "аль-Бухари и Муслим", "book": "toislam.ws, рубрика «Азкары и дуа»: «Что следует говорить при удивлении?» (https://toislam.ws/athkar_ua_dua/udivlenie)"},
+{"id": "dua-udivlenie-02", "occasion": "udivlenie", "occasion_title": "При удивлении", "kind": "zikr", "text_ar": "", "translit": "Субхана-Ллах", "text_ru": "", "context_ru": "При удивлении и т.п. узаконено произносить слова «Аллаху акбар» или «Субхана-Ллах»", "ref": "Ахмад 5/218, ат-Тирмизи 2181, Ибн Хиббан 6702, аль-Хумайди 848", "book": "toislam.ws, рубрика «Азкары и дуа»: «Что следует говорить при удивлении?» (https://toislam.ws/athkar_ua_dua/udivlenie)"},
+{"id": "dua-oshibka-01", "occasion": "oshibka", "occasion_title": "При ошибке, оплошности", "kind": "zikr", "text_ar": "", "translit": "Астагъфиру-Ллах", "text_ru": "", "context_ru": "их лучше произносить при ошибке или оплошности", "ref": "Ахмад 3/354", "book": "toislam.ws, рубрика «Азкары и дуа»: «Что следует говорить при удивлении?» (https://toislam.ws/athkar_ua_dua/udivlenie)"},
+{"id": "dua-posle_sobraniya-01", "occasion": "posle_sobraniya", "occasion_title": "После собрания (вставая с места)", "kind": "dua", "text_ar": "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ ، أَشْهَدُ أَنْ لا إِلَهَ إِلا أَنْتَ ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ", "translit": "Субханака Аллахумма уа бихамдика, ашхаду ан ля иляха илля анта, астагфирука уа атубу иляйка", "text_ru": "Пречист Ты Аллах, и хвала Тебе, свидетельствую, что нет никого достойного поклонения кроме Тебя, прошу прощения у Тебя и каюсь Тебе", "context_ru": "", "ref": "«Сунан» у абу Дауда, под номером 4859", "book": "toislam.ws, рубрика «Азкары и дуа»: «Что следует произносить после собрания?» (https://toislam.ws/athkar_ua_dua/zikr_bagda_majalis)"},
+{"id": "dua-pechal-01", "occasion": "pechal", "occasion_title": "При горе, беде, тревоге", "kind": "dua", "text_ar": "لاَ إِلَهَ إِلاَّ أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ", "translit": "Ля иляха илля Анта, субханака, инни кунту мина-ззалимин", "text_ru": "Нет божества, кроме Тебя. Преславен Ты! Поистине, я был из числа несправедливых", "context_ru": "", "ref": "аль-Хаким 1/505 и Ибн Аби ад-Дунья в “аль-Фарадж ба’да аш-шидда” 10", "book": "toislam.ws, рубрика «Азкары и дуа»: «Мольба пророка Йунуса, мир ему» (https://toislam.ws/athkar_ua_dua/dua_quran_21_87)"},
+{"id": "dua-pechal-02", "occasion": "pechal", "occasion_title": "При грусти, беде, болезни", "kind": "dua", "text_ar": "اللهُ رَبِّ، لاَشَرِيكَ لَهُ", "translit": "Аллаху Рабби, ля шарика ляху", "text_ru": "Аллах мой Господь, нет у Него сотоварища", "context_ru": "", "ref": "ат-Табарани", "book": "toislam.ws, рубрика «Азкары и дуа»: «Деяния, оберегающие раба Аллаха (статья)» (https://toislam.ws/athkar_ua_dua/190-deyaniya)"},
+{"id": "dua-pechal-03", "occasion": "pechal", "occasion_title": "При скорби", "kind": "dua", "text_ar": "اللهُ اللهُ رَبِّ لا أُشْـرِكُ بِهِ شَيْـئاً", "translit": "Аллаху, Аллаху Рабби ля ушрику бихи шай-ан", "text_ru": "Аллах, Аллах, Господь мой, никому не поклоняюсь я наряду с Ним!", "context_ru": "", "ref": "Абу Дауд 1525 и Ибн Маджах 3882", "book": "toislam.ws, рубрика «Азкары и дуа»: «Зикры как лечение от тревоги и печали» (https://toislam.ws/athkar_ua_dua/zikry_lechenie_ot_trevogi_i_pechali)"},
+{"id": "dua-beda-01", "occasion": "beda", "occasion_title": "При несчастье, потере", "kind": "zikr", "text_ar": "إنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ", "translit": "Инна ли-Лляхи уа инна илейхи раджи’ун.", "text_ru": "Поистине, мы принадлежим Аллаху и к Нему мы вернемся!", "context_ru": "", "ref": "аль-Бакъара 2: 156; Муслим 918", "book": "toislam.ws, рубрика «Азкары и дуа»: «Мольба Умм Салямы, да будет доволен ею Аллах» (https://toislam.ws/athkar_ua_dua/dua_umm_salama)"},
+{"id": "dua-beda-02", "occasion": "beda", "occasion_title": "При несчастье (продолжение)", "kind": "dua", "text_ar": "الَّلهُمَّ أَجُرْنِي فِي مُِصيبَتِي وَأَخْلِفْ لِي خَيْرًا مِنْهَا", "translit": "Аллахумма аджурни фи мусыбати уа ахлиф ли хайран минха", "text_ru": "О Аллах, вознагради меня в несчастье моем и дай мне взамен нечто лучшее!", "context_ru": "", "ref": "Муслим 918", "book": "toislam.ws, рубрика «Азкары и дуа»: «Мольба Умм Салямы, да будет доволен ею Аллах» (https://toislam.ws/athkar_ua_dua/dua_umm_salama)"},
+{"id": "dua-bol-01", "occasion": "bol", "occasion_title": "При боли (3 раза)", "kind": "zikr", "text_ar": "بِسْمِ اللَّهِ", "translit": "Бисми-Ллях", "text_ru": "С именем Аллаха!", "context_ru": "Положи руку на то место, которое болит, и трижды скажи", "ref": "Муслим 2202", "book": "toislam.ws, рубрика «Азкары и дуа»: «Деяния, оберегающие раба Аллаха (статья)» (https://toislam.ws/athkar_ua_dua/190-deyaniya)"},
+{"id": "dua-bol-02", "occasion": "bol", "occasion_title": "При боли (7 раз)", "kind": "dua", "text_ar": "اَعُوذُ بِعِزَّةِ اللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَ أُحَاذِرُ", "translit": "А‘узу би-‘иззати-Лляхи уа къудратихи мин шарри ма аджиду уа ухазир", "text_ru": "Прибегаю к величию Аллаха и Его могуществу от зла того, что я ощущаю и чего опасаюсь!", "context_ru": "после чего скажи семь раз", "ref": "Муслим 2202", "book": "toislam.ws, рубрика «Азкары и дуа»: «Деяния, оберегающие раба Аллаха (статья)» (https://toislam.ws/athkar_ua_dua/190-deyaniya)"},
+{"id": "dua-strah-01", "occasion": "strah", "occasion_title": "При страхе, опасности", "kind": "dua", "text_ar": "حَسْبُنَا اللّهُ وَنِعْمَ الْوَكِيلُ", "translit": "Хасбуна-Ллаху уа ни’маль-Уакиль", "text_ru": "Достаточно нам Аллаха, прекрасный Он Покровитель!", "context_ru": "такие слова произнес Ибрахим, мир ему, когда его бросили в огонь", "ref": "Али Имран 3: 173; аль-Бухари 4563", "book": "toislam.ws, рубрика «Азкары и дуа»: «Деяния, оберегающие раба Аллаха (статья)» (https://toislam.ws/athkar_ua_dua/190-deyaniya)"},
+{"id": "dua-son-03", "occasion": "son", "occasion_title": "Перед сном", "kind": "surah", "text_ar": "", "translit": "", "text_ru": "", "context_ru": "Чтение аята “аль-Курсий” перед сном", "ref": "аль-Бухари 2311", "book": "toislam.ws, рубрика «Азкары и дуа»: «Деяния, оберегающие раба Аллаха (статья)» (https://toislam.ws/athkar_ua_dua/190-deyaniya)"},
+{"id": "dua-vozvrashchenie_iz_poezdki-01", "occasion": "vozvrashchenie_iz_poezdki", "occasion_title": "Возвращаясь из поездки", "kind": "dua", "text_ar": "", "translit": "Айибуна, тааибуна, 'абидуна ли-Раббина хамидун!", "text_ru": "Мы возвращаемся, каемся, поклоняемся и воздаём хвалу Господу нашему!", "context_ru": "При возвращении обратно следует произнести те же самые слова, добавив к ним следующее", "ref": "", "book": "№408 «Мольбы из Корана и Сунны» (по сборнику шейха Абдуль-Мухсина; PDF), разд. 1"}
+];
+
+const BY_ID = {};
+DUAS.forEach(function(d){ BY_ID[d.id] = d; });
+
+/* ---------- значки (абстрактные, без живых существ) ---------- */
+function svg(p){ return '<svg class="i" viewBox="0 0 32 32" aria-hidden="true">' + p + '</svg>'; }
+const ICON = {
+  sunrise: svg('<path d="M4 24h24M9 24a7 7 0 0 1 14 0M16 9v4M7.5 14l2.2 2.2M24.5 14l-2.2 2.2M11 28h10"/>'),
+  sun: svg('<circle cx="16" cy="16" r="5"/><path d="M16 4v3M16 25v3M4 16h3M25 16h3M7.5 7.5l2 2M22.5 22.5l2 2M24.5 7.5l-2 2M9.5 22.5l-2 2"/>'),
+  door: svg('<path d="M9 28V5h14v23M6 28h20"/><circle cx="19.5" cy="17" r="1.2"/>'),
+  doorOut: svg('<path d="M6 28V5h12v23M3 28h18"/><circle cx="15" cy="17" r="1.1"/><path d="M21 16h8M26 13l3 3-3 3"/>'),
+  drop: svg('<path d="M16 4c5 7 8.5 11.5 8.5 16a8.5 8.5 0 0 1-17 0C7.5 15.5 11 11 16 4z"/><path d="M12 20a4 4 0 0 0 3 4"/>'),
+  bowl: svg('<path d="M4.5 16h23a11.5 11.5 0 0 1-23 0zM11 28h10M12 5c-1.2 1.6 1.2 2.6 0 4.5M16 4c-1.2 1.6 1.2 2.6 0 4.5M20 5c-1.2 1.6 1.2 2.6 0 4.5"/>'),
+  bowlDone: svg('<path d="M4.5 16h23a11.5 11.5 0 0 1-23 0zM11 28h10M11.5 8.5l3 3 6-6"/>'),
+  chat: svg('<path d="M5 7h22v14H14l-6 5v-5H5z"/><path d="M11 14h10"/>'),
+  dome: svg('<path d="M5 28h22M8 28V17h16v11M8 17a8 8 0 0 1 16 0M16 9V5M14 28v-4a2 2 0 0 1 4 0v4"/><path d="M17.5 4.5a1.8 1.8 0 1 0 0 2.6"/>'),
+  book: svg('<path d="M16 9c-3-2-7-2.3-11-1.2v17c4-1.1 8-.8 11 1.2 3-2 7-2.3 11-1.2v-17C23 6.7 19 7 16 9zM16 9v17"/>'),
+  house: svg('<path d="M4.5 15L16 5.5 27.5 15M8 12.5V27h16V12.5M13.5 27v-6.5h5V27"/>'),
+  sunset: svg('<path d="M4 21h24M9 21a7 7 0 0 1 14 0M4 26h24M16 5v6M13 8.5l3 3 3-3"/>'),
+  hanger: svg('<path d="M13.5 9.5A2.5 2.5 0 1 1 16 12v2.5L4.5 23h23L16 14.5"/>'),
+  moon: svg('<path d="M20 5a11 11 0 1 0 7 17 9 9 0 0 1-7-17z"/><path d="M25 6v4M23 8h4"/>'),
+  star: svg('<path d="M16 4.5l3.4 7 7.6 1-5.5 5.3 1.3 7.6L16 21.8l-6.8 3.6 1.3-7.6L5 12.5l7.6-1z"/>'),
+  spark: svg('<path d="M16 4v6M16 22v6M4 16h6M22 16h6M8 8l3.5 3.5M20.5 20.5L24 24M24 8l-3.5 3.5M11.5 20.5L8 24"/>'),
+  sparkles: svg('<path d="M12 5l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM23 17l1.2 3.3 3.3 1.2-3.3 1.2L23 26l-1.2-3.3-3.3-1.2 3.3-1.2z"/>'),
+  octa: svg('<rect x="8" y="8" width="16" height="16" rx="1.5"/><rect x="8" y="8" width="16" height="16" rx="1.5" transform="rotate(45 16 16)"/><circle cx="16" cy="16" r="3"/>'),
+  heart: svg('<path d="M16 26.5S5.5 20.5 5.5 12.8A5.3 5.3 0 0 1 16 10.6a5.3 5.3 0 0 1 10.5 2.2C26.5 20.5 16 26.5 16 26.5z"/>'),
+  undo: svg('<path d="M10 12h11a6 6 0 0 1 0 12h-7M14 7.5L9.5 12l4.5 4.5"/>'),
+  flame: svg('<path d="M16 4c1 5 7.5 7.5 7.5 14.5a7.5 7.5 0 0 1-15 0c0-4 2.5-6 3-9 2 2 3 3.5 3 5.5 2.5-3 1.5-7.5 1.5-11z"/>'),
+  cloudRain: svg('<path d="M9 19.5a5 5 0 0 1 .8-9.9 7 7 0 0 1 13.4 1.6 4.2 4.2 0 0 1-.2 8.3z"/><path d="M11 23l-1 3M16 23l-1 3M21 23l-1 3"/>'),
+  cloud: svg('<path d="M9 23a5.5 5.5 0 0 1 .8-11 7.5 7.5 0 0 1 14.4 1.8A4.6 4.6 0 0 1 24 23z"/>'),
+  plus: svg('<rect x="5" y="5" width="22" height="22" rx="7"/><path d="M16 10.5v11M10.5 16h11"/>'),
+  shield: svg('<path d="M16 4l10 4v7c0 7-4.5 11-10 13-5.5-2-10-6-10-13V8z"/><path d="M12 16l3 3 5-6"/>'),
+  rug: svg('<rect x="8" y="6" width="16" height="20" rx="2"/><path d="M8 3v3M12 3v3M16 3v3M20 3v3M24 3v3M8 26v3M12 26v3M16 26v3M20 26v3M24 26v3M16 11l4 5-4 5-4-5z"/>'),
+  crescent: svg('<path d="M18 5a11 11 0 1 0 9 15A9 9 0 0 1 18 5z"/><path d="M24 9l.9 1.9 2.1.3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1-1.5-1.4 2.1-.3z"/>'),
+  stars: svg('<path d="M10 5l1.6 3.4 3.7.5-2.7 2.6.7 3.7L10 13.4l-3.3 1.8.7-3.7-2.7-2.6 3.7-.5zM22 13l1.6 3.4 3.7.5-2.7 2.6.7 3.7-3.3-1.8-3.3 1.8.7-3.7-2.7-2.6 3.7-.5zM9 22l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2L5.8 24.3 8 24z"/>'),
+  road: svg('<path d="M9 28L14 4M23 28L18 4M16 8v3M16 15v3M16 22v3"/>'),
+  check: svg('<path d="M7 16.5l6 6L25 10"/>'),
+  speaker: svg('<path d="M5 12h5l6-5v18l-6-5H5z"/><path d="M20.5 11.5a6 6 0 0 1 0 9M23.5 8a10.5 10.5 0 0 1 0 16"/>'),
+  parts: svg('<path d="M5 9h8M17 9h10M5 16h12M21 16h6M5 23h6M15 23h12"/>'),
+  back: svg('<path d="M19 6l-10 10 10 10"/>'),
+  next: svg('<path d="M13 6l10 10-10 10"/>'),
+  ask: svg('<path d="M5 7h22v14H14l-6 5v-5H5z"/><path d="M13.5 11.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6M16 18v.3"/>'),
+  blocks: svg('<rect x="4" y="7" width="10" height="7" rx="2"/><rect x="17" y="7" width="11" height="7" rx="2"/><rect x="4" y="18" width="14" height="7" rx="2"/><path d="M22 21.5h6M25 18.5v6"/>'),
+  order: svg('<path d="M13 8h14M13 16h14M13 24h14"/><path d="M5 6.5l2-1.5v6M5 15a2 2 0 1 1 3 1.7L5 19.5h3.5M5 22.5h3l-1.5 2a1.8 1.8 0 1 1-1.5 2.8"/>'),
+  medal: svg('<circle cx="16" cy="16" r="11"/><path d="M10.5 16.5l4 4 7-8"/>')
+};
+
+/* ---------- моменты дня ---------- */
+const DAY = [
+  {key:'wake',    phase:'dawn',    title:'Проснулся',            icon:'sunrise',  occ:['probuzhdenie']},
+  {key:'morning', phase:'dawn',    title:'Утренние поминания',   icon:'sun',      occ:['utro','utro_vecher'], link:'m'},
+  {key:'toilet',  phase:'morning', title:'Туалет',               icon:'door',     occ:['tualet_vhod']},
+  {key:'wudu',    phase:'morning', title:'Омовение',             icon:'drop',     occ:['pered_omoveniem','posle_omoveniya']},
+  {key:'eat1',    phase:'morning', title:'Перед едой',           icon:'bowl',     occ:['eda_do']},
+  {key:'eat2',    phase:'morning', title:'После еды',            icon:'bowlDone', occ:['eda_posle']},
+  {key:'out',     phase:'day',     title:'Выхожу из дома',       icon:'doorOut',  occ:['vyhod_iz_doma']},
+  {key:'meet',    phase:'day',     title:'Встреча',              icon:'chat',     occ:['privetstvie']},
+  {key:'mosque',  phase:'day',     title:'Мечеть',               icon:'dome',     occ:['mechet_vhod','mechet_vyhod']},
+  {key:'quran',   phase:'day',     title:'Читаю Коран',          icon:'book',     occ:['pered_chteniem_korana']},
+  {key:'home',    phase:'evening', title:'Вхожу в дом',          icon:'house',    occ:['vhod_v_dom']},
+  {key:'evening', phase:'evening', title:'Вечерние поминания',   icon:'sunset',   occ:['vecher','utro_vecher'], link:'e'},
+  {key:'clothes', phase:'night',   title:'Переодеваюсь',         icon:'hanger',   occ:['odezhda']},
+  {key:'sleep',   phase:'night',   title:'Перед сном',           icon:'moon',     occ:['son']}
+];
+const PHASES = [
+  {key:'dawn', label:'Рассвет'}, {key:'morning', label:'Утро'}, {key:'day', label:'День'},
+  {key:'evening', label:'Вечер'}, {key:'night', label:'Ночь'}
+];
+const ANY = [
+  {key:'sneeze',  title:'Чихание',            icon:'spark',     occ:['chihanie','otvet_chihnuvshemu']},
+  {key:'thanks',  title:'За любую милость',   icon:'star',      occ:['blagodarnost']},
+  {key:'zikr',    title:'В любое время',      icon:'octa',      occ:['zikr']},
+  {key:'parents', title:'За родителей',       icon:'heart',     occ:['za_roditeley']},
+  {key:'wonder',  title:'Удивился',           icon:'sparkles',  occ:['udivlenie']},
+  {key:'mistake', title:'Ошибся',             icon:'undo',      occ:['oshibka']},
+  {key:'anger',   title:'Сержусь',            icon:'flame',     occ:['gnev']},
+  {key:'sad',     title:'Грустно',            icon:'cloudRain', occ:['pechal']},
+  {key:'loss',    title:'Беда, потеря',       icon:'cloud',     occ:['beda']},
+  {key:'pain',    title:'Больно',             icon:'plus',      occ:['bol']},
+  {key:'fear',    title:'Страшно',            icon:'shield',    occ:['strah']},
+  {key:'sit',     title:'Встаю с собрания',   icon:'rug',       occ:['posle_sobraniya']}
+];
+const SPECIAL = [
+  {key:'iftar', title:'Ифтар',                 icon:'crescent', occ:['razgovenie']},
+  {key:'qadr',  title:'Ночь предопределения',  icon:'stars',    occ:['laylat_al_qadr']},
+  {key:'trip',  title:'Вернулся из поездки',   icon:'road',     occ:['vozvrashchenie_iz_poezdki']}
+];
+const ALL_GROUPS = DAY.concat(ANY, SPECIAL);
+const GROUP_BY_KEY = {};
+ALL_GROUPS.forEach(function(g){ GROUP_BY_KEY[g.key] = g; });
+
+function duasOf(g){ return DUAS.filter(function(d){ return g.occ.indexOf(d.occasion) >= 0; }); }
+function groupOf(d){
+  for (var i = 0; i < ALL_GROUPS.length; i++) if (ALL_GROUPS[i].occ.indexOf(d.occasion) >= 0) return ALL_GROUPS[i];
+  return {key:'', title:d.occasion_title, icon:'octa', occ:[d.occasion]};
+}
+
+/* ---------- хранение ---------- */
+const KEY_L = 'pik-duas-learned-v1', KEY_AE = 'pik-duas-ae-v1';
+function load(k){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch(e){ return null; } }
+function save(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+function drop(k){ try { localStorage.removeItem(k); } catch(e){} }
+function today(){ var d = new Date(); return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(); }
+var learned = new Set((load(KEY_L) || []).filter(function(id){ return BY_ID[id]; }));
+var ae = load(KEY_AE);
+if (!ae || ae.date !== today() || !Array.isArray(ae.m) || !Array.isArray(ae.e)) ae = {date:today(), m:[], e:[]};
+function saveLearned(){ save(KEY_L, Array.from(learned)); }
+function toggleLearned(id){ if (learned.has(id)) learned.delete(id); else learned.add(id); saveLearned(); }
+
+/* ---------- голос: только русский, только по нажатию ---------- */
+var ruVoice = null;
+function pickVoice(){
+  try {
+    var list = window.speechSynthesis.getVoices() || [];
+    ruVoice = list.filter(function(v){ return /^ru([-_]|$)/i.test(v.lang); })[0] || null;
+  } catch(e){ ruVoice = null; }
+}
+try { if ('speechSynthesis' in window) { pickVoice(); window.speechSynthesis.onvoiceschanged = pickVoice; } } catch(e){}
+function speak(text){
+  try {
+    if (!text || !('speechSynthesis' in window)) return;
+    var s = window.speechSynthesis;
+    s.cancel();
+    if (!ruVoice) pickVoice();
+    var voices = s.getVoices() || [];
+    if (!voices.length) return;            /* голосов нет — тихо ничего не делаем */
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ru-RU';
+    if (ruVoice) u.voice = ruVoice;
+    u.rate = 0.9;
+    s.speak(u);
+  } catch(e){}
+}
+function stopSpeak(){ try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch(e){} }
+
+/* ---------- помощники ---------- */
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function norm(s){ return String(s || '').toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9 ]/g,' ').replace(/\s+/g,' ').trim(); }
+function plural(n, one, few, many){ var a = n % 10, b = n % 100; if (a === 1 && b !== 11) return one; if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return few; return many; }
+function previewText(d){ return d.translit || d.text_ru || d.context_ru; }
+function previewSub(d){ return (d.translit && d.text_ru) ? d.text_ru : ''; }
+/* Части для заучивания: по запятым; слишком длинную часть — по 3–4 слова. */
+function splitParts(s){
+  var out = [];
+  (String(s).match(/[^,]+,?/g) || []).forEach(function(p){
+    p = p.trim(); if (!p) return;
+    var w = p.split(/\s+/);
+    if (w.length <= 6) { out.push(p); return; }
+    var n = Math.ceil(w.length / 4), size = Math.ceil(w.length / n);
+    for (var i = 0; i < w.length; i += size) out.push(w.slice(i, i + size).join(' '));
+  });
+  return out;
+}
+function learnedIn(list){ return list.filter(function(d){ return learned.has(d.id); }).length; }
+function srcLine(d){ return 'Источник: ' + esc(d.book) + (d.ref ? ' · ' + esc(d.ref) : ''); }
+
+var main = document.getElementById('main');
+var prevHash = '#day', dayScroll = 0, curHash = '';
+
+function topBar(title, backTo){
+  return '<div class="top pad"><a class="back" href="' + esc(backTo) + '" aria-label="Назад">' + ICON.back + '</a><div class="ttl">' + esc(title) + '</div></div>';
+}
+
+/* ---------- экран «Мой день» ---------- */
+function duaRow(d){
+  var on = learned.has(d.id), sub = previewSub(d);
+  return '<li><a class="row" href="#dua/' + d.id + '"><span class="row-body"><span class="row-t">' + esc(previewText(d)) + '</span>' +
+    (sub ? '<span class="row-s">' + esc(sub) + '</span>' : '') + '</span>' +
+    '<span class="row-ok' + (on ? ' on' : '') + '" role="img" aria-label="' + (on ? 'выучено' : 'ещё не выучено') + '">' + ICON.check + '</span></a></li>';
+}
+function momentCard(m){
+  var ds = duasOf(m), n = learnedIn(ds);
+  return '<section class="moment" aria-labelledby="m-' + m.key + '"><div class="m-head"><span class="m-ico">' + ICON[m.icon] + '</span><div><h3 id="m-' + m.key + '">' + esc(m.title) + '</h3>' +
+    '<div class="m-sub">' + ds.length + ' ' + plural(ds.length, 'дуа', 'дуа', 'дуа') + (n ? ' · выучено ' + n : '') + '</div></div></div>' +
+    '<ul class="m-list">' + ds.map(duaRow).join('') + '</ul>' +
+    (m.link ? '<a class="m-link" href="#ae/' + m.link + '">' + (m.link === 'm' ? 'Отметить утренние' : 'Отметить вечерние') + ' поминания</a>' : '') +
+    '</section>';
+}
+function tile(g){
+  var ds = duasOf(g), n = learnedIn(ds);
+  return '<a class="tile" href="#group/' + g.key + '"><span class="m-ico">' + ICON[g.icon] + '</span><b>' + esc(g.title) + '</b><span class="n">' + ds.length + ' дуа' + (n ? ' · выучено ' + n : '') + '</span></a>';
+}
+function renderDay(){
+  var total = DUAS.length, n = learned.size;
+  var h = '<div class="feed"><header class="hero pad"><h1>Дуа на каждый день</h1><p class="lead">Что говорить от пробуждения до сна</p>' +
+    '<div class="prog"><span>Выучено ' + n + ' из ' + total + '</span><span class="bar" aria-hidden="true"><i style="width:' + Math.round(n / total * 100) + '%"></i></span></div>' +
+    '<svg class="hero-sun" viewBox="0 0 360 56" preserveAspectRatio="none" aria-hidden="true"><circle cx="180" cy="62" r="40" fill="#FFD9A0"/><circle cx="180" cy="62" r="28" fill="#FFC77A"/><path d="M0 50 Q90 40 180 46 T360 44 V56 H0z" fill="#F9CDB3"/></svg></header>';
+  PHASES.forEach(function(p){
+    var ms = DAY.filter(function(m){ return m.phase === p.key; });
+    h += '<div class="phase ph-' + p.key + ' pad"><div class="ph-label">' + esc(p.label) + '</div>' +
+      (p.key === 'night' ? '<svg class="stars" viewBox="0 0 360 30" aria-hidden="true" fill="#FFF6D6"><circle cx="30" cy="10" r="1.6"/><circle cx="90" cy="22" r="1.2"/><circle cx="150" cy="8" r="1.8"/><circle cx="215" cy="20" r="1.3"/><circle cx="280" cy="9" r="1.6"/><circle cx="335" cy="24" r="1.2"/></svg>' : '') +
+      ms.map(momentCard).join('') + '</div>';
+  });
+  h += '<div class="phase ph-any pad"><div class="ph-label">Когда случается</div><p class="ph-note">В любой момент дня</p><div class="tiles">' + ANY.map(tile).join('') + '</div>' +
+    '<div class="ph-label" style="margin-top:18px">Особые дни</div><div class="tiles">' + SPECIAL.map(tile).join('') + '</div></div></div>';
+  main.innerHTML = h;
+}
+
+/* ---------- экран группы ---------- */
+function renderGroup(key){
+  var g = GROUP_BY_KEY[key]; if (!g) return renderDay();
+  var ds = duasOf(g);
+  main.innerHTML = topBar(g.title, '#day') + '<div class="pad"><section class="moment"><div class="m-head"><span class="m-ico">' + ICON[g.icon] + '</span><div><h3>' + esc(g.title) + '</h3><div class="m-sub">' + ds.length + ' дуа · выучено ' + learnedIn(ds) + '</div></div></div><ul class="m-list">' + ds.map(duaRow).join('') + '</ul></section></div>';
+}
+
+/* ---------- карточка дуа ---------- */
+function renderDua(id){
+  var d = BY_ID[id]; if (!d) return renderDay();
+  var g = groupOf(d), on = learned.has(d.id);
+  var partsFrom = d.translit ? 'tr' : (d.text_ru ? 'ru' : '');
+  var sibs = duasOf(g).filter(function(x){ return x.id !== d.id; });
+  var back = prevHash || '#day';
+  var h = topBar(g.title, back) + '<div class="pad"><article class="dua" aria-labelledby="dua-h">' +
+    '<div class="chip">' + ICON[g.icon] + '<span id="dua-h">' + esc(d.occasion_title) + '</span></div>';
+  if (d.text_ar) h += '<p class="ar" dir="rtl" lang="ar">' + esc(d.text_ar) + '</p>';
+  if (d.translit) h += '<div class="blk"><div class="lbl">Как произносить</div><p class="tr" id="trText">' + esc(d.translit) + '</p></div>';
+  if (d.text_ru) h += '<div class="blk"><div class="lbl">Перевод</div><p class="ru" id="ruText">' + esc(d.text_ru) + '</p></div>';
+  h += '<div class="parts" id="partsBox" hidden></div>';
+  if (!d.text_ar && !d.translit && !d.text_ru) h += '<p class="note">Сам текст в этой записи не приведён — есть только, когда его читать.</p>';
+  if (d.context_ru) h += '<div class="blk when"><div><div class="lbl">Когда говорить</div><p>' + esc(d.context_ru) + '</p></div><button class="ib" type="button" id="sayCtx" aria-label="Послушать, когда говорить">' + ICON.speaker + '</button></div>';
+  h += '<div class="actions">';
+  if (d.text_ru) h += '<button class="btn primary" type="button" id="sayRu">' + ICON.speaker + 'Послушать перевод</button>';
+  if (partsFrom) h += '<button class="btn" type="button" id="partsBtn">' + ICON.parts + 'Повторяю по частям</button>';
+  h += '<button class="btn' + (on ? ' on' : '') + '" type="button" id="learnBtn" aria-pressed="' + on + '">' + ICON.check + '<span>' + (on ? 'Выучил' : 'Я выучил') + '</span></button></div>';
+  h += '<p class="src">' + srcLine(d) + '</p></article>';
+  if (sibs.length) h += '<section class="sib"><h3>Ещё в этот момент</h3><ul class="m-list">' + sibs.map(duaRow).join('') + '</ul></section>';
+  h += '</div>';
+  main.innerHTML = h;
+
+  var el;
+  if ((el = document.getElementById('sayRu'))) el.onclick = function(){ speak(d.text_ru); };
+  if ((el = document.getElementById('sayCtx'))) el.onclick = function(){ speak(d.context_ru); };
+  document.getElementById('learnBtn').onclick = function(){
+    toggleLearned(d.id);
+    var now = learned.has(d.id);
+    this.classList.toggle('on', now); this.setAttribute('aria-pressed', String(now));
+    this.querySelector('span').textContent = now ? 'Выучил' : 'Я выучил';
+  };
+  if ((el = document.getElementById('partsBtn'))) el.onclick = function(){ startParts(d, partsFrom); };
+}
+
+function startParts(d, from){
+  var target = document.getElementById(from === 'tr' ? 'trText' : 'ruText');
+  var text = from === 'tr' ? d.translit : d.text_ru;
+  var parts = splitParts(text), i = 0;
+  var box = document.getElementById('partsBox');
+  var btn = document.getElementById('partsBtn');
+  btn.hidden = true;
+  target.innerHTML = parts.map(function(s, k){ return '<span class="pt" data-k="' + k + '">' + esc(s) + '</span>'; }).join(' ');
+  target.parentNode.parentNode.insertBefore(box, target.parentNode.nextSibling);
+  box.hidden = false;
+  box.innerHTML = '<div class="parts-ctl"><button class="ib" type="button" id="pcPrev" aria-label="Предыдущая часть">' + ICON.back + '</button><span class="pc-n" id="pcN" aria-live="polite"></span><button class="ib" type="button" id="pcNext" aria-label="Следующая часть">' + ICON.next + '</button></div>' +
+    '<p class="small" id="pcHelp" style="margin:8px 2px">Скажи выделенную часть вслух несколько раз. Потом — дальше.</p>' +
+    '<div class="row2">' + (from === 'ru' ? '<button class="btn" type="button" id="pcSay">' + ICON.speaker + 'Эту часть</button>' : '') + '<button class="btn ghost" type="button" id="pcStop"' + (from === 'ru' ? '' : ' style="grid-column:1/-1"') + '>Закончить</button></div>';
+  function upd(){
+    var whole = i >= parts.length;
+    target.querySelectorAll('.pt').forEach(function(sp){
+      var k = +sp.getAttribute('data-k');
+      sp.className = 'pt ' + (whole ? 'cur' : (k < i ? 'done' : (k === i ? 'cur' : 'todo')));
+    });
+    document.getElementById('pcN').textContent = whole ? 'Теперь целиком!' : ('Часть ' + (i + 1) + ' из ' + parts.length);
+    document.getElementById('pcHelp').textContent = whole ? 'Скажи всё дуа от начала до конца. Стрелка вправо — начать сначала.' : 'Скажи выделенную часть вслух несколько раз. Потом — дальше.';
+    document.getElementById('pcPrev').disabled = i === 0;
+  }
+  document.getElementById('pcPrev').onclick = function(){ if (i > 0){ i--; upd(); } };
+  document.getElementById('pcNext').onclick = function(){ i = i >= parts.length ? 0 : i + 1; upd(); };
+  document.getElementById('pcStop').onclick = function(){ stopSpeak(); target.textContent = text; box.hidden = true; box.innerHTML = ''; btn.hidden = false; btn.focus(); };
+  var say = document.getElementById('pcSay');
+  if (say) say.onclick = function(){ speak(i >= parts.length ? text : parts[i]); };
+  upd();
+}
+
+/* ---------- «Утро и вечер» ---------- */
+function aeList(part){
+  var occ = part === 'm' ? ['utro','utro_vecher'] : ['vecher','utro_vecher'];
+  return DUAS.filter(function(d){ return d.kind === 'dua' && occ.indexOf(d.occasion) >= 0; });
+}
+function renderAE(part){
+  part = part === 'e' ? 'e' : 'm';
+  var list = aeList(part), marks = ae[part];
+  var done = list.filter(function(d){ return marks.indexOf(d.id) >= 0; }).length;
+  var h = '<div class="ae-' + part + '" style="min-height:100%"><div class="screen-title pad"><h1>Утро и вечер</h1><p class="small" style="margin:0 0 12px">Короткие поминания. Отметь, что сказал сегодня.</p>' +
+    '<div class="seg" role="group" aria-label="Время"><a href="#ae/m" aria-current="' + (part === 'm') + '">' + ICON.sunrise + 'Утро</a><a href="#ae/e" aria-current="' + (part === 'e') + '">' + ICON.sunset + 'Вечер</a></div>' +
+    '<div class="prog"><span>Сказал сегодня: ' + done + ' из ' + list.length + '</span><span class="bar" aria-hidden="true"><i style="width:' + Math.round(done / list.length * 100) + '%"></i></span></div></div><div class="pad">';
+  list.forEach(function(d){
+    var on = marks.indexOf(d.id) >= 0;
+    var cnt = (d.occasion_title.match(/\(([^)]+)\)/) || [])[1] || '';
+    h += '<div class="chk-row"><button class="chk" type="button" role="checkbox" aria-checked="' + on + '" data-id="' + d.id + '" aria-label="Сказал: ' + esc(previewText(d)) + '">' + ICON.check + '</button>' +
+      '<a class="chk-body" href="#dua/' + d.id + '">' + (cnt ? '<span class="cnt">' + esc(cnt) + '</span>' : '') + '<span class="t">' + esc(previewText(d)) + '</span>' + (previewSub(d) ? '<span class="s">' + esc(previewSub(d)) + '</span>' : '') + '</a></div>';
+  });
+  h += '<a class="m-link" href="#group/' + (part === 'm' ? 'morning' : 'evening') + '">Ещё три короткие суры — в ленте дня</a>' +
+    '<p class="small" style="margin:12px 2px 0">Отметки только на сегодня: завтра список снова чистый.</p></div></div>';
+  main.innerHTML = h;
+  main.querySelectorAll('.chk').forEach(function(b){
+    b.onclick = function(){
+      var id = b.getAttribute('data-id'), k = ae[part].indexOf(id);
+      if (k >= 0) ae[part].splice(k, 1); else ae[part].push(id);
+      save(KEY_AE, ae);
+      var y = window.scrollY; renderAE(part); window.scrollTo(0, y);
+      var again = main.querySelector('.chk[data-id="' + id + '"]'); if (again) again.focus();
+    };
+  });
+}
+
+/* ---------- игры: меню ---------- */
+function renderGames(){
+  main.innerHTML = '<div class="screen-title pad"><h1>Игры</h1><p class="small" style="margin:0 0 14px">Ошибаться можно — пробуй ещё.</p></div><div class="pad">' +
+    gTile('#say', 'ask', 'Что сказать?', 'Ситуация — выбери нужное дуа') +
+    gTile('#build', 'blocks', 'Собери дуа', 'Сложи части по порядку') +
+    gTile('#routine', 'order', 'Мой распорядок', 'Расставь день и подбери дуа') +
+    gTile('#learned', 'medal', 'Я выучил', 'Отметь, что уже знаешь') + '</div>';
+}
+function gTile(href, icon, t, s){ return '<a class="g-tile" href="' + href + '"><span class="m-ico">' + ICON[icon] + '</span><span><b>' + esc(t) + '</b><span>' + esc(s) + '</span></span></a>'; }
+
+/* ---------- «Что сказать?» ---------- */
+const NEVER_WRONG = ['zikr','blagodarnost','eda_posle','chihanie'];   /* общие слова — не делаем их «неверными» */
+const FAMILY = {utro:'uv', vecher:'uv', utro_vecher:'uv', probuzhdenie:'uv', son:'uv', pechal:'hard', beda:'hard', strah:'hard', bol:'hard',
+  vhod_v_dom:'home', privetstvie:'home', posle_omoveniya:'shah', posle_sobraniya:'shah'};
+function fam(oc){ return FAMILY[oc] || oc; }
+function distractors(d, n){
+  var f = fam(d.occasion);
+  var own = DUAS.filter(function(x){ return fam(x.occasion) === f && x.text_ru; }).map(function(x){ return norm(x.text_ru); });
+  var cand = shuffle(DUAS.filter(function(x){ return x.text_ru && x.text_ru.length <= 130 && fam(x.occasion) !== f && NEVER_WRONG.indexOf(x.occasion) < 0; }));
+  var out = [], used = own.slice();
+  for (var i = 0; i < cand.length && out.length < n; i++){
+    var t = norm(cand[i].text_ru);
+    if (used.some(function(u){ return u === t || u.indexOf(t) >= 0 || t.indexOf(u) >= 0; })) continue;
+    used.push(t); out.push(cand[i]);
+  }
+  return out;
+}
+const SAY_POOL = DUAS.filter(function(d){ return d.text_ru && d.text_ru.length <= 130 && d.occasion !== 'zikr' && d.occasion_title.indexOf('продолжение') < 0; });
+var say = null;
+function newSayRound(){
+  var seen = {}, qs = [];
+  shuffle(SAY_POOL).forEach(function(d){ if (!seen[d.occasion_title] && qs.length < 6){ seen[d.occasion_title] = 1; qs.push(d); } });
+  say = {qs:qs, i:0, first:0, tried:false, answered:false, opts:null};
+}
+function renderSay(){
+  if (!say) newSayRound();
+  if (say.i >= say.qs.length){
+    main.innerHTML = topBar('Что сказать?', '#games') + '<div class="pad"><div class="card done-box">' + ICON.star.replace('class="i"', 'class="i big"') +
+      '<h2>Готово!</h2><p>Ты прошёл ' + say.qs.length + ' ситуаций. С первого раза: ' + say.first + '.</p><div class="row2"><button class="btn primary" type="button" id="again">Ещё раз</button><a class="btn" href="#games">К играм</a></div></div></div>';
+    document.getElementById('again').onclick = function(){ newSayRound(); renderSay(); };
+    return;
+  }
+  var d = say.qs[say.i], g = groupOf(d);
+  if (!say.opts) say.opts = shuffle([d].concat(distractors(d, 2)));
+  var h = topBar('Что сказать?', '#games') + '<div class="pad"><div class="steps">Ситуация ' + (say.i + 1) + ' из ' + say.qs.length + '</div>' +
+    '<div class="q-card"><span class="m-ico">' + ICON[g.icon] + '</span><div class="q-body"><div class="q-lbl">Ситуация</div><h2>' + esc(d.occasion_title) + '</h2></div><button class="ib" type="button" id="sayQ" aria-label="Послушать ситуацию">' + ICON.speaker + '</button></div>' +
+    '<div class="ask"><span>Что сказать?</span><button class="btn ghost" type="button" id="sayOpts" style="min-height:44px;padding:6px 12px;font-size:15px">' + ICON.speaker + 'Варианты</button></div><div id="opts">';
+  say.opts.forEach(function(o, k){ h += '<button class="opt" type="button" data-k="' + k + '">' + esc(o.text_ru) + '</button>'; });
+  h += '</div><div class="fb" id="fb" aria-live="polite"></div><div class="row2" id="after" hidden><a class="btn" href="#dua/' + d.id + '">Карточка</a><button class="btn primary" type="button" id="nextQ">Дальше</button></div></div>';
+  main.innerHTML = h;
+  say.tried = false; say.answered = false;
+  document.getElementById('sayQ').onclick = function(){ speak(d.occasion_title + '. Что сказать?'); };
+  document.getElementById('sayOpts').onclick = function(){
+    var nm = ['Первый', 'Второй', 'Третий'];
+    speak(say.opts.map(function(o, k){ return nm[k] + ': ' + o.text_ru; }).join('. '));
+  };
+  main.querySelectorAll('.opt').forEach(function(b){
+    b.onclick = function(){
+      if (say.answered) return;
+      var o = say.opts[+b.getAttribute('data-k')];
+      var fb = document.getElementById('fb');
+      if (o.id === d.id){
+        say.answered = true; if (!say.tried) say.first++;
+        b.classList.add('right');
+        fb.innerHTML = 'Верно!' + (d.translit ? '<span class="tr2">' + esc(d.translit) + '</span>' : '');
+        document.getElementById('after').hidden = false;
+        document.getElementById('nextQ').focus();
+      } else {
+        say.tried = true;
+        if (!b.classList.contains('miss')){
+          b.classList.add('miss');
+          b.insertAdjacentHTML('beforeend', '<span class="why">Это говорят: ' + esc(o.occasion_title) + '</span>');
+        }
+        fb.textContent = 'Почти. Попробуй другой вариант.';
+      }
+    };
+  });
+  document.getElementById('nextQ').onclick = function(){ say.i++; say.opts = null; renderSay(); window.scrollTo(0, 0); };
+}
+
+/* ---------- «Собери дуа» ---------- */
+function pieces(s){
+  var p = splitParts(s);
+  if (p.length < 3){
+    var w = String(s).split(/\s+/).filter(Boolean);
+    if (w.length < 4) return null;
+    var n = Math.min(4, w.length), size = Math.ceil(w.length / n);
+    p = []; for (var i = 0; i < w.length; i += size) p.push(w.slice(i, i + size).join(' '));
+  }
+  return (p.length >= 3 && p.length <= 6) ? p : null;
+}
+function buildPool(mode){
+  var seen = {}, out = [];
+  DUAS.forEach(function(d){
+    var s = mode === 'tr' ? d.translit : d.text_ru;
+    if (!s || seen[s] || !pieces(s)) return;
+    seen[s] = 1; out.push(d);
+  });
+  return out;
+}
+var bld = {mode:'tr', d:null, parts:null, got:0, order:null, lastId:null, used:[]};
+function newBuild(){
+  var pool = buildPool(bld.mode).filter(function(d){ return d.id !== bld.lastId; });
+  var d = pool[Math.floor(Math.random() * pool.length)];
+  var parts = pieces(bld.mode === 'tr' ? d.translit : d.text_ru);
+  var order = parts.map(function(_, k){ return k; });
+  var sh; do { sh = shuffle(order); } while (sh.join() === order.join());
+  bld.d = d; bld.parts = parts; bld.got = 0; bld.order = sh; bld.lastId = d.id; bld.used = [];
+}
+function renderBuild(){
+  if (!bld.d) newBuild();
+  var d = bld.d, g = groupOf(d), done = bld.got >= bld.parts.length;
+  var h = topBar('Собери дуа', '#games') + '<div class="pad"><div class="seg" role="group" aria-label="Что собирать">' +
+    '<a href="#build/tr" aria-current="' + (bld.mode === 'tr') + '">Транскрипция</a><a href="#build/ru" aria-current="' + (bld.mode === 'ru') + '">Перевод</a></div>' +
+    '<div class="q-card"><span class="m-ico">' + ICON[g.icon] + '</span><div class="q-body"><div class="q-lbl">Когда говорят</div><h2>' + esc(d.occasion_title) + '</h2></div><button class="ib" type="button" id="sayB" aria-label="Послушать">' + ICON.speaker + '</button></div>';
+  if (bld.mode === 'tr' && d.text_ar) h += '<p class="ar" dir="rtl" lang="ar" style="font-size:24px;margin-top:0">' + esc(d.text_ar) + '</p>';
+  h += '<div class="built" aria-live="polite">' + (bld.got ? bld.parts.slice(0, bld.got).map(function(p){ return '<span class="pc">' + esc(p) + '</span>'; }).join('') : '<span class="ph">Нажимай части по порядку…</span>') + '</div>';
+  if (!done){
+    h += '<div class="pool">';
+    bld.order.forEach(function(k){
+      if (bld.used.indexOf(k) < 0) h += '<button class="piece" type="button" data-k="' + k + '">' + esc(bld.parts[k]) + '</button>';
+    });
+    h += '</div><div class="row2"><button class="btn ghost" type="button" id="hint">Подсказка</button><button class="btn ghost" type="button" id="skip">Другое дуа</button></div>';
+  } else {
+    h += '<div class="card done-box">' + ICON.check.replace('class="i"', 'class="i big"').replace('<path', '<path stroke="#4F8A5B"') + '<h2>Собрано!</h2>' +
+      (bld.mode === 'tr' && d.text_ru ? '<p>' + esc(d.text_ru) + '</p>' : (d.translit ? '<p><b>' + esc(d.translit) + '</b></p>' : '')) +
+      '<div class="row2"><a class="btn" href="#dua/' + d.id + '">Карточка</a><button class="btn primary" type="button" id="more">Ещё</button></div></div>';
+  }
+  h += '</div>';
+  main.innerHTML = h;
+  document.getElementById('sayB').onclick = function(){ speak(done && d.text_ru ? d.text_ru : d.occasion_title); };
+  if (!done){
+    main.querySelectorAll('.piece').forEach(function(b){
+      b.onclick = function(){
+        var k = +b.getAttribute('data-k');
+        if (bld.parts[k] === bld.parts[bld.got]){ bld.used.push(k); bld.got++; renderBuild(); var f = main.querySelector('.piece') || document.getElementById('more'); if (f) f.focus(); }
+        else { b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); }
+      };
+    });
+    document.getElementById('hint').onclick = function(){
+      var want = bld.parts[bld.got];
+      main.querySelectorAll('.piece').forEach(function(b){ b.classList.toggle('hint', bld.parts[+b.getAttribute('data-k')] === want); });
+    };
+    document.getElementById('skip').onclick = function(){ newBuild(); renderBuild(); };
+  } else {
+    document.getElementById('more').onclick = function(){ newBuild(); renderBuild(); };
+  }
+}
+
+/* ---------- «Мой распорядок» ---------- */
+const ROUTINE = ['wake','eat1','eat2','out','home','sleep'];
+const SLOT_COLORS = ['#E9A27A','#E7B35E','#8BB8A0','#7FA8C9','#9A86C2','#4A4E8C'];
+var rt = null;
+function newRoutine(){ rt = {pool:shuffle(ROUTINE), slots:[], step:1, bad:[], msg:'', pick:0, picks:{}, opts:{}}; }
+function routineCheck(){
+  var s = rt.slots, bad = [], msg = '';
+  var pos = function(k){ return s.indexOf(k); };
+  if (pos('wake') !== 0){ bad.push('wake'); msg = 'День начинается, когда просыпаешься.'; }
+  else if (pos('sleep') !== s.length - 1){ bad.push('sleep'); msg = 'Последним бывает сон.'; }
+  else if (pos('eat1') > pos('eat2')){ bad.push('eat1','eat2'); msg = '«Перед едой» бывает раньше, чем «после еды».'; }
+  else if (pos('out') > pos('home')){ bad.push('out','home'); msg = 'Сначала выходим из дома, потом возвращаемся.'; }
+  rt.bad = bad; rt.msg = msg;
+  return !bad.length;
+}
+function rtDua(key){ return duasOf(GROUP_BY_KEY[key])[0]; }
+function rtOptions(key){
+  if (rt.opts[key]) return rt.opts[key];
+  var right = rtDua(key), used = [norm(right.text_ru)], out = [right];
+  shuffle(ROUTINE.filter(function(k){ return k !== key; })).forEach(function(k){
+    var x = rtDua(k), t = norm(x.text_ru);
+    if (out.length < 3 && used.indexOf(t) < 0){ used.push(t); out.push(x); }
+  });
+  return (rt.opts[key] = shuffle(out));
+}
+function renderRoutine(){
+  if (!rt) newRoutine();
+  var h = topBar('Мой распорядок', '#games') + '<div class="pad">';
+  if (rt.step === 1){
+    h += '<div class="steps">Шаг 1 из 2 — расставь свой день</div><p class="small" style="margin:0 2px 10px">Нажимай моменты по порядку, с утра до вечера. Нажми на занятую строку, чтобы убрать.</p><ol class="slots">';
+    for (var i = 0; i < ROUTINE.length; i++){
+      var k = rt.slots[i], g = k && GROUP_BY_KEY[k];
+      h += '<li><button class="slot' + (k ? ' full' : '') + (k && rt.bad.indexOf(k) >= 0 ? ' bad' : '') + '" type="button" data-i="' + i + '"' + (k ? '' : ' disabled') + ' aria-label="' + (i + 1) + ': ' + (g ? esc(g.title) + ', убрать' : 'пусто') + '"><span class="no" style="background:' + SLOT_COLORS[i] + '">' + (i + 1) + '</span>' +
+        (g ? '<span class="m-ico">' + ICON[g.icon] + '</span><span class="lb">' + esc(g.title) + '</span>' : '<span class="lb" style="color:#B9A58C;font-weight:600">…</span>') + '</button></li>';
+    }
+    h += '</ol><div class="chips">';
+    rt.pool.forEach(function(k){ if (rt.slots.indexOf(k) < 0){ var g = GROUP_BY_KEY[k]; h += '<button class="mchip" type="button" data-k="' + k + '"><span class="m-ico">' + ICON[g.icon] + '</span>' + esc(g.title) + '</button>'; } });
+    h += '</div><div class="fb" aria-live="polite">' + esc(rt.msg) + '</div>';
+    if (rt.slots.length === ROUTINE.length) h += '<button class="btn primary wide" type="button" id="rtCheck">Готово — дальше</button>';
+  } else if (rt.step === 2){
+    var key = rt.slots[rt.pick], g2 = GROUP_BY_KEY[key], right = rtDua(key), opts = rtOptions(key), chosen = rt.picks[key];
+    h += '<div class="steps">Шаг 2 из 2 — дуа для момента ' + (rt.pick + 1) + ' из ' + ROUTINE.length + '</div>' +
+      '<div class="q-card"><span class="m-ico">' + ICON[g2.icon] + '</span><div class="q-body"><div class="q-lbl">' + (rt.pick + 1) + '. ' + esc(g2.title) + '</div><h2>Что скажешь?</h2></div><button class="ib" type="button" id="rtSay" aria-label="Послушать варианты">' + ICON.speaker + '</button></div><div>';
+    opts.forEach(function(o, j){
+      var cls = chosen ? (o.id === right.id ? ' right' : (rt.miss && rt.miss[o.id] ? ' miss' : '')) : (rt.miss && rt.miss[o.id] ? ' miss' : '');
+      h += '<button class="opt' + cls + '" type="button" data-j="' + j + '">' + esc(o.translit) + '<span class="why">' + esc(o.text_ru) + '</span>' + (rt.miss && rt.miss[o.id] && o.id !== right.id ? '<span class="why">Это говорят: ' + esc(o.occasion_title) + '</span>' : '') + '</button>';
+    });
+    h += '</div><div class="fb" aria-live="polite">' + (chosen ? 'Верно!' : (rt.miss && Object.keys(rt.miss).length ? 'Почти. Попробуй другой вариант.' : '')) + '</div>' +
+      (chosen ? '<button class="btn primary wide" type="button" id="rtNext">' + (rt.pick + 1 < ROUTINE.length ? 'Следующий момент' : 'Мой день готов') + '</button>' : '');
+  } else {
+    h += '<div class="card"><h2>Мой день</h2><p class="small">Вот что ты говоришь в эти моменты.</p>';
+    rt.slots.forEach(function(k, i){
+      var g3 = GROUP_BY_KEY[k], x = rtDua(k);
+      h += '<a class="sum-item" href="#dua/' + x.id + '" style="text-decoration:none"><span class="m-ico">' + ICON[g3.icon] + '</span><span><span class="t">' + (i + 1) + '. ' + esc(g3.title) + '</span><br><span class="s">' + esc(x.translit) + '</span><br><span class="r">' + esc(x.text_ru) + '</span></span></a>';
+    });
+    h += '</div><div class="row2"><button class="btn primary" type="button" id="rtAgain">Заново</button><a class="btn" href="#games">К играм</a></div>';
+  }
+  h += '</div>';
+  main.innerHTML = h;
+
+  if (rt.step === 1){
+    main.querySelectorAll('.mchip').forEach(function(b){ b.onclick = function(){ rt.slots.push(b.getAttribute('data-k')); rt.bad = []; rt.msg = ''; renderRoutine(); var f = main.querySelector('.mchip') || document.getElementById('rtCheck'); if (f) f.focus(); }; });
+    main.querySelectorAll('.slot.full').forEach(function(b){ b.onclick = function(){ rt.slots.splice(+b.getAttribute('data-i'), 1); rt.bad = []; rt.msg = ''; renderRoutine(); }; });
+    var c = document.getElementById('rtCheck');
+    if (c) c.onclick = function(){ if (routineCheck()){ rt.step = 2; rt.pick = 0; rt.miss = {}; } renderRoutine(); window.scrollTo(0, 0); };
+  } else if (rt.step === 2){
+    var key2 = rt.slots[rt.pick], right2 = rtDua(key2), opts2 = rtOptions(key2);
+    document.getElementById('rtSay').onclick = function(){ var nm = ['Первый','Второй','Третий']; speak(GROUP_BY_KEY[key2].title + '. ' + opts2.map(function(o, j){ return nm[j] + ': ' + o.text_ru; }).join('. ')); };
+    main.querySelectorAll('.opt').forEach(function(b){
+      b.onclick = function(){
+        if (rt.picks[key2]) return;
+        var o = opts2[+b.getAttribute('data-j')];
+        if (o.id === right2.id) rt.picks[key2] = o.id; else rt.miss[o.id] = 1;
+        renderRoutine();
+        var n = document.getElementById('rtNext'); if (n) n.focus();
+      };
+    });
+    var nx = document.getElementById('rtNext');
+    if (nx) nx.onclick = function(){ rt.miss = {}; if (rt.pick + 1 < ROUTINE.length) rt.pick++; else rt.step = 3; renderRoutine(); window.scrollTo(0, 0); };
+  } else {
+    document.getElementById('rtAgain').onclick = function(){ newRoutine(); renderRoutine(); };
+  }
+}
+
+/* ---------- «Я выучил» ---------- */
+var openLg = {};
+function renderLearned(){
+  var total = DUAS.length, n = learned.size;
+  var h = topBar('Я выучил', '#games') + '<div class="pad"><div class="card"><div class="prog" style="margin:0"><span>Выучено ' + n + ' из ' + total + '</span><span class="bar" aria-hidden="true"><i style="width:' + Math.round(n / total * 100) + '%"></i></span></div>' +
+    '<p class="small" style="margin:8px 0 0">Отмечай, что знаешь наизусть. Без спешки — по одному.</p></div>';
+  ALL_GROUPS.forEach(function(g){
+    var ds = duasOf(g), k = learnedIn(ds);
+    h += '<details class="lg" data-g="' + g.key + '"' + (openLg[g.key] ? ' open' : '') + '><summary><span class="m-ico">' + ICON[g.icon] + '</span><span class="lg-body"><b>' + esc(g.title) + '</b><span class="mini" aria-hidden="true"><i style="width:' + Math.round(k / ds.length * 100) + '%"></i></span></span><span class="lg-n">' + k + ' из ' + ds.length + '</span></summary><div class="lg-list">';
+    ds.forEach(function(d){
+      var on = learned.has(d.id);
+      h += '<button class="lchk" type="button" role="checkbox" aria-checked="' + on + '" data-id="' + d.id + '"><span class="box">' + ICON.check + '</span><span class="tx">' + esc(previewText(d)) + (previewSub(d) ? '<small>' + esc(previewSub(d)) + '</small>' : '') + '</span></button>';
+    });
+    h += '</div></details>';
+  });
+  h += '<button class="btn ghost wide" type="button" id="resetL" style="margin-top:6px">Сбросить прототип</button><p class="small" id="resetMsg" aria-live="polite" style="text-align:center;margin-top:6px"></p></div>';
+  main.innerHTML = h;
+  main.querySelectorAll('details.lg').forEach(function(dt){ dt.addEventListener('toggle', function(){ openLg[dt.getAttribute('data-g')] = dt.open; }); });
+  main.querySelectorAll('.lchk').forEach(function(b){
+    b.onclick = function(){ var y = window.scrollY, id = b.getAttribute('data-id'); toggleLearned(id); renderLearned(); window.scrollTo(0, y); var f = main.querySelector('.lchk[data-id="' + id + '"]'); if (f) f.focus(); };
+  });
+  wireReset('resetL', 'resetMsg', renderLearned);
+}
+
+/* ---------- сброс (без confirm: второе нажатие) ---------- */
+function wireReset(btnId, msgId, after){
+  var b = document.getElementById(btnId), armed = false;
+  b.onclick = function(){
+    if (!armed){ armed = true; b.textContent = 'Нажми ещё раз, чтобы стереть отметки'; return; }
+    drop(KEY_L); drop(KEY_AE);
+    learned = new Set(); ae = {date:today(), m:[], e:[]}; say = null; rt = null; bld = {mode:'tr', d:null, parts:null, got:0, order:null, lastId:null, used:[]}; openLg = {};
+    after();
+    var m = document.getElementById(msgId); if (m) m.textContent = 'Готово: все отметки стёрты.';
+  };
+}
+
+/* ---------- «Что здесь показано» ---------- */
+function renderAbout(){
+  var withAr = DUAS.filter(function(d){ return d.text_ar; }).length;
+  main.innerHTML = '<div class="screen-title pad"><h1>Что здесь показано</h1></div><div class="pad"><div class="card about">' +
+    '<p><b>Концепция:</b> дуа, привязанные к моментам дня — лента от пробуждения до сна, у каждого момента свои слова. Игры: «Что сказать?», «Собери дуа», «Мой распорядок», «Я выучил»; раздел «Утро и вечер» с отметками на сегодня.</p>' +
+    '<h3>Откуда дуа</h3><ul>' +
+    '<li>Книга приложения «Детям об Исламе» (Салим ат-Тавиль) и «Молитва и омовение».</li>' +
+    '<li>Книги @sfkitab: №93 «Утренние и вечерние поминания Аллаха», №408 «Мольбы из Корана и Сунны», №569 «Избранные мольбы Пророка Мухаммада ﷺ».</li>' +
+    '<li>toislam.ws, рубрика «Азкары и дуа».</li></ul>' +
+    '<p>Здесь только записи, отмеченные как подходящие детям: ' + DUAS.length + '. Тексты взяты дословно; под каждым дуа — источник.</p>' +
+    '<h3>Чего не нашлось в источниках</h3><ul><li>дуа при дожде, ветре и громе;</li><li>дуа при выходе из туалета;</li><li>дуа при надевании одежды — есть только «Бисми-Ллях» перед снятием.</li></ul>' +
+    '<h3>Арабский текст</h3><p>Показан у ' + withAr + ' из ' + DUAS.length + '. У остальных в источнике его нет или он испорчен — там только транскрипция и перевод. Арабский из «Детям об Исламе» напечатан без огласовок.</p>' +
+    '<h3>Голос</h3><p>Кнопка с динамиком читает русским голосом перевод и подсказки. Арабский и транскрипцию голос не читает — для них нужна запись чтеца.</p>' +
+    '<p><b>Все тексты перед выпуском проверит владелец.</b></p></div>' +
+    '<button class="btn wide" type="button" id="resetA">Сбросить прототип</button><p class="small" id="resetMsgA" aria-live="polite" style="text-align:center;margin-top:6px"></p></div>';
+  wireReset('resetA', 'resetMsgA', function(){});
+}
+
+/* ---------- маршруты ---------- */
+function setTab(name){
+  var tab = ({day:'day', group:'day', dua:'', ae:'ae', games:'games', say:'games', build:'games', routine:'games', learned:'games', about:'about'})[name];
+  document.querySelectorAll('.nav a').forEach(function(a){ if (a.getAttribute('data-tab') === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+}
+function route(){
+  stopSpeak();
+  var h = location.hash || '#day', parts = h.slice(1).split('/'), name = parts[0], arg = parts[1];
+  if (curHash === '#day' || curHash === '') dayScroll = window.scrollY;
+  if (name !== 'dua') prevHash = h;
+  var goingDay = name === 'day' || !name;
+  curHash = goingDay ? '#day' : h;
+  setTab(name || 'day');
+  switch (name){
+    case 'group': renderGroup(arg); break;
+    case 'dua': renderDua(arg); break;
+    case 'ae': renderAE(arg); break;
+    case 'games': renderGames(); break;
+    case 'say': renderSay(); break;
+    case 'build': if (arg === 'tr' || arg === 'ru'){ if (bld.mode !== arg){ bld.mode = arg; newBuild(); } } renderBuild(); break;
+    case 'routine': renderRoutine(); break;
+    case 'learned': renderLearned(); break;
+    case 'about': renderAbout(); break;
+    default: renderDay();
+  }
+  window.scrollTo(0, goingDay ? dayScroll : 0);
+}
+window.addEventListener('hashchange', route);
+route();
+})();
+</script>
+</body></html>
