@@ -1,0 +1,820 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><style>*,*::before,*::after{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Путь знаний</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Unbounded:wght@500;700&display=swap');
+:root{
+  --ivory:#FBF6EA;--ivory2:#F3EAD3;--sand:#E8D7AE;
+  --turq:#1FA6A0;--turq-d:#127874;--turq-l:#BFE7E2;
+  --blue:#14315E;--blue-d:#0B1F42;--blue-m:#2A4C86;
+  --gold:#D4A82F;--gold-l:#F2D27A;--gold-d:#9C7718;
+  --ink:#1B2440;--muted:#5D6785;--ok:#1E8F6E;
+  --head:'Unbounded','Rubik','Trebuchet MS',Arial,sans-serif;
+  --body:'Rubik','Segoe UI','Trebuchet MS',Arial,sans-serif;
+  --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23178C88' stroke-opacity='.17' stroke-width='1.3'%3E%3Crect x='21' y='21' width='22' height='22'/%3E%3Crect x='21' y='21' width='22' height='22' transform='rotate(45 32 32)'/%3E%3Cpath d='M0 32H9M55 32H64M32 0V9M32 55V64'/%3E%3Ccircle cx='0' cy='0' r='8'/%3E%3Ccircle cx='64' cy='0' r='8'/%3E%3Ccircle cx='0' cy='64' r='8'/%3E%3Ccircle cx='64' cy='64' r='8'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='2.6' fill='%23D4A82F' fill-opacity='.35'/%3E%3C/svg%3E");
+  --patd:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23D4A82F' stroke-opacity='.28' stroke-width='1.3'%3E%3Crect x='21' y='21' width='22' height='22'/%3E%3Crect x='21' y='21' width='22' height='22' transform='rotate(45 32 32)'/%3E%3Cpath d='M0 32H9M55 32H64M32 0V9M32 55V64'/%3E%3Ccircle cx='0' cy='0' r='8'/%3E%3Ccircle cx='64' cy='0' r='8'/%3E%3Ccircle cx='0' cy='64' r='8'/%3E%3Ccircle cx='64' cy='64' r='8'/%3E%3C/g%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--blue-d) var(--patd);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.4;-webkit-text-size-adjust:100%;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:12px}
+.phone{position:relative;width:100%;height:100vh;height:100dvh;margin:0 auto;background:var(--ivory) var(--pat);display:flex;flex-direction:column;overflow:hidden}
+@media (min-width:640px){
+  .phone{width:400px;height:min(860px,calc(100vh - 40px));margin:20px auto;border-radius:38px;border:10px solid #081732;box-shadow:0 0 0 2px var(--gold-d),0 30px 80px rgba(0,0,0,.5)}
+}
+.pside{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.proto-tag{position:absolute;top:calc(2px + env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));z-index:50;background:rgba(11,31,66,.72);color:var(--gold-l);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:8px;pointer-events:none}
+/* header */
+.top{flex:none;background:var(--blue) var(--patd);color:var(--ivory);padding-top:calc(10px + env(safe-area-inset-top,0px));padding-bottom:10px;display:flex;align-items:center;gap:8px;border-bottom:3px solid var(--gold);position:relative}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:6px;background:repeating-linear-gradient(90deg,var(--turq) 0 10px,transparent 10px 14px,var(--gold-l) 14px 18px,transparent 18px 22px);opacity:.8}
+.top h1{font-family:var(--head);font-size:19px;font-weight:700;margin:0;flex:1;letter-spacing:.01em;display:flex;align-items:center;gap:8px;min-width:0}
+.top h1 .sub{font-family:var(--body);font-weight:500;font-size:13px;color:var(--gold-l);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ibtn{width:48px;height:48px;flex:none;border-radius:14px;border:1.5px solid rgba(242,210,122,.45);background:rgba(255,255,255,.06);display:grid;place-items:center;color:var(--gold-l)}
+.ibtn svg{width:24px;height:24px}
+.ibtn[aria-pressed="true"]{background:var(--gold);color:var(--blue-d);border-color:var(--gold)}
+.main:focus{outline:none}
+.main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;position:relative;padding-top:16px;padding-bottom:24px}
+/* bottom nav */
+.nav{flex:none;display:flex;background:var(--blue-d);border-top:3px solid var(--gold);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav button{flex:1;min-height:60px;border:0;background:none;color:#A9B7D6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:500}
+.nav button svg{width:24px;height:24px}
+.nav button[aria-current="page"]{color:var(--gold-l)}
+.nav button[aria-current="page"] svg{filter:drop-shadow(0 0 6px rgba(242,210,122,.6))}
+/* common */
+.h2{font-family:var(--head);font-weight:700;font-size:20px;margin:6px 0 10px;color:var(--blue)}
+.small{font-size:14px;color:var(--muted)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border-radius:18px;border:0;background:var(--turq);color:#fff;font-weight:700;font-size:18px;box-shadow:0 4px 0 var(--turq-d);padding:10px 18px;margin-top:12px}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--turq-d)}
+.btn.gold{background:var(--gold);color:var(--blue-d);box-shadow:0 4px 0 var(--gold-d)}
+.btn.ghost{background:var(--ivory);color:var(--blue);border:2px solid var(--blue-m);box-shadow:0 3px 0 rgba(20,49,94,.25)}
+.btn.warn{background:#B5523B;box-shadow:0 4px 0 #7d3626}
+.btn svg{width:22px;height:22px}
+.spk{width:48px;height:48px;flex:none;border-radius:50%;border:2px solid var(--turq);background:#fff;color:var(--turq-d);display:grid;place-items:center}
+.spk svg{width:22px;height:22px}
+.spk.on{background:var(--turq);color:#fff}
+.arch{position:relative;background:var(--ivory);border:2px solid var(--gold);border-radius:150px 150px 20px 20px/64px 64px 20px 20px;padding:30px 18px 18px;box-shadow:0 6px 0 rgba(20,49,94,.12),inset 0 0 0 5px var(--ivory),inset 0 0 0 6.5px rgba(212,168,47,.45)}
+.arch.dark{background:var(--blue) var(--patd);color:var(--ivory);border-color:var(--gold)}
+.arch .star-top{position:absolute;left:50%;top:-15px;width:30px;height:30px;transform:translateX(-50%)}
+.saw{font-size:1.35em;line-height:0;font-weight:400;font-family:'Segoe UI',Arial,sans-serif}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--turq-d)}
+.arch.dark .kicker{color:var(--gold-l)}
+.ctitle{font-family:var(--head);font-weight:700;font-size:17px;line-height:1.3;margin:6px 0 0;letter-spacing:.01em;overflow-wrap:anywhere}
+.row{display:flex;align-items:center;gap:10px}
+.grow{flex:1;min-width:0}
+.toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:var(--blue-d);color:var(--ivory);border:2px solid var(--gold);padding:10px 16px;border-radius:16px;font-weight:500;z-index:60;max-width:88%;text-align:center;animation:pop .3s ease both}
+@keyframes pop{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+/* year tabs */
+.years{display:flex;gap:6px;position:sticky;top:-16px;z-index:5;margin:-16px -16px 6px;padding:12px 16px 8px;background:rgba(251,246,234,.96);border-bottom:1.5px solid rgba(212,168,47,.35)}
+.ytab{flex:1;min-width:0;min-height:56px;border-radius:16px 16px 10px 10px;border:2px solid var(--blue-m);background:var(--ivory);color:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 2px 6px;font-weight:700;font-size:15px;line-height:1.1}
+.ytab small{font-size:11px;font-weight:500;color:var(--muted)}
+.ytab .bar{width:70%;height:4px;border-radius:2px;background:var(--ivory2);margin-top:4px;overflow:hidden}
+.ytab .bar i{display:block;height:100%;background:var(--turq)}
+.ytab[aria-selected="true"]{background:var(--blue);color:var(--gold-l);border-color:var(--gold)}
+.ytab[aria-selected="true"] small{color:#C9D4EE}
+.yhead{display:flex;align-items:center;gap:10px;margin:14px 0 4px}
+.yhead .t{font-family:var(--head);font-weight:700;color:var(--blue);font-size:18px}
+.yhead .c{margin-left:auto;font-size:14px;color:var(--muted);font-weight:500}
+/* path map */
+.path{position:relative;margin:0 -4px}
+.path svg.road{position:absolute;left:0;top:0;pointer-events:none}
+.node{position:absolute;width:68px;height:68px;margin:-34px 0 0 -34px;border:0;background:none;padding:0;display:grid;place-items:center;border-radius:50%}
+.node svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.node .num{position:relative;font-weight:700;font-size:18px;color:var(--blue-d)}
+.node .ico{position:relative;width:26px;height:26px}
+.node.done .num{color:#fff}
+.node.cur{width:88px;height:88px;margin:-44px 0 0 -44px}
+.node.cur .num{font-size:22px;color:var(--blue-d)}
+.node.cur .glow{position:absolute;inset:-12px;border-radius:50%;background:radial-gradient(circle,rgba(242,210,122,.75) 0,rgba(242,210,122,0) 68%);animation:shimmer 1.8s ease-in-out infinite}
+.node.cur svg{animation:spin 14s linear infinite}
+@keyframes shimmer{0%,100%{opacity:.35;transform:scale(.9)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.node.unlocking{animation:unlock 1.1s cubic-bezier(.2,.9,.3,1.4) both}
+@keyframes unlock{0%{transform:scale(.6);filter:grayscale(1)}60%{transform:scale(1.18)}100%{transform:scale(1);filter:none}}
+.lbl{position:absolute;font-size:13.5px;line-height:1.25;font-weight:500;color:var(--blue);background:rgba(251,246,234,.92);border-radius:12px;padding:6px 9px;transform:translateY(-50%);border:1px solid rgba(212,168,47,.45)}
+.lbl.r{text-align:right}
+.lbl.lock{color:#7C86A2;border-color:transparent;background:rgba(251,246,234,.75)}
+.lbl.cur{font-weight:700;border:2px solid var(--gold);background:#fff}
+.lbl .tag{display:inline-block;margin-top:3px;font-size:11px;font-weight:700;color:#8a6a12;background:#FFF1C9;border-radius:6px;padding:1px 6px}
+.lbl .tag.sk{color:var(--muted);background:var(--ivory2)}
+.mosque-mini{display:flex;align-items:center;gap:12px;margin-top:18px;padding:12px 14px;border-radius:18px;background:var(--blue) var(--patd);color:var(--ivory);border:2px solid var(--gold);width:100%;text-align:left;min-height:64px}
+.mosque-mini svg{width:46px;height:46px;flex:none}
+/* lesson */
+.back{min-height:48px;border:0;background:none;color:var(--blue);font-weight:700;display:inline-flex;align-items:center;gap:6px;padding:0 6px 0 0;margin:-6px 0 6px}
+.back svg{width:22px;height:22px}
+.tree{position:relative;margin:0 0 0 22px;padding:20px 0 0 0;border-left:3px dashed var(--gold)}
+.tree::before{content:"";position:absolute;left:-9px;top:-6px;width:15px;height:15px;background:var(--gold);transform:rotate(45deg);border-radius:3px}
+.twig{position:relative;margin:0 0 14px 22px}
+.twig::before{content:"";position:absolute;left:-24px;top:50%;width:22px;border-top:3px dashed var(--gold)}
+.ttask{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;text-align:left;border-radius:22px 22px 14px 14px;border:2px solid var(--turq);background:#fff;padding:10px 12px;box-shadow:0 4px 0 rgba(18,120,116,.25)}
+.ttask .ti{width:44px;height:44px;flex:none;border-radius:12px;background:var(--turq-l);display:grid;place-items:center;color:var(--turq-d)}
+.ttask .ti svg{width:26px;height:26px}
+.ttask b{display:block;font-size:16px;color:var(--blue)}
+.ttask span.q{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;color:var(--muted)}
+.ttask.ok{border-color:var(--gold);background:#FFFBEF}
+.ttask.ok .ti{background:var(--gold);color:#fff}
+.ttask.next{box-shadow:0 0 0 4px rgba(242,210,122,.7),0 4px 0 rgba(18,120,116,.25)}
+/* task */
+.steps{display:flex;gap:6px;align-items:center;margin-bottom:10px}
+.steps i{width:28px;height:8px;border-radius:4px;background:var(--ivory2);border:1px solid var(--sand)}
+.steps i.d{background:var(--gold);border-color:var(--gold)}
+.steps i.c{background:var(--turq);border-color:var(--turq)}
+.steps .t{margin-left:auto;font-size:14px;color:var(--muted);font-weight:500}
+.qcard{margin:14px 0 14px}
+.qtext{font-size:19px;font-weight:700;color:var(--blue);line-height:1.35;white-space:pre-line}
+.mode{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--turq-d);background:var(--turq-l);border-radius:10px;padding:3px 9px;margin-bottom:8px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:stretch;gap:8px}
+.opt .om{flex:1;min-height:60px;text-align:left;border-radius:18px;border:2px solid var(--blue-m);background:#fff;padding:12px 14px;font-size:16.5px;font-weight:500;color:var(--ink);box-shadow:0 3px 0 rgba(20,49,94,.18);white-space:pre-line}
+.opt .spk{align-self:center}
+.opt .om.yes{border-color:var(--ok);background:#E3F5EE;box-shadow:0 3px 0 var(--ok)}
+.opt .om.no{opacity:.45;border-style:dashed;animation:nudge .35s}
+@keyframes nudge{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.tfans{white-space:pre-line;font-size:16.5px;line-height:1.45}
+.tfbtns{display:flex;gap:10px;margin-top:14px}
+.tfbtns button{flex:1;min-height:64px;border-radius:18px;border:2px solid;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center;gap:8px}
+.tfbtns svg{width:24px;height:24px}
+.tf-yes{background:#E3F5EE;border-color:var(--ok)!important;color:var(--ok)}
+.tf-no{background:#FCEDE6;border-color:#C8694F!important;color:#A24A33}
+.tfbtns button[disabled]{opacity:.45}
+.tfbtns button.pick{opacity:1;box-shadow:0 0 0 4px var(--gold-l)}
+.fb{min-height:28px;margin:12px 2px 0;font-weight:700;font-size:17px;color:var(--blue)}
+.fb.good{color:var(--ok)}
+.answer{margin-top:12px;border-radius:18px;background:#fff;border:2px solid var(--gold);padding:12px 14px;animation:pop2 .35s ease both}
+.answer .kicker{color:var(--gold-d)}
+.answer p{margin:6px 0 0;white-space:pre-line;font-size:16px;line-height:1.45}
+.answer .aq{font-weight:700;color:var(--blue);font-size:15px;margin-top:10px}
+@keyframes pop2{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* scheme */
+.sch{margin-top:6px}
+.sch-head{text-align:center;padding:20px 14px 10px}
+.sch-head .ctitle{font-size:15px}
+.sch-trunk{position:relative;margin:0 0 0 18px;padding:14px 0 2px;border-left:3px solid var(--gold)}
+.slot{position:relative;display:flex;align-items:center;gap:8px;width:calc(100% - 20px);margin:0 0 10px 20px;min-height:50px;border-radius:16px;border:2.5px dashed #A7B3CF;background:rgba(255,255,255,.7);padding:8px 12px;text-align:left;font-size:15.5px;font-weight:500;color:var(--muted)}
+.slot::before{content:"";position:absolute;left:-23px;top:50%;width:20px;border-top:3px solid var(--gold)}
+.slot::after{content:"";position:absolute;left:-28px;top:calc(50% - 4.5px);width:9px;height:9px;background:var(--gold);transform:rotate(45deg)}
+.slot .sl{font-size:13px;font-weight:700;color:var(--blue-m);display:block;margin-bottom:2px}
+.slot.lab{flex-direction:column;align-items:flex-start;gap:0}
+.slot.hot{border-color:var(--turq);background:#E6F7F5}
+.slot.target{border-color:var(--gold)}
+.slot.filled{border-style:solid;border-color:var(--turq);background:#fff;color:var(--ink);animation:pop2 .3s ease both}
+.slot.bad{animation:nudge .35s;border-color:#C8694F}
+.pool{position:sticky;bottom:-24px;z-index:4;display:flex;flex-wrap:wrap;gap:8px;margin:14px -6px 0;padding:10px 10px 14px;border-radius:18px 18px 0 0;background:#EFE4C6;border:2px solid var(--gold);box-shadow:0 -8px 18px rgba(11,31,66,.12);max-height:36vh;overflow-y:auto}
+.pool:empty,.pool.empty{display:none}
+.pool .ph{width:100%;font-size:13px;font-weight:700;color:var(--muted)}
+.chip{min-height:48px;max-width:100%;border-radius:14px;border:2px solid var(--gold);background:#FFF8E2;color:var(--ink);padding:6px 11px;font-size:14.5px;line-height:1.3;font-weight:500;text-align:left;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 3px 0 rgba(156,119,24,.35)}
+.chip[aria-pressed="true"]{background:var(--gold);color:var(--blue-d)}
+.chip.lifted{opacity:.35}
+.chip.used{display:none}
+.chip.spare{opacity:.4;box-shadow:none;border-style:dashed}
+.chip.bad{animation:nudge .35s}
+.dragghost{position:fixed;z-index:100;pointer-events:none;transform:translate(-50%,-60%) rotate(-2deg);box-shadow:0 10px 24px rgba(0,0,0,.25);max-width:300px}
+/* done */
+.done-wrap{text-align:center}
+.burst{width:120px;height:120px;margin:0 auto -6px;display:block}
+.donelist{list-style:none;padding:0;margin:12px 0 0;text-align:left}
+.donelist li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--sand);font-size:15px}
+.donelist li svg{width:22px;height:22px;flex:none;color:var(--ok);margin-top:1px}
+.newpart{margin-top:14px;display:flex;align-items:center;gap:12px;text-align:left;background:var(--blue) var(--patd);color:var(--ivory);border-radius:18px;padding:12px 14px;border:2px solid var(--gold)}
+.newpart b{color:var(--gold-l);font-family:var(--head);font-size:16px}
+.newpart svg{width:52px;height:52px;flex:none}
+/* mosque */
+.msq{border-radius:150px 150px 22px 22px/70px 70px 22px 22px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 0 0 5px var(--ivory),0 0 0 7px rgba(212,168,47,.5),0 10px 24px rgba(11,31,66,.25);background:var(--blue-d)}
+.msq svg{display:block;width:100%;height:auto}
+.blueprint *{fill:none!important;stroke:#F2D27A!important;stroke-width:1.3!important;stroke-dasharray:4 3;filter:none!important}
+.blueprint{opacity:.75;animation:bp 2.2s ease-in-out infinite}
+@keyframes bp{50%{opacity:.35}}
+.rise{animation:rise 1.2s cubic-bezier(.2,.85,.25,1.15) both;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes rise{0%{opacity:0;transform:translateY(30px) scale(.6)}60%{opacity:1}100%{opacity:1;transform:none}}
+.spark{animation:spark 1.4s ease-out .5s both;transform-box:fill-box;transform-origin:center}
+@keyframes spark{0%{opacity:0;transform:scale(.2)}30%{opacity:1}100%{opacity:0;transform:scale(2.6) rotate(45deg)}}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.pchip{font-size:13px;font-weight:500;border-radius:10px;padding:5px 9px;background:var(--ivory2);color:var(--muted);border:1.5px solid var(--sand)}
+.pchip.b{background:#FFF1C9;color:var(--blue);border-color:var(--gold)}
+.pchip.n{border:1.5px dashed var(--turq);color:var(--turq-d);background:#fff}
+.meter{height:12px;border-radius:6px;background:var(--ivory2);border:1px solid var(--sand);overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--turq),var(--gold))}
+/* parent */
+.yrow{padding:12px 0;border-bottom:1px dashed var(--sand)}
+.yrow .row b{font-family:var(--head);font-size:15px;color:var(--blue)}
+.yrow .row span{margin-left:auto;font-weight:700;color:var(--blue)}
+.card{background:#fff;border-radius:18px;border:1.5px solid var(--sand);padding:14px;margin-top:14px}
+.card h3{margin:0 0 6px;font-family:var(--head);font-size:16px;color:var(--blue)}
+.card p{margin:6px 0;font-size:15px}
+.big{font-family:var(--head);font-weight:700;font-size:28px;color:var(--turq-d)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+
+<div class="phone" id="phone">
+  <span class="proto-tag">прототип</span>
+  <header class="top pside" id="top"></header>
+  <main class="main pside" id="main" tabindex="-1"></main>
+  <nav class="nav" id="nav" aria-label="Разделы"></nav>
+</div>
+
+<script>
+const D = {"cards":[{"no":1,"y":1,"title":"ЧТО ОБЯЗАН ЗНАТЬ КАЖДЫЙ ЧЕЛОВЕК"},{"no":2,"y":1,"title":"МОЙ ГОСПОДЬ АЛЛАХ"},{"no":3,"y":1,"title":"ЗНАНИЕ О ГОСПОДЕ"},{"no":4,"y":1,"title":"АЛЛАХ – СОЗДАТЕЛЬ"},{"no":5,"y":1,"title":"АЛЛАХ – ДАЮЩИЙ СРЕДСТВА К СУЩЕСТВОВАНИЮ"},{"no":6,"y":1,"title":"Я ПОКЛОНЯЮСЬ АЛЛАХУ, МОЕМУ ГОСПОДУ!"},{"no":7,"y":1,"title":"МОЯ РЕЛИГИЯ – ИСЛАМ"},{"no":8,"y":1,"title":"МОЙ ПРОРОК – МУХАММАД ﷺ"},{"no":9,"y":1,"title":"БЛАГОСЛОВЕННЫЙ КОРАН"},{"no":10,"y":2,"title":"МУДРОСТЬ В СОТВОРЕНИИ ДЖИННОВ И ЛЮДЕЙ"},{"no":11,"y":2,"title":"ОБЯЗАТЕЛЬНОСТЬ ПОКЛОНЕНИЯ ТОЛЬКО ОДНОМУ АЛЛАХУ"},{"no":12,"y":2,"title":"ПОКЛОНЕНИЕ НЕ АЛЛАХУ ЭТО МНОГОБОЖИЕ"},{"no":13,"y":2,"title":"ЗНАНИЕ РАБА О СВОЕЙ РЕЛИГИИ"},{"no":14,"y":2,"title":"СТОЛПЫ ИСЛАМА"},{"no":15,"y":2,"title":"СМЫСЛОВОЕ ЗНАЧЕНИЕ ДВУХ СВИДЕТЕЛЬСТВ"},{"no":16,"y":3,"title":"СМЫСЛОВОЕ ЗНАЧЕНИЕ СЛОВА «ИСЛАМ»"},{"no":17,"y":3,"title":"СТОЛПЫ ИСЛАМА"},{"no":18,"y":3,"title":"СТУПЕНИ РЕЛИГИИ"},{"no":19,"y":3,"title":"ВЕРА ВО ВСЕВЫШНЕГО АЛЛАХА"},{"no":20,"y":3,"title":"ВЕРА В АНГЕЛОВ"},{"no":21,"y":3,"title":"ВЕРА В ПИСАНИЯ И ПОСЛАННИКОВ"},{"no":22,"y":3,"title":"ВЕРА В СУДНЫЙ ДЕНЬ"},{"no":23,"y":3,"title":"ВЕРА В ПРЕДОПРЕДЕЛЕНИЕ"},{"no":24,"y":4,"title":"ВИДЫ ЕДИНОБОЖИЯ"},{"no":25,"y":4,"title":"ЗНАНИЕ О ПОСЛАННИКАХ И МУДРОСТЬ ИХ ПОСЛАННИЧЕСТВА"},{"no":26,"y":4,"title":"ПЕРВАЯ ОБЯЗАННОСТЬ ВОЗЛОЖЕННАЯ АЛЛАХОМ НА ЛЮДЕЙ"},{"no":27,"y":4,"title":"ТАГУТ"},{"no":28,"y":4,"title":"СМЫСЛОВОЕ ЗНАЧЕНИЕ СЛОВ «НАДЕЖНАЯ РУКОЯТЬ»"},{"no":29,"y":5,"title":"ПРИЧИНЫ СЧАСТЬЯ или ЧЕТЫРЕ ВОПРОСА"},{"no":30,"y":5,"title":"ЗНАНИЕ ПРЕДШЕСТВУЕТ ДЕЛУ"},{"no":31,"y":5,"title":"ТРИ ВОПРОСА"},{"no":32,"y":5,"title":"АЛЬ-ХАНИФИЙЙА- РЕЛИГИЯ ИБРАХИМА"},{"no":33,"y":5,"title":"ТРИ ОСНОВЫ"},{"no":34,"y":5,"title":"ВИДЫ ПОКЛОНЕНИЯ, которые должны быть посвящены только Одному Всевышнему Аллаху"},{"no":35,"y":5,"title":"ВИДЫ ОБРАЩЕНИЯ ЗА ПОМОЩЬЮ, ПРИБЕГАНИЯ ЗА ЗАЩИТОЙ И ПРОСЬБЫ ОБ ИЗБАВЛЕНИИ"},{"no":36,"y":5,"title":"РОДОСЛОВНАЯ ПРОРОКА МУХАММАДА ﷺ"},{"no":37,"y":5,"title":"ХИДЖРА"},{"no":38,"y":5,"title":"ВОСКРЕШЕНИЕ ПОСЛЕ СМЕРТИ"},{"no":39,"y":6,"title":"ПРИЗНАКИ СЧАСТЬЯ"},{"no":40,"y":6,"title":"ЧЕТЫРЕ ПРАВИЛА"},{"no":41,"y":6,"title":"ВИДЫ ЗАСТУПНИЧЕСТВА"},{"no":42,"y":6,"title":"ВИДЫ МНОГОБОЖИЯ"},{"no":43,"y":6,"title":"НЕВЕРИЕ"},{"no":44,"y":6,"title":"ЛИЦЕМЕРИЕ"},{"no":45,"y":6,"title":"ДЕЙСТВИЯ, ВЫВОДЯЩИЕ ИЗ ИСЛАМА"},{"no":46,"y":6,"title":"ШАРИАТСКОЕ ЗАКОНОПОЛОЖЕНИЕ ОБ ОБВИНЕНИИ МУСУЛЬМАН В НЕВЕРИИ"},{"no":47,"y":6,"title":"НЕДОПУСТИМО СВИДЕТЕЛЬСТВОВАТЬ, ЧТО КОНКРЕТНЫЙ МУСУЛЬМАНИН ПОПАДЕТ В РАЙ ИЛИ В АД"},{"no":48,"y":6,"title":"НЕКОТОРЫЕ ПРАВА ПРОРОКА ﷺ"},{"no":49,"y":6,"title":"ПРАВА СПОДВИЖНИКОВ В ОТНОШЕНИИ МУСУЛЬМАНСКОЙ ОБЩИНЫ"},{"no":50,"y":6,"title":"ПРАВА ПРАВЕДНЫХ ХАЛИФОВ"},{"no":51,"y":6,"title":"НЕКОТОРЫЕ ИЗ ЖЕН ПРОРОКА ﷺ И ИХ ПРАВА"},{"no":52,"y":6,"title":"ОБЯЗАННОСТЬ К ПРАВИТЕЛЯМ МУСУЛЬМАН"},{"no":53,"y":6,"title":"ИСПЫТАНИЕ В МОГИЛЕ"},{"no":54,"y":6,"title":"ДЕНЬ ВОСКРЕШЕНИЯ"}],"qa":{"001":{"id":"islam_kids-qa-001","q":"Кто твой Господь?","a":"Мой Господь — Аллах, Свят Он и Возвышен.","t":"Мой Господь — Аллах, Свят Он и Возвышен."},"002":{"id":"islam_kids-qa-002","q":"Где Аллах?","a":"Аллах над небесами.","t":"Аллах над небесами."},"003":{"id":"islam_kids-qa-003","q":"В чем право Аллаха над Его рабами?","a":"Право Аллаха над Его рабами — чтобы они поклонялись только Ему одному и не придавали Ему в сотоварищи никого.","t":"Право Аллаха над Его рабами — чтобы они поклонялись только Ему одному и не придавали Ему в сотоварищи никого."},"005":{"id":"islam_kids-qa-005","q":"Для чего нас создал Аллах?","a":"Для поклонения Ему Одному, как сказал Всевышний Аллах:\n\n«Я создал джиннов и людей только для поклонения Мне» Сура «аз-Зарият», аят 56.","t":"Для поклонения Ему Одному, как сказал Всевышний Аллах:\n\n«Я создал джиннов и людей только для поклонения Мне» Сура «аз-Зарият», аят 56."},"006":{"id":"islam_kids-qa-006","q":"Какая самая великая обязанность на нас?","a":"Это единобожие, то есть уединение Аллаха, Свят Он и Возвышен, в том, что присуще только Ему.","t":"Это единобожие, то есть уединение Аллаха, Свят Он и Возвышен, в том, что присуще только Ему."},"007":{"id":"islam_kids-qa-007","q":"Назови три вида единобожия:","a":"1) Единобожие в Господстве Аллаха (таухид ар-рубубия);\n2) Единобожие в Божественности (таухид аль-улюхия);\n3) Единобожие в Божественных именах и атрибутах (таухид аль-асмаи уа-с-сыфат);","t":"1) Единобожие в Господстве Аллаха (таухид ар-рубубия);"},"008":{"id":"islam_kids-qa-008","q":"Что является свидетельством единобожия и что оно означает?","a":"Свидетельство единобожия это — «Ля иляха илля-Ллах», а его смысл: «Нет истинного божества достойного поклонения, кроме Аллаха».","t":"Свидетельство единобожия это — «Ля иляха илля-Ллах», а его смысл: «Нет истинного божества достойного поклонения, кроме Аллаха»."},"010":{"id":"islam_kids-qa-010","q":"Какой грех самый великий?","a":"Придавание Аллаху, Свят Он и Возвышен, сотоварищей (многобожие /ширк/).","t":"Придавание Аллаху, Свят Он и Возвышен, сотоварищей (многобожие /ширк/)."},"011":{"id":"islam_kids-qa-011","q":"Что такое многобожие /ширк/?","a":"Это поклонение кому или чему-либо помимо Аллаха, Свят Он и Возвышен, или наряду с Ним.","t":"Это поклонение кому или чему-либо помимо Аллаха, Свят Он и Возвышен, или наряду с Ним."},"013":{"id":"islam_kids-qa-013","q":"Знает ли кто-нибудь сокровенное, кроме Аллаха? Какое на это доказательство?","a":"Никто не знает сокровенного, кроме Аллаха, Свят Он и Возвышен, и доказательство этого в Его словах:\n\n«Скажи: «Никто из тех, кто на небесах и на земле, не ведает сокровенное, кроме Аллаха, а они даже не подозревают, когда их воскресят»» Сура «ан-Намль», аят 65.","t":null},"014":{"id":"islam_kids-qa-014","q":"Когда деяния становятся принятыми у Аллаха, Свят Он и Велик?","a":"Если они будут совершены искренне, то есть только ради Всевышнего Аллаха, и в соответствии с Сунной, т.е. только так, как указал на это Посланник Аллаха, да благословит его Аллах и приветствует.","t":null},"016":{"id":"islam_kids-qa-016","q":"Кто твой Пророк, да благословит его Аллах и приветствует?","a":"Посланник Аллаха Мухаммад, да благословит его Аллах и приветствует.","t":"Посланник Аллаха Мухаммад, да благословит его Аллах и приветствует."},"017":{"id":"islam_kids-qa-017","q":"Каков смысл свидетельства «Мухаммад – посланник Аллаха»?","a":"Аллах послал его ко всему человечеству радующим вестником (о милости Аллаха) и предостерегающим увещевателем (от наказания Аллаха).\nИ обязательно для нас:\n\n- подчиняться ему в том, что он повелел;\n- подверждать его в том, что он сообщил;\n- отдаляться от всего, что он запретил и от чего предостерег;\n- поклоняться Аллаху только так, как установлено в его шариате.","t":null},"018":{"id":"islam_kids-qa-018","q":"Как зовут нашего Пророка, да благословит его Аллах и приветствует, его отца и его деда?","a":"Его зовут Мухаммад ибн Абдуллах ибн Абдуль-Мутталиб, да благословит его Аллах и приветствует.","t":"Его зовут Мухаммад ибн Абдуллах ибн Абдуль-Мутталиб, да благословит его Аллах и приветствует."},"019":{"id":"islam_kids-qa-019","q":"Кого мы должны любить больше кого-либо из людей, и каково доказательство на это?","a":"Посланника Аллаха, да благословит его Аллах и приветствует, и доказательство этого в его словах: «Не уверует никто из вас пока я не буду ему любимее его родителей, детей и всех людей». Хадис от Анаса ибн Малика, да будет доволен им Аллах, передал аль-Бухари (15).","t":null},"020":{"id":"islam_kids-qa-020","q":"Когда и в каком городе родился Пророк (да благословит его Аллах и приветствует)?","a":"Пророк, да благословит его Аллах и приветствует, родился в год Слона в Мекке.","t":"Пророк, да благословит его Аллах и приветствует, родился в год Слона в Мекке."},"021":{"id":"islam_kids-qa-021","q":"Сколько лет было Пророку, да благословит и приветствует его Аллах, когда Всевышний Аллах послал его пророком?","a":"Пророку, да благословит его Аллах и приветствует, было сорок лет.","t":"Пророку, да благословит его Аллах и приветствует, было сорок лет."},"022":{"id":"islam_kids-qa-022","q":"Сколько лет прожил Посланник Аллаха, да благословит и приветствует его Аллах, в Мекке после начала пророчества и до переселения В Медину?","a":"Тринадцать лет.","t":"Тринадцать лет."},"023":{"id":"islam_kids-qa-023","q":"В какой город совершил переселение Пророк, да благословит его Аллах и приветствует?","a":"В Пророческую Медину.","t":"В Пророческую Медину."},"024":{"id":"islam_kids-qa-024","q":"Сколько лет прожил Пророк, да благословит его Аллах и приветствует, в Медине после переселения?","a":"Десять лет.","t":"Десять лет."},"025":{"id":"islam_kids-qa-025","q":"Кого мусульмане называют матерями правоверных?","a":"Жен Пророка Мухаммада, да благословит его Аллах и приветствует.","t":"Жен Пророка Мухаммада, да благословит его Аллах и приветствует."},"026":{"id":"islam_kids-qa-026","q":"Когда и где умер Пророк, да благословит его Аллах и приветствует, и в каком возрасте?","a":"Пророк, да благословит и приветствует его Аллах, умер в Медине в 10-ом году после хиджры, когда ему было 63 года.","t":"Пророк, да благословит и приветствует его Аллах, умер в Медине в 10-ом году после хиджры, когда ему было 63 года."},"028":{"id":"islam_kids-qa-028","q":"Какая у тебя религия?","a":"Моя религия – Ислам.","t":"Моя религия – Ислам."},"029":{"id":"islam_kids-qa-029","q":"Что означает Ислам?","a":"Покорность Аллаху посредством единобожия (таухида), подчинение Ему через повиновение, и непричастность к многобожию и многобожникам.","t":"Покорность Аллаху посредством единобожия (таухида), подчинение Ему через повиновение, и непричастность к многобожию и многобожникам."},"030":{"id":"islam_kids-qa-030","q":"Сколько столпов в Исламе? Какое доказательство на это?","a":"Столпов Ислама пять, и доказательством этому служит хадис: «Ислам построен на пяти (столпах): свидетельстве «Нет божества достойного поклонения кроме Аллаха и Мухаммад — посланник Аллаха», совершении молитвы, выплате закята, хадже и соблюдении поста в рамадан». Хадис передали Бухари (8) и Муслим (16).","t":null},"031":{"id":"islam_kids-qa-031","q":"Что является опорой Ислама?","a":"Молитва.","t":"Молитва."},"053":{"id":"islam_kids-qa-053","q":"Назови столпы (арканы) веры (имана)?","a":"- вера в Аллаха;\n- вера в ангелов;\n- вера в Писания;\n- вера в посланников;\n- вера в Судный день;\n- вера в предопределение с его добром и злом от Аллаха.","t":null},"054":{"id":"islam_kids-qa-054","q":"Назови имена трех самых высших ангелов:","a":"Джибриль, Микаиль, Исрафиль, мир им.","t":"Джибриль, Микаиль, Исрафиль, мир им."},"055":{"id":"islam_kids-qa-055","q":"Назови Писания Аллаха, Свят Он и Возвышен, и тех пророков, кому они были ниспосланы.","a":"1) Свитки Ибрахима и Мусы, были ниспосланы пророкам Ибрахиму и Мусе, мир им;\n2) Таурат, был ниспослан Пророку Мусе, мир ему;\n3) Забур, был ниспослан пророку Дауду, мир ему;\n4) Инджиль, был ниспослан пророку Исе, мир ему;\n5) Священный Коран, был ниспослан пророку Мухаммаду, мир ему и благословения Аллаха.","t":null},"056":{"id":"islam_kids-qa-056","q":"Кто из посланников Аллаха, называются обладателями величия?","a":"1) Нух, мир ему;\n2) Ибрахим, мир ему;\n3) Муса, мир ему;\n4) Иса, мир ему;\n5) Мухаммад, мир ему и благословение Аллаха.","t":"1) Нух, мир ему;\n2) Ибрахим, мир ему;\n3) Муса, мир ему;\n4) Иса, мир ему;\n5) Мухаммад, мир ему и благословение Аллаха."},"058":{"id":"islam_kids-qa-058","q":"Когда настанет Судный час, и каков довод на это?","a":"Знание об этом принадлежит только Всевышнему Аллаху, и никто, кроме Него, не ведает об этом. Доказательством этому служат слова Всевышнего:\n\n«Воистину, только Аллах обладает знанием о Часе…» Сура «Лукман», аят 34.","t":"Знание об этом принадлежит только Всевышнему Аллаху, и никто, кроме Него, не ведает об этом."},"059":{"id":"islam_kids-qa-059","q":"Что называется Обителью Щедрот и сколько в ней ворот?","a":"Обитель Щедрот — это Рай (аль-Джанна), и у нее восемь врат.","t":"Обитель Щедрот — это Рай (аль-Джанна), и у нее восемь врат."},"062":{"id":"islam_kids-qa-062","q":"Что называется Обителью Мук и Унижений и сколько у нее ворот?","a":"Это – Ад. Ворот у него – семь.","t":"Это – Ад. Ворот у него – семь."},"063":{"id":"islam_kids-qa-063","q":"Что такое ихсан?","a":"Это поклоняться Аллаху так, будто ты видишь Его, а если ты Его не видишь, то, не забывая о том, что Он, поистине, видит тебя.","t":"Это поклоняться Аллаху так, будто ты видишь Его, а если ты Его не видишь, то, не забывая о том, что Он, поистине, видит тебя."},"064":{"id":"islam_kids-qa-064","q":"Кто из людей более других достоин проявления к ним благочестия и почтения с твоей стороны?","a":"Это – родители.","t":"Это – родители."},"068":{"id":"islam_kids-qa-068","q":"Как называется твоя Великая Книга, и сколько в ней джузов?","a":"Это Священный Коран, и в ней 30 джузов.","t":"Это Священный Коран, и в ней 30 джузов."},"073":{"id":"islam_kids-qa-073","q":"Какая самая лучшая сура в Коране? Прочитай ее наизусть.","a":"Это сура «аль-Фатиха» /«Открывающая (Книгу)»/.\nبِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ (١)\nالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ (٢)\nالرَّحْمَنِ الرَّحِيمِ (٣)\nمَالِكِ يَوْمِ الدِّينِ (٤)\nإِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ (٥)\nاهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ (٦)\nصِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلا الضَّالِّينَ (٧)\nС именем Аллаха Милостивого, Милосердного\nХвала Аллаху, Господу миров,\nМилостивому, Милосердному,\nВластелину Дня воздаяния!\nТебе одному мы поклоняемся и Тебя одного молим о помощи.\nВеди нас прямым путем,\nпутем тех, кого Ты облагодетельствовал, не тех, на кого пал гнев, и не заблудших.","t":"Это сура «аль-Фатиха» /«Открывающая (Книгу)»/."},"074":{"id":"islam_kids-qa-074","q":"Какая самая длинная сура в Коране?","a":"Это сура «аль-Бакъара».","t":"Это сура «аль-Бакъара»."},"075":{"id":"islam_kids-qa-075","q":"Какая самая короткая сура в Коране? Прочитай ее наизусть.","a":"Это сура «аль-Каусар».\nإِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ\nفَصَلِّ لِرَبِّكَ وَانْحَرْ\nإِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ\nМы даровали тебе Изобилие (реку в Раю, которая называется аль-Каусар).\nПосему совершай намаз ради своего Господа и закалывай жертву.\nВоистину, твой ненавистник сам окажется бездетным.","t":"Это сура «аль-Каусар»."},"080":{"id":"islam_kids-qa-080","q":"Кто твой самый первый враг?","a":"Проклятый Шайтан.","t":"Проклятый Шайтан."},"082":{"id":"islam_kids-qa-082","q":"Какая самая опасная болезнь сердца?","a":"Это лицемерие (ан-нифакъ).","t":"Это лицемерие (ан-нифакъ)."},"083":{"id":"islam_kids-qa-083","q":"Какие из групповых обязательных молитв являются самыми тяжелыми для лицемеров (мунафиков)?","a":"Рассветная и ночная молитвы.","t":"Рассветная и ночная молитвы."},"084":{"id":"islam_kids-qa-084","q":"Заверши хадис: «Посланник Аллаха, да благословит и приветствует его Аллах, сказал: «Признаков лицемера три: если рассказывает — лжет; …»»","a":"Посланник Аллаха, да благословит и приветствует его Аллах, сказал: «Признаков лицемера три: если рассказывает – лжет; если обещает – не сдерживает обещание; если ему доверяют – вероломствует». Хадис от Абу Хурайры (да будет доволен им Аллах) передали Бухари (33) и Муслим (59).","t":null},"085":{"id":"islam_kids-qa-085","q":"Что в человеке является самым опасным для него самого и для других?","a":"Это язык.","t":"Это язык."},"102":{"id":"islam_kids-qa-102","q":"Кто они – праведные халифы?","a":"-   Абу Бакр ас-Сыддык,\n-   Умар ибн аль-Хаттаб,\n-   Усман ибн Аффан,\n-   Али ибн Абу Талиб.\n\nДа будет доволен ими Всевышний Аллах.\n\nНа этом завершились вопросы и ответы на них, и вся хвала Всевышнему Аллаху. Мир и благословения нашему Пророку Мухаммаду, его семье и всем его сподвижникам.","t":null}},"plans":{"1":[{"t":"choose","q":"001","wrong":["016","028"]},{"t":"choose","q":"028","wrong":["001","016"]},{"t":"tf","q":"016","show":"001"}],"2":[{"t":"choose","q":"001","wrong":["028","080"]},{"t":"choose","q":"002","wrong":["023","028"]},{"t":"tf","q":"003","show":"003"}],"6":[{"t":"choose","q":"003","wrong":["064","085"]},{"t":"tf","q":"014","show":"014"}],"7":[{"t":"choose","q":"028","wrong":["001","016"]},{"t":"choose","q":"031","wrong":["064","085"]},{"t":"tf","q":"029","show":"029"}],"8":[{"t":"choose","q":"016","wrong":["001","028"]},{"t":"choose","q":"020","wrong":["023","024"]},{"t":"choose","q":"021","wrong":["022","024"]},{"t":"tf","q":"018","show":"018"}],"9":[{"t":"choose","q":"068","wrong":["074","075"]},{"t":"choose","q":"074","wrong":["075","073"]},{"t":"choose","q":"075","wrong":["074","073"]}],"10":[{"t":"tf","q":"005","show":"005"},{"t":"choose","q":"005","wrong":["064","085"]}],"11":[{"t":"choose","q":"006","wrong":["010","080"]},{"t":"tf","q":"003","show":"064"}],"12":[{"t":"choose","q":"011","wrong":["029","063"]},{"t":"choose","q":"010","wrong":["080","085"]}],"14":[{"t":"scheme","q":"030","items":[{"x":"свидетельстве «Нет божества достойного поклонения кроме Аллаха и Мухаммад — посланник Аллаха»","f":"030"},{"x":"совершении молитвы","f":"030"},{"x":"выплате закята","f":"030"},{"x":"хадже","f":"030"},{"x":"соблюдении поста в рамадан","f":"030"}],"extra":[{"x":"вера в ангелов","f":"053"},{"x":"вера в Писания","f":"053"}],"refs":["030"]},{"t":"choose","q":"031","wrong":["064","085"]}],"15":[{"t":"choose","q":"008","wrong":["011","063"]},{"t":"scheme","q":"017","items":[{"x":"подчиняться ему в том, что он повелел","f":"017"},{"x":"подверждать его в том, что он сообщил","f":"017"},{"x":"отдаляться от всего, что он запретил и от чего предостерег","f":"017"},{"x":"поклоняться Аллаху только так, как установлено в его шариате","f":"017"}],"extra":[],"refs":["017"]}],"16":[{"t":"choose","q":"029","wrong":["063","011"]},{"t":"tf","q":"028","show":"028"}],"17":[{"t":"scheme","q":"030","items":[{"x":"свидетельстве «Нет божества достойного поклонения кроме Аллаха и Мухаммад — посланник Аллаха»","f":"030"},{"x":"совершении молитвы","f":"030"},{"x":"выплате закята","f":"030"},{"x":"хадже","f":"030"},{"x":"соблюдении поста в рамадан","f":"030"}],"extra":[{"x":"вера в Аллаха","f":"053"},{"x":"вера в посланников","f":"053"}],"refs":["030"]},{"t":"choose","q":"031","wrong":["085","080"]}],"18":[{"t":"choose","q":"063","wrong":["029","011"]},{"t":"tf","q":"029","show":"029"}],"19":[{"t":"choose","q":"001","wrong":["016","028"]},{"t":"choose","q":"002","wrong":["023","028"]},{"t":"tf","q":"013","show":"013"}],"20":[{"t":"scheme","q":"053","items":[{"x":"вера в Аллаха","f":"053"},{"x":"вера в ангелов","f":"053"},{"x":"вера в Писания","f":"053"},{"x":"вера в посланников","f":"053"},{"x":"вера в Судный день","f":"053"},{"x":"вера в предопределение с его добром и злом от Аллаха","f":"053"}],"extra":[{"x":"совершении молитвы","f":"030"},{"x":"выплате закята","f":"030"}],"refs":["053"]},{"t":"scheme","q":"054","items":[{"x":"Джибриль","f":"054"},{"x":"Микаиль","f":"054"},{"x":"Исрафиль","f":"054"}],"extra":[{"x":"Нух","f":"056"},{"x":"Муса","f":"056"}],"refs":["054"]}],"21":[{"t":"scheme","q":"055","items":[{"x":"пророкам Ибрахиму и Мусе","f":"055"},{"x":"Пророку Мусе","f":"055"},{"x":"пророку Дауду","f":"055"},{"x":"пророку Исе","f":"055"},{"x":"пророку Мухаммаду","f":"055"}],"extra":[],"labels":[{"x":"Свитки Ибрахима и Мусы","f":"055"},{"x":"Таурат","f":"055"},{"x":"Забур","f":"055"},{"x":"Инджиль","f":"055"},{"x":"Священный Коран","f":"055"}],"refs":["055"]},{"t":"scheme","q":"056","items":[{"x":"Нух, мир ему","f":"056"},{"x":"Ибрахим, мир ему","f":"056"},{"x":"Муса, мир ему","f":"056"},{"x":"Иса, мир ему","f":"056"},{"x":"Мухаммад, мир ему и благословение Аллаха","f":"056"}],"extra":[{"x":"Джибриль","f":"054"}],"refs":["056"]}],"22":[{"t":"choose","q":"059","wrong":["062","068"]},{"t":"choose","q":"062","wrong":["059","068"]},{"t":"tf","q":"058","show":"058"}],"24":[{"t":"scheme","q":"007","items":[{"x":"Единобожие в Господстве Аллаха (таухид ар-рубубия)","f":"007"},{"x":"Единобожие в Божественности (таухид аль-улюхия)","f":"007"},{"x":"Единобожие в Божественных именах и атрибутах (таухид аль-асмаи уа-с-сыфат)","f":"007"}],"extra":[{"x":"многобожие /ширк/","f":"010"}],"refs":["007"]},{"t":"choose","q":"006","wrong":["010","080"]}],"33":[{"t":"scheme","q":"001","items":[{"x":"Мой Господь — Аллах, Свят Он и Возвышен.","f":"001"},{"x":"Моя религия – Ислам.","f":"028"},{"x":"Посланник Аллаха Мухаммад, да благословит его Аллах и приветствует.","f":"016"}],"extra":[],"labels":[{"x":"Кто твой Господь?","f":"001"},{"x":"Какая у тебя религия?","f":"028"},{"x":"Кто твой Пророк, да благословит его Аллах и приветствует?","f":"016"}],"prompt":"Соедини вопрос и ответ","refs":["001","028","016"]},{"t":"tf","q":"001","show":"016"}],"36":[{"t":"scheme","q":"018","items":[{"x":"Мухаммад","f":"018"},{"x":"Абдуллах","f":"018"},{"x":"Абдуль-Мутталиб","f":"018"}],"extra":[],"labels":[{"x":"нашего Пророка","f":"018"},{"x":"его отца","f":"018"},{"x":"его деда","f":"018"}],"refs":["018"]},{"t":"choose","q":"018","wrong":["020","026"]}],"37":[{"t":"choose","q":"023","wrong":["022","024"]},{"t":"choose","q":"022","wrong":["024","021"]},{"t":"choose","q":"024","wrong":["022","021"]}],"44":[{"t":"choose","q":"082","wrong":["085","080"]},{"t":"choose","q":"083","wrong":["085","064"]},{"t":"tf","q":"084","show":"084"}],"48":[{"t":"tf","q":"019","show":"019"},{"t":"scheme","q":"017","items":[{"x":"подчиняться ему в том, что он повелел","f":"017"},{"x":"подверждать его в том, что он сообщил","f":"017"},{"x":"отдаляться от всего, что он запретил и от чего предостерег","f":"017"},{"x":"поклоняться Аллаху только так, как установлено в его шариате","f":"017"}],"extra":[],"refs":["017"]}],"50":[{"t":"scheme","q":"102","items":[{"x":"Абу Бакр ас-Сыддык","f":"102"},{"x":"Умар ибн аль-Хаттаб","f":"102"},{"x":"Усман ибн Аффан","f":"102"},{"x":"Али ибн Абу Талиб","f":"102"}],"extra":[{"x":"Ибрахим","f":"056"},{"x":"Джибриль","f":"054"}],"refs":["102"]},{"t":"tf","q":"102","show":"056"}],"51":[{"t":"choose","q":"025","wrong":["064","016"]},{"t":"tf","q":"025","show":"025"}]}};
+const KEY = 'proIslamKids.putZnaniy.v1';
+const PARTS = ['Фундамент','Стены','Арки','Окна','Купол','Минарет','Полумесяц','Свет в окнах','Второй минарет','Изразцовый пояс','Фонари','Сад и фонтан'];
+const STAR_POS = [[40,40],[318,34],[92,22],[262,58],[140,30],[220,22],[22,96],[338,110],[70,74],[290,96],[110,60],[248,28],[180,16],[30,150]];
+const CARDS = D.cards;
+const BYNO = {}; CARDS.forEach(c => BYNO[c.no] = c);
+const YEARS = [1,2,3,4,5,6].map(y => CARDS.filter(c => c.y === y));
+const PLAN = no => D.plans[String(no)] || null;
+const MAXP = PARTS.length + STAR_POS.length;
+
+const main = document.getElementById('main');
+const topEl = document.getElementById('top');
+const navEl = document.getElementById('nav');
+
+function defState(){ return {done:{}, skipped:{}, order:[], tasks:{}, justBuilt:null, justUnlocked:null, lastYear:1, sound:false}; }
+function load(){
+  try { const r = localStorage.getItem(KEY); if (r) return Object.assign(defState(), JSON.parse(r)); } catch(e) {}
+  return defState();
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
+let S = load();
+
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function escT(s){ return esc(s).replace(/\s*ﷺ/g, '&nbsp;<span class="saw">ﷺ</span>'); }
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+/* ---------- icons (geometry only) ---------- */
+const I = {
+  spk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor" stroke="none"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
+  drop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/></svg>',
+  dropOff:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/><path d="M4 4l16 16"/></svg>',
+  info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
+  path:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 20c0-4 12-3 12-8S6 8 6 4"/><circle cx="6" cy="4" r="1.8" fill="currentColor"/><circle cx="18" cy="12" r="1.8" fill="currentColor"/><circle cx="6" cy="20" r="1.8" fill="currentColor"/></svg>',
+  mosque:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l.6 1.6a1.6 1.6 0 1 1-1.2 0z"/><path d="M6.5 11c0-3 3-4.5 5.5-6.5 2.5 2 5.5 3.5 5.5 6.5z"/><path d="M5 12h14v9h-5v-4a2 2 0 0 0-4 0v4H5z"/><rect x="1.5" y="8" width="2.4" height="13" rx=".6"/><rect x="20.1" y="8" width="2.4" height="13" rx=".6"/></svg>',
+  chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h16"/><rect x="5.5" y="12" width="3" height="6" fill="currentColor"/><rect x="10.5" y="8" width="3" height="10" fill="currentColor"/><rect x="15.5" y="4" width="3" height="14" fill="currentColor"/></svg>',
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  cross:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2" fill="currentColor" stroke="none"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  choose:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="4.5" rx="2"/><rect x="3" y="10" width="18" height="4.5" rx="2" fill="currentColor"/><rect x="3" y="16" width="18" height="4.5" rx="2"/></svg>',
+  tf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12l3 3 5-6"/><path d="M14.5 8.5l6 6M20.5 8.5l-6 6"/></svg>',
+  scheme:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="2.5" width="8" height="4.5" rx="1.5" fill="currentColor"/><path d="M12 7v3M5 10h14M5 10v3M12 10v3M19 10v3"/><rect x="2.5" y="13" width="5" height="5" rx="1.5" stroke-dasharray="2 1.6"/><rect x="9.5" y="13" width="5" height="5" rx="1.5"/><rect x="16.5" y="13" width="5" height="5" rx="1.5" stroke-dasharray="2 1.6"/></svg>',
+  arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>'
+};
+function star8(fill, stroke, sw){
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="19" y="19" width="62" height="62" rx="9" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/><rect x="19" y="19" width="62" height="62" rx="9" transform="rotate(45 50 50)" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/><circle cx="50" cy="50" r="27" fill="none" stroke="${stroke}" stroke-opacity=".55" stroke-width="2"/></svg>`;
+}
+const STAR_TOP = '<svg class="star-top" viewBox="0 0 100 100" aria-hidden="true"><rect x="22" y="22" width="56" height="56" rx="6" fill="#D4A82F"/><rect x="22" y="22" width="56" height="56" rx="6" transform="rotate(45 50 50)" fill="#D4A82F"/><circle cx="50" cy="50" r="16" fill="#FBF6EA"/></svg>';
+
+/* ---------- voice & sounds ---------- */
+let SAY = [];
+function sayBtn(text, label){ SAY.push(text); return `<button class="spk" type="button" data-say="${SAY.length - 1}" aria-label="${esc(label || 'Прослушать')}">${I.spk}</button>`; }
+function speechText(t){
+  return String(t).replace(/ﷺ/g, ', да благословит его Аллах и приветствует,').replace(/[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]+/g, ' ').replace(/[/«»]/g, ' ').replace(/^\s*[-–]\s*/gm, '').replace(/\s+/g, ' ').trim();
+}
+function lowerCaps(t){ return /[а-яё]/.test(t) ? t : t.toLowerCase().replace(/^./, c => c.toUpperCase()); }
+function speak(text, btn){
+  try {
+    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;
+    const ss = window.speechSynthesis;
+    ss.cancel();
+    const voices = ss.getVoices() || [];
+    const u = new SpeechSynthesisUtterance(speechText(lowerCaps(text)));
+    u.lang = 'ru-RU'; u.rate = 0.92;
+    const v = voices.find(v => /^ru/i.test(v.lang));
+    if (v) u.voice = v;
+    document.querySelectorAll('.spk.on').forEach(b => b.classList.remove('on'));
+    if (btn) { btn.classList.add('on'); u.onend = u.onerror = () => btn.classList.remove('on'); }
+    ss.speak(u);
+  } catch(e) {}
+}
+try { if ('speechSynthesis' in window) { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } } catch(e) {}
+let AC = null;
+function sfx(kind){
+  if (!S.sound) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const t = AC.currentTime, g = AC.createGain(); g.connect(AC.destination);
+    if (kind === 'drop') {
+      const o = AC.createOscillator(); o.type = 'sine';
+      o.frequency.setValueAtTime(900, t); o.frequency.exponentialRampToValueAtTime(380, t + .16);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.05, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + .22);
+      o.connect(g); o.start(t); o.stop(t + .25);
+    } else {
+      const len = Math.floor(AC.sampleRate * .35), buf = AC.createBuffer(1, len, AC.sampleRate), ch = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / len);
+      const src = AC.createBufferSource(), f = AC.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2600; f.Q.value = .8;
+      src.buffer = buf; src.connect(f); f.connect(g);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.03, t + .05); g.gain.exponentialRampToValueAtTime(.0001, t + .34);
+      src.start(t);
+    }
+  } catch(e) {}
+}
+
+/* ---------- progress helpers ---------- */
+const passed = no => !!(S.done[no] || S.skipped[no]);
+function curInYear(y){ const c = YEARS[y - 1].find(c => !passed(c.no)); return c ? c.no : null; }
+function nodeState(c){
+  if (S.done[c.no]) return 'done';
+  if (S.skipped[c.no]) return 'skip';
+  return curInYear(c.y) === c.no ? 'cur' : 'lock';
+}
+const builtCount = () => S.order.length;
+function partName(i){ return i < PARTS.length ? PARTS[i] : 'Звезда в небе'; }
+function toast(msg){
+  const old = document.querySelector('.toast'); if (old) old.remove();
+  const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg;
+  document.getElementById('phone').appendChild(t); setTimeout(() => t.remove(), 2600);
+}
+
+/* ---------- chrome ---------- */
+function renderTop(sub){
+  topEl.innerHTML = `<h1><span>Путь знаний</span>${sub ? `<span class="sub">${esc(sub)}</span>` : ''}</h1>
+    <button class="ibtn" type="button" data-act="sound" aria-pressed="${S.sound}" aria-label="Тихие звуки: ${S.sound ? 'включены' : 'выключены'}">${S.sound ? I.drop : I.dropOff}</button>
+    <button class="ibtn" type="button" data-go="about" aria-label="Что здесь показано">${I.info}</button>`;
+}
+function renderNav(active){
+  if (!active) { navEl.hidden = true; return; }
+  navEl.hidden = false;
+  const it = [['map', 'Путь', I.path, 'map/' + (S.lastYear || 1)], ['mosque', 'Мечеть', I.mosque, 'mosque'], ['parent', 'Родителю', I.chart, 'parent']];
+  navEl.innerHTML = it.map(([k, l, ic, h]) => `<button type="button" data-go="${h}" ${k === active ? 'aria-current="page"' : ''}>${ic}<span>${l}</span></button>`).join('');
+}
+function screen(html, opts){
+  SAY = [];
+  renderTop(opts.sub);
+  renderNav(opts.nav);
+  main.innerHTML = html;
+  main.scrollTop = 0;
+}
+
+/* ---------- MAP ---------- */
+function renderMap(y){
+  y = Math.min(6, Math.max(1, y || 1)); S.lastYear = y; save();
+  const cards = YEARS[y - 1];
+  const doneY = cards.filter(c => passed(c.no)).length;
+  const tabs = YEARS.map((cs, i) => {
+    const p = cs.filter(c => passed(c.no)).length;
+    return `<button class="ytab" role="tab" type="button" aria-selected="${i + 1 === y}" data-go="map/${i + 1}" aria-label="Год ${i + 1}, пройдено ${p} из ${cs.length}"><span>${i + 1}</span><small>год</small><span class="bar"><i style="width:${Math.round(p / cs.length * 100)}%"></i></span></button>`;
+  }).join('');
+  const b = builtCount();
+  screen(`<div class="years" role="tablist" aria-label="Годы учебника">${tabs}</div>
+    <div class="yhead"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><rect x="22" y="22" width="56" height="56" rx="6" fill="#1FA6A0"/><rect x="22" y="22" width="56" height="56" rx="6" transform="rotate(45 50 50)" fill="#1FA6A0"/></svg><span class="t">Год ${y}</span><span class="c">пройдено ${doneY} из ${cards.length}</span>${sayBtn('Год ' + y + '. Пройдено ' + doneY + ' из ' + cards.length + ' уроков.')}</div>
+    <div class="path" id="path"></div>
+    <button class="mosque-mini" type="button" data-go="mosque">${miniMosque()}<span class="grow"><b style="font-family:var(--head);color:var(--gold-l)">Моя мечеть</b><br><span style="font-size:14px">Построено частей: ${Math.min(b, PARTS.length)} из ${PARTS.length}${b > PARTS.length ? ' · звёзд: ' + (b - PARTS.length) : ''}</span></span>${I.arrow.replace('<svg', '<svg width="24" height="24"')}</button>`, {nav: 'map', sub: ''});
+  drawPath(cards);
+}
+function drawPath(cards){
+  const box = document.getElementById('path');
+  const W = Math.max(300, box.clientWidth || 358);
+  const GAP = 128, TOP = 62, R = 60;
+  const pts = cards.map((c, i) => ({x: i % 2 ? W - R : R, y: TOP + i * GAP}));
+  const H = TOP + (cards.length - 1) * GAP + 70;
+  box.style.height = H + 'px';
+  let d = `M${pts[0].x} ${pts[0].y}`, dDone = '';
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i];
+    const seg = ` C${a.x} ${a.y + GAP * .62} ${b.x} ${b.y - GAP * .62} ${b.x} ${b.y}`;
+    d += seg;
+    if (passed(cards[i - 1].no)) dDone += `M${a.x} ${a.y}` + seg;
+  }
+  let html = `<svg class="road" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">
+    <path d="${d}" fill="none" stroke="#C9B27A" stroke-width="30" stroke-linecap="round"/>
+    <path d="${d}" fill="none" stroke="#F3EAD3" stroke-width="24" stroke-linecap="round"/>
+    ${dDone ? `<path d="${dDone}" fill="none" stroke="#BFE7E2" stroke-width="24" stroke-linecap="round"/>` : ''}
+    <path d="${d}" fill="none" stroke="#D4A82F" stroke-width="3" stroke-dasharray="2 11" stroke-linecap="round"/>
+  </svg>`;
+  let focusEl = null;
+  cards.forEach((c, i) => {
+    const st = nodeState(c), p = pts[i], right = i % 2 === 1;
+    const plan = PLAN(c.no);
+    let inner;
+    if (st === 'done') inner = star8('#1FA6A0', '#D4A82F', 4) + `<span class="ico" style="color:#fff">${I.check}</span>`;
+    else if (st === 'skip') inner = star8('#F3EAD3', '#9AA6C2', 3) + `<span class="num" style="color:#7C86A2">${c.no}</span>`;
+    else if (st === 'cur') inner = `<span class="glow"></span>` + star8('#F2D27A', '#9C7718', 4) + `<span class="num">${c.no}</span>`;
+    else inner = star8('#3B5585', '#24406E', 3) + `<span class="ico" style="color:#9FB0D3">${I.lock}</span>`;
+    const unl = S.justUnlocked === c.no ? ' unlocking' : '';
+    const status = {done: 'пройден', skip: 'пропущен', cur: 'текущий урок', lock: 'закрыт'}[st];
+    html += `<button class="node ${st}${unl}" type="button" style="left:${p.x}px;top:${p.y}px" data-node="${c.no}" aria-label="Урок ${c.no}: ${esc(c.title)}, ${status}">${inner}</button>`;
+    const lw = W - R * 2 - 34;
+    const tag = !plan ? `<br><span class="tag">материал готовится</span>` : (st === 'skip' ? `<br><span class="tag sk">пропущен</span>` : '');
+    html += `<div class="lbl ${right ? 'r' : ''} ${st === 'lock' ? 'lock' : ''} ${st === 'cur' ? 'cur' : ''}" style="top:${p.y}px;${right ? 'right' : 'left'}:${R + 48}px;max-width:${lw}px" aria-hidden="true">${escT(c.title)}${tag}</div>`;
+  });
+  box.innerHTML = html;
+  const cur = box.querySelector('.node.cur');
+  if (cur) {
+    const top = cur.offsetTop + box.offsetTop - main.clientHeight / 2;
+    if (top > 0) main.scrollTop = top;
+  }
+  if (S.justUnlocked != null) { S.justUnlocked = null; save(); }
+}
+function miniMosque(){
+  return `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#0B1F42" stroke="#D4A82F" stroke-width="2"/><path d="M13 24c0-6 6-8 11-13 5 5 11 7 11 13z" fill="#1FA6A0"/><rect x="11" y="24" width="26" height="14" fill="#FBF6EA"/><path d="M21 38v-6a3 3 0 0 1 6 0v6z" fill="#14315E"/><rect x="6" y="18" width="3" height="20" fill="#FBF6EA"/><rect x="39" y="18" width="3" height="20" fill="#FBF6EA"/><path d="M26 7a3 3 0 1 0 0 5 2.4 2.4 0 1 1 0-5z" fill="#F2D27A"/></svg>`;
+}
+
+/* ---------- LESSON (card-scheme) ---------- */
+const MODE = {choose: ['Выбери ответ', I.choose], tf: ['Верно или нет?', I.tf], scheme: ['Дострой схему', I.scheme]};
+function taskQ(t){ return t.prompt || D.qa[t.q].q; }
+function renderLesson(no){
+  const c = BYNO[no]; if (!c) return renderMap(S.lastYear);
+  S.lastYear = c.y; save();
+  const plan = PLAN(no);
+  const st = nodeState(c);
+  const head = `<button class="back" type="button" data-go="map/${c.y}">${I.back}К пути</button>
+    <div class="arch dark">${STAR_TOP}<div class="row"><div class="grow"><div class="kicker">Карточка ${c.no} · год ${c.y}</div><h2 class="ctitle">${escT(c.title)}</h2></div>${sayBtn(c.title, 'Прослушать название урока')}</div></div>`;
+  if (!plan) {
+    const msg = 'Материал урока готовится. Для этой карточки ещё нет вопросов из книги.';
+    return screen(head + `<div class="card" style="text-align:center"><svg width="70" height="70" viewBox="0 0 100 100" aria-hidden="true"><rect x="19" y="19" width="62" height="62" rx="9" fill="none" stroke="#D4A82F" stroke-width="4" stroke-dasharray="7 6"/><rect x="19" y="19" width="62" height="62" rx="9" transform="rotate(45 50 50)" fill="none" stroke="#1FA6A0" stroke-width="4" stroke-dasharray="7 6"/></svg>
+      <h3 style="font-size:18px">Материал урока готовится</h3><p>Для этой карточки ещё нет вопросов из книги. Мы не придумываем ответы сами.</p><div style="display:flex;justify-content:center">${sayBtn(msg)}</div></div>
+      ${S.skipped[no] ? '' : `<button class="btn gold" type="button" data-act="skip" data-no="${no}">Пропустить пока ${I.arrow}</button>`}
+      <button class="btn ghost" type="button" data-go="map/${c.y}">К пути</button>
+      <p class="small" style="margin-top:12px">Пропуск открывает следующий урок, но часть мечети за него не даётся.</p>`, {nav: null, sub: 'Урок ' + no});
+  }
+  const doneT = S.tasks[no] || [];
+  const firstOpen = plan.findIndex((t, i) => !doneT.includes(i));
+  const twigs = plan.map((t, i) => {
+    const ok = doneT.includes(i), [m, ic] = MODE[t.t];
+    return `<div class="twig"><button class="ttask ${ok ? 'ok' : ''} ${i === firstOpen ? 'next' : ''}" type="button" data-go="task/${no}/${i}"><span class="ti">${ok ? I.check : ic}</span><span class="grow"><b>Задание ${i + 1}. ${m}</b><span class="q">${esc(taskQ(t))}</span></span></button></div>`;
+  }).join('');
+  let btn;
+  if (firstOpen >= 0) btn = `<button class="btn" type="button" data-go="task/${no}/${firstOpen}">${doneT.length ? 'Продолжить' : 'Начать урок'} ${I.arrow}</button>`;
+  else btn = `<button class="btn ghost" type="button" data-act="replay" data-no="${no}">Пройти ещё раз</button><button class="btn" type="button" data-go="map/${c.y}">К пути</button>`;
+  screen(head + `<div class="tree" aria-label="Задания урока">${twigs}</div>${btn}`, {nav: null, sub: 'Урок ' + no});
+}
+
+/* ---------- TASKS ---------- */
+let T = null; // current task runtime
+function taskHeader(no, idx, plan){
+  const doneT = S.tasks[no] || [];
+  const dots = plan.map((t, i) => `<i class="${i === idx ? 'c' : doneT.includes(i) ? 'd' : ''}"></i>`).join('');
+  return `<button class="back" type="button" data-go="lesson/${no}">${I.back}К карточке</button>
+    <div class="steps" aria-hidden="true">${dots}<span class="t">Задание ${idx + 1} из ${plan.length}</span></div>`;
+}
+function answerBlock(ids){
+  return ids.map(id => {
+    const q = D.qa[id];
+    return `<div class="answer"><div class="row"><div class="grow"><div class="kicker">Ответ из книги</div>${ids.length > 1 ? `<div class="aq">${esc(q.q)}</div>` : ''}<p>${esc(q.a)}</p></div>${sayBtn(q.a, 'Прослушать ответ')}</div></div>`;
+  }).join('');
+}
+function renderTask(no, idx){
+  const c = BYNO[no], plan = PLAN(no);
+  if (!c || !plan || !plan[idx]) return renderLesson(no);
+  const t = plan[idx];
+  T = {no, idx, t, solved: false};
+  const [m, ic] = MODE[t.t];
+  const q = D.qa[t.q];
+  let body = '';
+  if (t.t === 'choose') {
+    const opts = shuffle([t.q].concat(t.wrong));
+    body = `<div class="qcard arch">${STAR_TOP}<span class="mode">${ic.replace('<svg', '<svg width="16" height="16"')}${m}</span><div class="row"><div class="qtext grow">${esc(q.q)}</div>${sayBtn(q.q, 'Прослушать вопрос')}</div></div>
+      <div class="opts" role="group" aria-label="Варианты ответа">${opts.map(id => `<div class="opt"><button class="om" type="button" data-pick="${id}">${esc(D.qa[id].t)}</button>${sayBtn(D.qa[id].t, 'Прослушать вариант')}</div>`).join('')}</div>`;
+  } else if (t.t === 'tf') {
+    const shown = D.qa[t.show];
+    body = `<div class="qcard arch">${STAR_TOP}<span class="mode">${ic.replace('<svg', '<svg width="16" height="16"')}${m}</span><div class="row"><div class="qtext grow">${esc(q.q)}</div>${sayBtn(q.q, 'Прослушать вопрос')}</div></div>
+      <div class="answer" style="border-color:var(--blue-m)"><div class="row"><div class="grow"><div class="kicker" style="color:var(--blue-m)">Такой ответ правильный?</div><p class="tfans">${esc(shown.a)}</p></div>${sayBtn(shown.a, 'Прослушать ответ')}</div></div>
+      <div class="tfbtns"><button type="button" class="tf-yes" data-tf="1">${I.check}Верно</button><button type="button" class="tf-no" data-tf="0">${I.cross}Неверно</button></div>`;
+  } else {
+    body = schemeHTML(c, t);
+  }
+  screen(taskHeader(no, idx, plan) + body + `<div class="fb" id="fb" role="status" aria-live="polite"></div><div id="after"></div>`, {nav: null, sub: 'Урок ' + no});
+  if (t.t === 'scheme') initScheme();
+}
+function solved(goodMsg, ids){
+  if (T.solved) return; T.solved = true;
+  const {no, idx} = T;
+  const plan = PLAN(no);
+  S.tasks[no] = S.tasks[no] || [];
+  if (!S.tasks[no].includes(idx)) S.tasks[no].push(idx);
+  save();
+  const fb = document.getElementById('fb'); fb.className = 'fb good'; fb.textContent = goodMsg;
+  sfx('drop');
+  const doneT = S.tasks[no];
+  const nextIdx = plan.findIndex((t, i) => !doneT.includes(i));
+  const after = document.getElementById('after');
+  after.innerHTML = answerBlock(ids) + (nextIdx >= 0
+    ? `<button class="btn" type="button" data-go="task/${no}/${nextIdx}">Дальше ${I.arrow}</button>`
+    : `<button class="btn gold" type="button" data-act="finish" data-no="${no}">Завершить урок ${I.arrow}</button>`);
+  const b = after.querySelector('.btn'); if (b) setTimeout(() => b.scrollIntoView({block: 'nearest', behavior: 'smooth'}), 120);
+}
+function onPick(btn){
+  if (T.solved) return;
+  const id = btn.dataset.pick;
+  if (id === T.t.q) {
+    btn.classList.add('yes');
+    document.querySelectorAll('.om').forEach(b => b.disabled = true);
+    solved('Верно! Молодец!', [T.t.q]);
+  } else {
+    btn.classList.add('no'); btn.disabled = true;
+    const fb = document.getElementById('fb'); fb.className = 'fb'; fb.textContent = 'Это ответ на другой вопрос. Попробуй ещё!';
+  }
+}
+function onTF(btn){
+  if (T.solved) return;
+  const said = btn.dataset.tf === '1', truth = T.t.show === T.t.q;
+  document.querySelectorAll('.tfbtns button').forEach(b => { b.disabled = true; });
+  btn.classList.add('pick');
+  if (said === truth) solved(truth ? 'Верно! Это ответ из книги.' : 'Верно! Это ответ на другой вопрос.', [T.t.q]);
+  else {
+    T.solved = false;
+    solved(truth ? 'Не страшно! Этот ответ правильный. Прочитай его ещё раз:' : 'Не страшно! Этот ответ — к другому вопросу. Вот правильный:', [T.t.q]);
+    document.getElementById('fb').className = 'fb';
+  }
+}
+
+/* ---------- SCHEME (drag & drop + tap) ---------- */
+function schemeHTML(c, t){
+  const labeled = !!t.labels;
+  const pool = shuffle(t.items.map((it, i) => ({x: it.x, ok: true, i})).concat(t.extra.map(it => ({x: it.x, ok: false, i: -1}))));
+  T.pool = pool;
+  const head = `<div class="arch dark sch-head">${STAR_TOP}<div class="kicker">Дострой схему</div><h2 class="ctitle">${escT(c.title)}</h2></div>`;
+  const prompt = taskQ(t);
+  const slots = t.items.map((it, i) => labeled
+    ? `<button class="slot lab" type="button" data-slot="${i}"><span class="sl">${esc(t.labels[i].x)}</span><span class="sv">перетащи сюда</span></button>`
+    : `<button class="slot" type="button" data-slot="${i}"><span class="sv">перетащи сюда</span></button>`).join('');
+  return `<div class="sch">${head}
+    <div class="row" style="margin:12px 0 4px"><div class="grow" style="font-weight:700;color:var(--blue)">${esc(prompt)}</div>${sayBtn(prompt, 'Прослушать задание')}</div>
+    <div class="sch-trunk">${slots}</div>
+    <div class="pool" id="pool"><span class="ph">Перетащи на пустую ветку — или нажми на часть, потом на ветку:</span>${pool.map((p, k) => `<button class="chip" type="button" data-chip="${k}" aria-pressed="false">${esc(p.x)}</button>`).join('')}</div></div>`;
+}
+let SEL = null;
+function initScheme(){
+  SEL = null;
+  document.querySelectorAll('.chip').forEach(ch => {
+    let sx = 0, sy = 0, pid = null, drag = false, ghost = null, hot = null;
+    ch.addEventListener('pointerdown', e => {
+      if (ch.classList.contains('used') || T.solved) return;
+      pid = e.pointerId; sx = e.clientX; sy = e.clientY; drag = false;
+      try { ch.setPointerCapture(pid); } catch(_) {}
+    });
+    ch.addEventListener('pointermove', e => {
+      if (pid !== e.pointerId) return;
+      if (!drag && Math.hypot(e.clientX - sx, e.clientY - sy) > 8) {
+        drag = true; ghost = ch.cloneNode(true); ghost.classList.add('dragghost'); ghost.removeAttribute('data-chip');
+        document.body.appendChild(ghost); ch.classList.add('lifted');
+      }
+      if (drag) {
+        e.preventDefault();
+        ghost.style.left = e.clientX + 'px'; ghost.style.top = e.clientY + 'px';
+        const el = document.elementFromPoint(e.clientX, e.clientY);
+        const s = el && el.closest('.slot');
+        if (hot && hot !== s) hot.classList.remove('hot');
+        hot = s; if (s) s.classList.add('hot');
+        const r = main.getBoundingClientRect();
+        if (e.clientY > r.bottom - 50) main.scrollTop += 10; else if (e.clientY < r.top + 50) main.scrollTop -= 10;
+      }
+    });
+    const end = (e, cancel) => {
+      if (pid !== e.pointerId) return;
+      pid = null;
+      if (drag) {
+        ch.dataset.dragged = '1'; setTimeout(() => { delete ch.dataset.dragged; }, 80);
+        if (ghost) ghost.remove(); ghost = null; ch.classList.remove('lifted');
+        if (hot) hot.classList.remove('hot');
+        if (!cancel) {
+          const el = document.elementFromPoint(e.clientX, e.clientY);
+          const s = el && el.closest('.slot');
+          if (s) place(ch, s);
+        }
+        hot = null;
+      }
+      drag = false;
+    };
+    ch.addEventListener('pointerup', e => end(e, false));
+    ch.addEventListener('pointercancel', e => end(e, true));
+  });
+}
+function selectChip(ch){
+  if (ch.dataset.dragged) { delete ch.dataset.dragged; return; }
+  if (T.solved || ch.classList.contains('used')) return;
+  if (SEL === ch) { ch.setAttribute('aria-pressed', 'false'); SEL = null; document.querySelectorAll('.slot').forEach(s => s.classList.remove('target')); return; }
+  if (SEL) SEL.setAttribute('aria-pressed', 'false');
+  SEL = ch; ch.setAttribute('aria-pressed', 'true');
+  document.querySelectorAll('.slot:not(.filled)').forEach(s => s.classList.add('target'));
+}
+function place(ch, slot){
+  const fb = document.getElementById('fb');
+  if (slot.classList.contains('filled')) { fb.className = 'fb'; fb.textContent = 'Эта ветка уже занята. Выбери пустую.'; return; }
+  const p = T.pool[+ch.dataset.chip];
+  const si = +slot.dataset.slot;
+  if (!p.ok) {
+    ch.classList.remove('bad'); void ch.offsetWidth; ch.classList.add('bad');
+    fb.className = 'fb'; fb.textContent = 'Это из другого ответа. Попробуй другое!';
+    return;
+  }
+  if (T.t.labels && p.i !== si) {
+    slot.classList.remove('bad'); void slot.offsetWidth; slot.classList.add('bad');
+    fb.className = 'fb'; fb.textContent = 'Это к другой ветке. Попробуй ещё!';
+    return;
+  }
+  slot.classList.add('filled'); slot.classList.remove('target', 'hot');
+  slot.querySelector('.sv').textContent = p.x;
+  slot.setAttribute('aria-label', (T.t.labels ? T.t.labels[si].x + ': ' : '') + p.x);
+  ch.classList.add('used'); ch.setAttribute('aria-pressed', 'false');
+  if (SEL === ch) { SEL = null; document.querySelectorAll('.slot').forEach(s => s.classList.remove('target')); }
+  fb.className = 'fb good'; fb.textContent = 'Есть!';
+  sfx('drop');
+  if (!document.querySelector('.slot:not(.filled)')) {
+    document.querySelectorAll('.chip:not(.used)').forEach(c => { c.classList.add('spare'); c.disabled = true; });
+    document.getElementById('pool').classList.add('empty');
+    solved('Схема готова! Молодец!', T.t.refs);
+  }
+}
+
+/* ---------- finish / done ---------- */
+function finishLesson(no){
+  const c = BYNO[no];
+  const plan = PLAN(no);
+  if (!plan || (S.tasks[no] || []).length < plan.length) return renderLesson(no);
+  if (!S.done[no]) {
+    S.done[no] = true; S.order.push(no);
+    S.justBuilt = S.order.length - 1;
+    S.justUnlocked = curInYear(c.y);
+  }
+  S.lastYear = c.y; save();
+  location.hash = 'done/' + no;
+}
+function renderDone(no){
+  const c = BYNO[no], plan = PLAN(no);
+  if (!c || !plan) return renderMap(S.lastYear);
+  const pi = S.order.indexOf(no);
+  const isNew = pi >= 0 && S.justBuilt === pi;
+  const partI = pi >= 0 ? pi : builtCount();
+  const nextNo = curInYear(c.y);
+  const msg = 'Урок пройден! ' + lowerCaps(c.title) + '. ' + (pi >= 0 ? 'В твоей мечети: ' + partName(partI) : '');
+  screen(`<div class="done-wrap">
+    <svg class="burst" viewBox="0 0 120 120" aria-hidden="true"><g fill="#F2D27A" opacity=".6"><rect x="30" y="30" width="60" height="60" rx="6"/><rect x="30" y="30" width="60" height="60" rx="6" transform="rotate(45 60 60)"/></g><g fill="#1FA6A0"><rect x="40" y="40" width="40" height="40" rx="5"/><rect x="40" y="40" width="40" height="40" rx="5" transform="rotate(45 60 60)"/></g><path d="M47 61l9 9 18-20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="arch">${STAR_TOP}<div class="kicker">Урок пройден!</div><h2 class="ctitle" style="color:var(--blue)">${escT(c.title)}</h2>
+      <ul class="donelist">${plan.map((t, i) => `<li>${I.check}<span>${MODE[t.t][0]}: ${esc(taskQ(t))}</span></li>`).join('')}</ul>
+      <div style="display:flex;justify-content:center;margin-top:10px">${sayBtn(msg)}</div></div>
+    <div class="newpart">${miniMosque()}<div class="grow" style="font-size:14px">${isNew ? 'Новая часть мечети:' : (pi >= 0 ? 'Этот урок построил:' : 'Следующая часть мечети:')}<br><b>${esc(partName(partI))}</b></div></div>
+    <button class="btn gold" type="button" data-go="mosque">${isNew ? 'Поставить в мечеть' : 'Смотреть мечеть'} ${I.arrow}</button>
+    <button class="btn ghost" type="button" data-go="map/${c.y}">${nextNo ? 'К следующему уроку' : 'К пути'}</button>
+  </div>`, {nav: null, sub: 'Итог урока'});
+}
+
+/* ---------- MOSQUE (SVG) ---------- */
+function windowsPath(){
+  return [98, 136, 224, 262].map(x => `M${x - 8} 214V199Q${x - 8} 191 ${x} 187Q${x + 8} 191 ${x + 8} 199V214Z`).join('');
+}
+function star8at(x, y, r, fill){
+  return `<g transform="translate(${x} ${y})"><rect x="${-r * .7}" y="${-r * .7}" width="${r * 1.4}" height="${r * 1.4}" fill="${fill}"/><rect x="${-r * .7}" y="${-r * .7}" width="${r * 1.4}" height="${r * 1.4}" transform="rotate(45)" fill="${fill}"/></g>`;
+}
+const PART_SVG = [
+  // 0 фундамент
+  `<rect x="30" y="274" width="300" height="12" rx="2" fill="#B8955A"/><rect x="40" y="262" width="280" height="14" rx="2" fill="#D2B172"/><path d="M80 262v14M130 262v14M180 262v14M230 262v14M280 262v14" stroke="#B8955A" stroke-width="1.5"/>`,
+  // 1 стены
+  `<rect x="70" y="168" width="220" height="94" fill="#FBF6EA" stroke="#D8C79B" stroke-width="2"/><path d="M70 236h220" stroke="#EADFC2" stroke-width="2"/>`,
+  // 2 арки
+  `<path d="M160 262V224Q160 202 180 193Q200 202 200 224V262Z" fill="#14315E" stroke="#D4A82F" stroke-width="2.5"/><path d="M95 262V236Q95 222 108 216Q121 222 121 236V262Z" fill="#14315E" stroke="#D4A82F" stroke-width="2"/><path d="M239 262V236Q239 222 252 216Q265 222 265 236V262Z" fill="#14315E" stroke="#D4A82F" stroke-width="2"/>`,
+  // 3 окна
+  `<path d="${windowsPath()}" fill="#14315E" stroke="#D4A82F" stroke-width="1.5"/>`,
+  // 4 купол
+  `<rect x="130" y="146" width="100" height="22" fill="#EFE5CC" stroke="#D8C79B" stroke-width="2"/><path d="M126 148C126 112 160 100 180 76C200 100 234 112 234 148Z" fill="#1FA6A0" stroke="#127874" stroke-width="2"/><path d="M134 132Q180 122 226 132" fill="none" stroke="#F2D27A" stroke-width="3"/><path d="M180 76V64" stroke="#D4A82F" stroke-width="3"/>`,
+  // 5 минарет
+  `<rect x="296" y="96" width="22" height="166" fill="#FBF6EA" stroke="#D8C79B" stroke-width="2"/><rect x="291" y="136" width="32" height="7" rx="2" fill="#D4A82F"/><rect x="291" y="196" width="32" height="5" rx="2" fill="#1FA6A0"/><path d="M296 96L307 66L318 96Z" fill="#1FA6A0" stroke="#127874" stroke-width="1.5"/><path d="M303 120v-8a4 4 0 0 1 8 0v8z" fill="#14315E"/><path d="M307 66v-8" stroke="#D4A82F" stroke-width="2.5"/>`,
+  // 6 полумесяц
+  `<circle cx="180" cy="62" r="3.5" fill="#F2D27A"/><path d="M183 40A10 10 0 1 0 183 58A8 8 0 1 1 183 40Z" fill="#F2D27A" stroke="#D4A82F" stroke-width="1"/>`,
+  // 7 свет в окнах
+  `<g filter="url(#glow)"><path d="${windowsPath()}" fill="#F7C64B"/><path d="M168 262V228Q168 212 180 205Q192 212 192 228V262Z" fill="#F2D27A" opacity=".85"/><path d="M303 120v-8a4 4 0 0 1 8 0v8z" fill="#F7C64B"/></g>`,
+  // 8 второй минарет
+  `<rect x="42" y="96" width="22" height="166" fill="#FBF6EA" stroke="#D8C79B" stroke-width="2"/><rect x="37" y="136" width="32" height="7" rx="2" fill="#D4A82F"/><rect x="37" y="196" width="32" height="5" rx="2" fill="#1FA6A0"/><path d="M42 96L53 66L64 96Z" fill="#1FA6A0" stroke="#127874" stroke-width="1.5"/><path d="M49 120v-8a4 4 0 0 1 8 0v8z" fill="#F7C64B"/><path d="M53 66v-8" stroke="#D4A82F" stroke-width="2.5"/>`,
+  // 9 изразцовый пояс
+  `<rect x="70" y="168" width="220" height="13" fill="#1FA6A0"/>${[84, 108, 132, 156, 180, 204, 228, 252, 276].map(x => star8at(x, 174.5, 4.2, '#F2D27A')).join('')}<path d="M70 168h220" stroke="#D4A82F" stroke-width="2"/>${[74, 92, 110, 128, 232, 250, 268, 286].map(x => `<path d="M${x - 5} 168L${x} 160L${x + 5} 168Z" fill="#127874"/>`).join('')}`,
+  // 10 фонари
+  `<path d="M146 186v10M214 186v10" stroke="#9C7718" stroke-width="1.5"/><g filter="url(#glow)"><path d="M140 196h12l-2 14h-8z" fill="#F7C64B" stroke="#9C7718" stroke-width="1.5"/><path d="M208 196h12l-2 14h-8z" fill="#F7C64B" stroke="#9C7718" stroke-width="1.5"/></g><path d="M143 196l3-4 3 4M211 196l3-4 3 4" fill="#D4A82F"/>`,
+  // 11 сад и фонтан
+  `<ellipse cx="180" cy="300" rx="62" ry="9" fill="#2BB3AA" stroke="#D4A82F" stroke-width="2"/><path d="M180 300v-12M174 292q6-8 12 0" stroke="#BFE7E2" stroke-width="2" fill="none"/><ellipse cx="16" cy="248" rx="10" ry="30" fill="#2E7D52"/><rect x="14" y="272" width="4" height="12" fill="#7A5A2E"/><ellipse cx="344" cy="248" rx="10" ry="30" fill="#2E7D52"/><rect x="342" y="272" width="4" height="12" fill="#7A5A2E"/>${[[60, 298], [84, 304], [276, 298], [300, 304], [110, 306], [250, 306]].map(([x, y], k) => `<circle cx="${x}" cy="${y}" r="4" fill="${k % 2 ? '#F2D27A' : '#E98A6B'}"/><path d="M${x} ${y + 4}v7" stroke="#2E7D52" stroke-width="2"/>`).join('')}`
+];
+function mosqueSVG(n, animI){
+  // n = parts built (incl. stars). animI = index to animate or null
+  const parts = [];
+  const order = [0, 1, 9, 2, 3, 7, 4, 6, 5, 8, 10, 11]; // draw order (back to front)
+  order.forEach(i => {
+    if (i < n) parts.push(`<g class="${i === animI ? 'rise' : ''}" data-part="${i}">${PART_SVG[i]}</g>`);
+    else if (i === n) parts.push(`<g class="blueprint">${PART_SVG[i]}</g>`);
+  });
+  const stars = STAR_POS.map((p, k) => {
+    const idx = PARTS.length + k;
+    if (idx < n) return `<g class="${idx === animI ? 'rise' : ''}" data-part="${idx}">${star8at(p[0], p[1], 6, '#F2D27A')}</g>`;
+    return '';
+  }).join('');
+  return `<svg viewBox="0 0 360 320" role="img" aria-label="Мечеть: построено частей ${Math.min(n, PARTS.length)} из ${PARTS.length}">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1F42"/><stop offset=".65" stop-color="#1D4A7A"/><stop offset="1" stop-color="#2A8C93"/></linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <rect width="360" height="320" fill="url(#sky)"/>
+    ${[[20, 20], [70, 50], [130, 14], [200, 40], [250, 12], [300, 60], [340, 20], [160, 56], [100, 100], [260, 110], [20, 130], [340, 160]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.3" fill="#FBF6EA" opacity=".7"/>`).join('')}
+    <path d="M0 268Q90 256 180 262T360 262V320H0Z" fill="#E8D7AE"/><path d="M0 290Q120 280 180 286T360 284V320H0Z" fill="#D9C38E"/>
+    ${stars}${parts.join('')}
+    <g id="sparks"></g></svg>`;
+}
+function renderMosque(){
+  const n = builtCount();
+  const anim = S.justBuilt != null && S.justBuilt < n ? S.justBuilt : null;
+  const built = Math.min(n, PARTS.length);
+  const chips = PARTS.map((p, i) => `<span class="pchip ${i < n ? 'b' : i === n ? 'n' : ''}">${i < n ? '✓ ' : ''}${esc(p)}${i === n ? ' — следующая' : ''}</span>`).join('');
+  const nextTxt = n < PARTS.length ? `Пройди урок — и появится: ${PARTS[n]}.` : (n < MAXP ? 'Мечеть построена! За новые уроки в небе загораются звёзды.' : 'Мечеть построена, все звёзды зажглись!');
+  screen(`<div class="h2" style="text-align:center">Моя мечеть</div>
+    <div class="msq" id="msq">${mosqueSVG(n, anim)}</div>
+    <div class="card"><div class="row"><div class="grow"><b>Построено: ${built} из ${PARTS.length}</b>${n > PARTS.length ? ` · звёзд в небе: ${n - PARTS.length}` : ''}<div class="meter"><i style="width:${Math.round(built / PARTS.length * 100)}%"></i></div></div>${sayBtn('Моя мечеть. Построено ' + built + ' из ' + PARTS.length + '. ' + nextTxt)}</div>
+    <p class="small" style="margin:8px 0 0">${esc(nextTxt)} Пунктиром показано, что строим дальше.</p>
+    <div class="parts">${chips}</div></div>
+    <button class="btn" type="button" data-go="map/${S.lastYear || 1}">Дальше по пути ${I.arrow}</button>`, {nav: 'mosque', sub: ''});
+  if (anim != null) {
+    S.justBuilt = null; save();
+    sfx('rustle');
+    const g = document.querySelector(`#msq [data-part="${anim}"]`);
+    try {
+      const bb = g.getBBox();
+      const cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2;
+      document.getElementById('sparks').innerHTML = [0, 1, 2, 3, 4, 5, 6, 7].map(k => {
+        const a = k * Math.PI / 4, r = Math.max(18, Math.min(60, bb.width / 2 + 10));
+        return `<g class="spark" style="animation-delay:${.45 + k * .04}s">${star8at(cx + Math.cos(a) * r, cy + Math.sin(a) * r * .7, 4, '#F2D27A')}</g>`;
+      }).join('');
+    } catch(e) {}
+    setTimeout(() => toast('Новая часть: ' + partName(anim) + '!'), 700);
+  }
+}
+
+/* ---------- PARENT & ABOUT ---------- */
+function renderParent(){
+  const withPlan = CARDS.filter(c => PLAN(c.no));
+  const doneAll = CARDS.filter(c => S.done[c.no]).length;
+  const rows = YEARS.map((cs, i) => {
+    const d = cs.filter(c => S.done[c.no]).length, sk = cs.filter(c => S.skipped[c.no]).length, mat = cs.filter(c => PLAN(c.no)).length;
+    return `<div class="yrow"><div class="row"><b>Год ${i + 1}</b><span>${d} из ${cs.length}</span></div><div class="meter"><i style="width:${Math.round(d / cs.length * 100)}%"></i></div><div class="small" style="margin-top:4px">уроков с заданиями: ${mat} · пропущено: ${sk}</div></div>`;
+  }).join('');
+  screen(`<div class="h2">Для родителя</div>
+    <div class="card"><div class="row"><div class="big">${doneAll}</div><div class="grow small" style="color:var(--ink)">уроков пройдено из ${CARDS.length} карточек<br>(с заданиями сейчас ${withPlan.length})</div></div>
+    <p class="small">Частей мечети: ${Math.min(builtCount(), PARTS.length)} из ${PARTS.length}.</p></div>
+    <div class="card"><h3>По годам учебника</h3>${rows}</div>
+    <div class="card"><h3>Прототип</h3><p class="small">Прогресс хранится только в этом браузере.</p>
+      <button class="btn ghost" type="button" data-act="seed">Заполнить пример прогресса</button>
+      <div id="resetBox"><button class="btn warn" type="button" data-act="reset1">Сбросить прототип</button></div>
+      <button class="btn ghost" type="button" data-go="about">Что здесь показано</button></div>`, {nav: 'parent', sub: ''});
+}
+function renderAbout(){
+  const txt = 'Концепция Б: путь по учебнику и строим мечеть. Шесть лет пути — это 54 карточки-схемы к учебнику «Детям об Исламе. Единобожие». В уроке задания: выбери ответ, верно или нет, дострой схему. Вопросы и ответы — дословно из книги «Детям об Исламе» (ат-Тавиль). За каждый пройденный урок в мечети появляется новая часть.';
+  screen(`<button class="back" type="button" data-go="map/${S.lastYear || 1}">${I.back}К пути</button>
+    <div class="arch">${STAR_TOP}<div class="kicker">Что здесь показано</div>
+    <p><b>Концепция Б «Путь по учебнику + строим мечеть».</b> Шесть лет пути — это 54 карточки-схемы к учебнику «Детям об Исламе. Единобожие».</p>
+    <p>Механики урока: «выбери ответ», «верно или нет», «дострой схему» (перетащить части ответа на ветки). За каждый урок в мечети появляется новая часть.</p>
+    <p>Вопросы и ответы — дословно из книги «Детям об Исламе» (ат-Тавиль). Где подходящих вопросов нет — «материал готовится».</p>
+    <div style="display:flex;justify-content:center">${sayBtn(txt)}</div></div>
+    <button class="btn" type="button" data-go="map/${S.lastYear || 1}">К пути</button>`, {nav: null, sub: 'О прототипе'});
+}
+function seed(){
+  S = defState();
+  [1, 2].forEach(n => markDone(n));
+  [3, 4, 5, 13].forEach(n => S.skipped[n] = true);
+  markDone(6);
+  [10, 11, 12].forEach(n => markDone(n));
+  [16, 17].forEach(n => markDone(n));
+  S.tasks[7] = [0];
+  S.justBuilt = S.order.length - 1; S.lastYear = 1;
+  save();
+}
+function markDone(n){ S.done[n] = true; S.order.push(n); S.tasks[n] = PLAN(n).map((_, i) => i); }
+
+/* ---------- events & router ---------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('button, [data-go]'); if (!t) return;
+  if (t.dataset.say != null) { speak(SAY[+t.dataset.say] || '', t); return; }
+  if (t.dataset.go != null) { go(t.dataset.go); return; }
+  if (t.dataset.node) {
+    const no = +t.dataset.node, c = BYNO[no];
+    if (nodeState(c) === 'lock') { toast('Сначала пройди урок, который светится'); return; }
+    go('lesson/' + no); return;
+  }
+  if (t.dataset.pick) return onPick(t);
+  if (t.dataset.tf != null) return onTF(t);
+  if (t.dataset.chip != null) return selectChip(t);
+  if (t.dataset.slot != null) { if (SEL) place(SEL, t); else { const fb = document.getElementById('fb'); fb.className = 'fb'; fb.textContent = 'Сначала перетащи или выбери часть ответа внизу.'; } return; }
+  const act = t.dataset.act;
+  if (act === 'sound') { S.sound = !S.sound; save(); renderTop(topEl.querySelector('.sub') ? topEl.querySelector('.sub').textContent : ''); if (S.sound) sfx('drop'); return; }
+  if (act === 'skip') { const no = +t.dataset.no; S.skipped[no] = true; S.justUnlocked = curInYear(BYNO[no].y); save(); go('map/' + BYNO[no].y); return; }
+  if (act === 'replay') { S.tasks[+t.dataset.no] = []; save(); go('task/' + t.dataset.no + '/0'); return; }
+  if (act === 'finish') { finishLesson(+t.dataset.no); return; }
+  if (act === 'seed') { seed(); toast('Пример прогресса заполнен'); go('mosque'); return; }
+  if (act === 'reset1') {
+    document.getElementById('resetBox').innerHTML = `<div class="card" style="border-color:#C8694F"><p><b>Стереть весь прогресс?</b></p><button class="btn warn" type="button" data-act="reset2">Да, сбросить</button><button class="btn ghost" type="button" data-act="reset0">Нет</button></div>`;
+    return;
+  }
+  if (act === 'reset0') { renderParent(); return; }
+  if (act === 'reset2') { S = defState(); try { localStorage.removeItem(KEY); } catch(_) {} toast('Прототип сброшен'); go('map/1'); return; }
+});
+function go(h){ if (location.hash === '#' + h) route(); else location.hash = h; }
+function route(){
+  let h = decodeURIComponent(location.hash.replace(/^#/, '')) || 'map';
+  if (h.includes('~seed')) { seed(); h = h.replace('~seed', ''); try { history.replaceState(null, '', '#' + h); } catch(e) {} }
+  const [name, a, b] = h.split('/');
+  try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch(e) {}
+  if (name === 'lesson') renderLesson(+a);
+  else if (name === 'task') renderTask(+a, +b || 0);
+  else if (name === 'done') renderDone(+a);
+  else if (name === 'mosque') renderMosque();
+  else if (name === 'parent') renderParent();
+  else if (name === 'about') renderAbout();
+  else renderMap(+a || S.lastYear || 1);
+  main.focus({preventScroll: true});
+}
+window.addEventListener('hashchange', route);
+let rT; window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if (document.getElementById('path')) drawPath(YEARS[(S.lastYear || 1) - 1]); }, 150); });
+route();
+</script>
+</body></html>

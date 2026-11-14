@@ -1,0 +1,685 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><style>*,*::before,*::after{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Играем вместе</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Marmelad&family=Alegreya+Sans:wght@500;700;800&family=Amiri:wght@400;700&display=swap');
+:root{
+  --wood-d:#3b2416; --wood:#6b4126; --wood-l:#a8744a; --cream:#fbf1dd; --cream2:#f3e3c3;
+  --ink:#3a2617; --muted:#7a5a40; --gold:#e3a72f; --gold-l:#f7d98a; --green:#3f7d3a; --teal:#2f8076;
+  --head:'Marmelad','Alegreya Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --body:'Alegreya Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --ar:'Amiri','Geeza Pro','Noto Naskh Arabic','Times New Roman',serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#2a190f;background-image:repeating-linear-gradient(92deg,rgba(255,255,255,.025) 0 2px,transparent 2px 9px),radial-gradient(120% 90% at 50% 0%,#4a2d1b 0%,#2a190f 70%);color:var(--ink);font-family:var(--body);font-weight:500;font-size:18px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;border:0;background:none}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #ffd45e;outline-offset:3px;border-radius:14px}
+.app{position:relative;width:100%;max-width:430px;margin:0 auto;height:100vh;height:100dvh;overflow:hidden;background:
+  repeating-linear-gradient(88deg,rgba(0,0,0,.05) 0 1px,transparent 1px 7px),
+  repeating-linear-gradient(91deg,rgba(255,230,190,.05) 0 3px,transparent 3px 23px),
+  linear-gradient(180deg,#7a4a2b,#5c351e)}
+@media (min-width:640px) and (min-height:720px){
+  .app{height:min(880px,94vh);margin-top:3vh;border-radius:38px;border:10px solid #1b0f08;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+}
+.tag{position:absolute;top:max(6px,env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));z-index:50;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fbe7c0;background:rgba(0,0,0,.35);padding:2px 8px;border-radius:8px;pointer-events:none}
+.screen{position:absolute;inset:0;display:none;overflow-y:auto;overflow-x:hidden}
+.screen.on{display:block}
+.pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--head);font-weight:400;margin:0}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:12px 20px;border-radius:18px;font-weight:800;font-size:20px;background:linear-gradient(180deg,#f2b84a,#d98f22);color:#3a2106;box-shadow:0 4px 0 #9b5e14,0 8px 18px rgba(0,0,0,.25);width:100%}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #9b5e14}
+.btn.alt{background:linear-gradient(180deg,#fff7e6,#f0dfbd);color:var(--ink);box-shadow:0 4px 0 #b99a6c,0 8px 16px rgba(0,0,0,.18)}
+.btn.green{background:linear-gradient(180deg,#6fb05e,#3f8a3a);color:#fff;box-shadow:0 4px 0 #2a5e27,0 8px 18px rgba(0,0,0,.22)}
+.btn.ghost{background:transparent;box-shadow:none;border:2px dashed #c6a272;color:var(--muted);font-size:18px;min-height:50px}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.spk{flex:none;width:48px;height:48px;border-radius:50%;background:#fff3d6;box-shadow:inset 0 0 0 2px #e2c48f;display:inline-grid;place-items:center}
+.spk svg{width:24px;height:24px}
+.ibtn{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(255,240,210,.14);color:#fbe7c0}
+.ibtn svg{width:26px;height:26px}
+.ibtn[aria-pressed="true"]{background:#f2c35b;color:#3a2106}
+
+/* setup */
+#setup .wrap{padding-top:44px;padding-bottom:28px;min-height:100%;display:flex;flex-direction:column;gap:16px}
+.hero{color:#fbefd6;text-align:center}
+.hero svg{width:190px;height:auto;display:block;margin:0 auto 4px}
+.hero h1{font-size:38px;color:#ffe2a0;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.hero p{margin:6px 0 0;font-size:18px;opacity:.9}
+.panel{background:var(--cream);border-radius:24px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.3),inset 0 0 0 3px #ecd6ab}
+.panel h3{font-size:21px;margin-bottom:10px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.seg button{min-height:58px;border-radius:16px;font-size:24px;font-weight:800;background:#f1dfbb;box-shadow:inset 0 0 0 2px #dcc093}
+.seg button[aria-pressed="true"]{background:#e6a531;color:#3a2106;box-shadow:inset 0 0 0 3px #a8681a}
+.seg small{display:block;font-size:13px;font-weight:700;margin-top:-4px}
+.pl{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px dashed #e0c79b}
+.pl:first-of-type{border-top:0}
+.pl .tokbtn{width:58px;height:58px;border-radius:16px;background:#fff8ea;box-shadow:inset 0 0 0 2px #e2c48f;display:grid;place-items:center;flex:none}
+.pl .tokbtn svg{width:42px;height:42px}
+.pl .colbtn{width:48px;height:48px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 4px rgba(255,255,255,.7),0 0 0 2px #c9a676}
+.pl input{flex:1;min-width:0;height:52px;border-radius:14px;border:2px solid #e0c79b;background:#fffaf0;padding:0 12px;font:inherit;font-size:19px;font-weight:700;color:var(--ink)}
+.hint{font-size:15px;color:var(--muted);margin:6px 0 0}
+.rules{font-size:16px;line-height:1.35;color:#f7e5c4;margin:0;padding:0 4px}
+.rules b{color:#ffd98b}
+
+/* board */
+#board .bwrap{position:absolute;inset:0;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:8px;padding-top:max(26px,env(safe-area-inset-top,0px));padding-bottom:4px}
+.top .ttl{flex:1;color:#ffe2a0;font-family:var(--head);font-size:22px;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.boardbox{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;padding:2px 10px}
+#boardsvg{width:100%;height:100%;max-width:410px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.tok{transition:transform .24s ease}
+.tok .hop{animation:none}
+.tok.hopping .hop{animation:hop .26s ease}
+@keyframes hop{50%{transform:translateY(-9px)}}
+.tok.active .ring{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.25;transform:scale(.9)}50%{opacity:.75;transform:scale(1.15)}}
+.dock{background:var(--cream);border-radius:26px 26px 0 0;padding-top:12px;padding-bottom:max(14px,env(safe-area-inset-bottom,0px));box-shadow:0 -8px 24px rgba(0,0,0,.35),inset 0 3px 0 #fff7e4}
+.who{display:flex;align-items:center;gap:12px}
+.who .info{flex:1;min-width:0}
+.who .now{font-size:15px;color:var(--muted);font-weight:700}
+.who .nm{font-family:var(--head);font-size:24px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg{min-height:22px;font-size:16px;color:#6b4a2c;font-weight:700;margin-top:2px}
+.dicebtn{flex:none;width:92px;height:92px;border-radius:22px;display:grid;place-items:center;perspective:420px;background:radial-gradient(circle at 50% 40%,#f6e3bd,#e2c38d);box-shadow:inset 0 0 0 3px #c99f63,0 5px 0 #a07a45}
+.dicebtn:active{transform:translateY(2px)}
+.dicebtn[disabled]{pointer-events:none}
+.cube{width:62px;height:62px;position:relative;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.8,.25,1)}
+.face{position:absolute;inset:0;border-radius:12px;background:linear-gradient(145deg,#fffdf7,#f1e6cf);box-shadow:inset 0 0 0 2px #e0cfa8,inset -3px -4px 8px rgba(120,80,30,.18);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:9px;backface-visibility:hidden}
+.face i{width:11px;height:11px;border-radius:50%;background:#7a2f1d;align-self:center;justify-self:center;box-shadow:inset 0 2px 2px rgba(0,0,0,.35)}
+.f1{transform:translateZ(31px)}.f6{transform:rotateY(180deg) translateZ(31px)}
+.f2{transform:rotateY(90deg) translateZ(31px)}.f5{transform:rotateY(-90deg) translateZ(31px)}
+.f3{transform:rotateX(90deg) translateZ(31px)}.f4{transform:rotateX(-90deg) translateZ(31px)}
+.rollbtn{margin-top:10px}
+.chips{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:4px;padding:3px 9px 3px 4px;border-radius:999px;background:#f2e2c2;font-size:14px;font-weight:800;color:#5a3d25}
+.chip svg{width:22px;height:22px}
+.chip.cur{background:#e9b04a;color:#3a2106}
+.chip.done{background:#d9ead0;color:#2c5e2a}
+
+/* sheet */
+.veil{position:absolute;inset:0;z-index:30;background:rgba(30,16,6,.55);display:none;align-items:flex-end;justify-content:center}
+.veil.on{display:flex}
+.sheet{width:100%;max-height:92%;overflow-y:auto;background:var(--cream);border-radius:28px 28px 0 0;padding-top:18px;padding-bottom:max(18px,env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.4);animation:up .28s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.sheet .stack{display:flex;flex-direction:column;gap:14px}
+.sec{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:999px;color:#fff;font-weight:800;font-size:16px}
+.sec .dot{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:15px}
+.qcard{background:#fffaf0;border-radius:22px;padding:18px 16px;box-shadow:inset 0 0 0 3px #ecd6ab;position:relative}
+.qcard .lbl{font-size:15px;color:var(--muted);font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.qcard .lbl svg{width:24px;height:24px}
+.qline{display:flex;gap:10px;align-items:flex-start}
+.qtext{flex:1;font-family:var(--head);font-size:27px;line-height:1.2}
+.atext{flex:1;font-size:21px;line-height:1.38;font-weight:700}
+.ar{display:block;font-family:var(--ar);font-size:1.25em;line-height:1.7;text-align:right;direction:rtl}
+.ans{background:#eef6e6;box-shadow:inset 0 0 0 3px #c5dcb2}
+.helpbox{background:#fff1cf;border-radius:16px;padding:12px 14px;font-size:19px;font-weight:700;box-shadow:inset 0 0 0 2px #f0cf80}
+.note{font-size:16px;color:var(--muted);text-align:center;margin:0}
+.big{font-family:var(--head);font-size:28px;text-align:center}
+.cand{font-size:22px;font-weight:800;line-height:1.35}
+/* well */
+.slots{display:grid;gap:8px}
+.slot{min-height:54px;border-radius:14px;border:2px dashed #9cc3d8;display:flex;align-items:center;gap:10px;padding:6px 12px;background:#eef7fb;font-weight:800;font-size:19px}
+.slot .n{width:30px;height:30px;border-radius:50%;background:#4b97c4;color:#fff;display:grid;place-items:center;font-size:16px;flex:none}
+.slot.fill{border-style:solid;border-color:#4b97c4;background:#d7ecf7}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{min-height:72px;border-radius:16px;background:linear-gradient(180deg,#fffaf0,#f3e3c3);box-shadow:inset 0 0 0 2px #dcc093,0 4px 0 #c4a26f;font-weight:800;font-size:19px;padding:8px;line-height:1.15}
+.tile.used{visibility:hidden}
+.tile.shake{animation:shake .4s}
+.tile.glow{box-shadow:inset 0 0 0 3px #e3a72f,0 0 0 4px #f7d98a,0 4px 0 #c4a26f}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.steps li{display:flex;gap:10px;align-items:flex-start;background:#eef7fb;border-radius:14px;padding:10px 10px 10px 12px;font-size:18px;font-weight:700;line-height:1.3}
+.steps li .t{flex:1}
+.steps li .spk{width:44px;height:44px}
+
+/* final + talk */
+#final .wrap,#talk .wrap,#about .wrap{padding-top:40px;padding-bottom:28px;display:flex;flex-direction:column;gap:16px;min-height:100%}
+.finart{width:100%;display:block;border-radius:26px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.fintxt{text-align:center;color:#fbefd6}
+.fintxt h1{font-size:34px;color:#ffe2a0;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.fintxt p{margin:8px 0 0;font-size:19px}
+.talkh{color:#fbefd6;text-align:center}
+.talkh h1{font-size:32px;color:#ffe2a0}
+.talkh p{margin:6px 0 0;font-size:18px}
+.lantern{animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{50%{opacity:.55}}
+.fall{animation:fall 6s linear infinite}
+@keyframes fall{from{transform:translateY(-40px)}to{transform:translateY(330px)}}
+.about p{margin:0 0 10px;font-size:18px;line-height:1.4}
+.legend{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.legend li{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700}
+.legend svg{width:34px;height:34px;flex:none}
+.menu{display:grid;gap:10px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+
+<div class="app" id="app">
+  <div class="tag">прототип</div>
+
+  <section class="screen" id="setup" aria-label="Выбор игроков">
+    <div class="wrap pad">
+      <div class="hero">
+        <svg viewBox="0 0 200 110" aria-hidden="true" id="heroart"></svg>
+        <h1>Играем вместе</h1>
+        <p>Семейная игра на одном телефоне</p>
+      </div>
+      <div class="panel" id="resumebox" hidden>
+        <h3>Есть начатая партия</h3>
+        <button class="btn green" data-act="resume">Продолжить игру</button>
+      </div>
+      <div class="panel">
+        <h3>Сколько игроков?</h3>
+        <div class="seg" id="countseg" role="group" aria-label="Число игроков"></div>
+      </div>
+      <div class="panel">
+        <h3>Фишки</h3>
+        <div id="plist"></div>
+        <p class="hint">Нажми на фишку или цвет, чтобы сменить. Имя можно не писать.</p>
+      </div>
+      <p class="rules">Бросай кубик и иди по саду к мечети. На клетке — вопрос: <b>отвечай вслух</b>, а другой игрок открывает ответ и отмечает. Игра идёт, <b>пока до мечети не дойдут все</b>.</p>
+      <button class="btn" data-act="start">Начать игру</button>
+      <button class="btn ghost" data-act="about">Что здесь показано</button>
+    </div>
+  </section>
+
+  <section class="screen" id="board" aria-label="Игровое поле">
+    <div class="bwrap">
+      <div class="top pad">
+        <div class="ttl">Играем вместе</div>
+        <button class="ibtn" id="sndbtn" data-act="sound" aria-pressed="false" aria-label="Звуки"></button>
+        <button class="ibtn" data-act="menu" aria-label="Меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+      <div class="boardbox"><svg id="boardsvg" viewBox="0 0 360 560" role="img" aria-label="Поле: дорожка через сад к мечети"></svg></div>
+      <div class="dock pad">
+        <div class="who">
+          <div class="info">
+            <div class="now" id="nowlbl">Ходит</div>
+            <div class="nm" id="curname">Игрок 1</div>
+            <div class="msg" id="msg" aria-live="polite"></div>
+          </div>
+          <button class="dicebtn" id="dicebtn" data-act="roll" aria-label="Бросить кубик">
+            <div class="cube" id="cube"></div>
+          </button>
+        </div>
+        <button class="btn rollbtn" id="rollbtn" data-act="roll">Бросить кубик</button>
+        <div class="chips" id="chips"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="final" aria-label="Финал">
+    <div class="wrap pad">
+      <svg class="finart" id="finart" viewBox="0 0 360 330" role="img" aria-label="Все фишки у мечети"></svg>
+      <div class="fintxt">
+        <h1>Дошли все вместе!</h1>
+        <p id="finlist"></p>
+        <p>Вы помогали друг другу и дошли до мечети всей семьёй.</p>
+      </div>
+      <button class="btn" data-act="talk">Вечерний разговор</button>
+      <button class="btn alt" data-act="newgame">Новая игра</button>
+    </div>
+  </section>
+
+  <section class="screen" id="talk" aria-label="Вечерний разговор">
+    <div class="wrap pad">
+      <div class="talkh">
+        <svg viewBox="0 0 120 60" width="120" height="60" aria-hidden="true"><path d="M70 8a24 24 0 1 0 20 38A20 20 0 1 1 70 8z" fill="#f7d98a"/><g fill="#ffe9b0"><circle cx="22" cy="18" r="2"/><circle cx="104" cy="14" r="2.4"/><circle cx="36" cy="42" r="1.6"/><circle cx="96" cy="44" r="1.6"/></g></svg>
+        <h1>Вечерний разговор</h1>
+        <p>Два вопроса, чтобы поговорить всей семьёй. Сначала обсудите, потом откройте ответ.</p>
+      </div>
+      <div id="talklist" class="stack" style="display:flex;flex-direction:column;gap:14px"></div>
+      <button class="btn" data-act="newgame">Новая игра</button>
+      <button class="btn alt" data-act="tofinal">Назад к мечети</button>
+    </div>
+  </section>
+
+  <div class="veil" id="veil"><div class="sheet pad" id="sheet" role="dialog" aria-modal="true" tabindex="-1" style="outline:none"></div></div>
+</div>
+
+<script>
+const D={"Q": {"001": {"id": "islam_kids-qa-001", "s": "1. Кто наш Господь?", "q": "Кто твой Господь?", "a": "Мой Господь — Аллах, Свят Он и Возвышен."}, "002": {"id": "islam_kids-qa-002", "s": "1. Кто наш Господь?", "q": "Где Аллах?", "a": "Аллах над небесами."}, "003": {"id": "islam_kids-qa-003", "s": "1. Кто наш Господь?", "q": "В чем право Аллаха над Его рабами?", "a": "Право Аллаха над Его рабами — чтобы они поклонялись только Ему одному и не придавали Ему в сотоварищи никого."}, "005": {"id": "islam_kids-qa-005", "s": "1. Кто наш Господь?", "q": "Для чего нас создал Аллах?", "a": "Для поклонения Ему Одному, как сказал Всевышний Аллах:\n\n«Я создал джиннов и людей только для поклонения Мне» Сура «аз-Зарият», аят 56."}, "006": {"id": "islam_kids-qa-006", "s": "1. Кто наш Господь?", "q": "Какая самая великая обязанность на нас?", "a": "Это единобожие, то есть уединение Аллаха, Свят Он и Возвышен, в том, что присуще только Ему."}, "008": {"id": "islam_kids-qa-008", "s": "1. Кто наш Господь?", "q": "Что является свидетельством единобожия и что оно означает?", "a": "Свидетельство единобожия это — «Ля иляха илля-Ллах», а его смысл: «Нет истинного божества достойного поклонения, кроме Аллаха»."}, "010": {"id": "islam_kids-qa-010", "s": "1. Кто наш Господь?", "q": "Какой грех самый великий?", "a": "Придавание Аллаху, Свят Он и Возвышен, сотоварищей (многобожие /ширк/)."}, "011": {"id": "islam_kids-qa-011", "s": "1. Кто наш Господь?", "q": "Что такое многобожие /ширк/?", "a": "Это поклонение кому или чему-либо помимо Аллаха, Свят Он и Возвышен, или наряду с Ним."}, "016": {"id": "islam_kids-qa-016", "s": "2. Кто наш Пророк?", "q": "Кто твой Пророк, да благословит его Аллах и приветствует?", "a": "Посланник Аллаха Мухаммад, да благословит его Аллах и приветствует."}, "018": {"id": "islam_kids-qa-018", "s": "2. Кто наш Пророк?", "q": "Как зовут нашего Пророка, да благословит его Аллах и приветствует, его отца и его деда?", "a": "Его зовут Мухаммад ибн Абдуллах ибн Абдуль-Мутталиб, да благословит его Аллах и приветствует."}, "019": {"id": "islam_kids-qa-019", "s": "2. Кто наш Пророк?", "q": "Кого мы должны любить больше кого-либо из людей, и каково доказательство на это?", "a": "Посланника Аллаха, да благословит его Аллах и приветствует, и доказательство этого в его словах: «Не уверует никто из вас пока я не буду ему любимее его родителей, детей и всех людей». Хадис от Анаса ибн Малика, да будет доволен им Аллах, передал аль-Бухари (15)."}, "020": {"id": "islam_kids-qa-020", "s": "2. Кто наш Пророк?", "q": "Когда и в каком городе родился Пророк (да благословит его Аллах и приветствует)?", "a": "Пророк, да благословит его Аллах и приветствует, родился в год Слона в Мекке."}, "021": {"id": "islam_kids-qa-021", "s": "2. Кто наш Пророк?", "q": "Сколько лет было Пророку, да благословит и приветствует его Аллах, когда Всевышний Аллах послал его пророком?", "a": "Пророку, да благословит его Аллах и приветствует, было сорок лет."}, "022": {"id": "islam_kids-qa-022", "s": "2. Кто наш Пророк?", "q": "Сколько лет прожил Посланник Аллаха, да благословит и приветствует его Аллах, в Мекке после начала пророчества и до переселения В Медину?", "a": "Тринадцать лет."}, "023": {"id": "islam_kids-qa-023", "s": "2. Кто наш Пророк?", "q": "В какой город совершил переселение Пророк, да благословит его Аллах и приветствует?", "a": "В Пророческую Медину."}, "024": {"id": "islam_kids-qa-024", "s": "2. Кто наш Пророк?", "q": "Сколько лет прожил Пророк, да благословит его Аллах и приветствует, в Медине после переселения?", "a": "Десять лет."}, "025": {"id": "islam_kids-qa-025", "s": "2. Кто наш Пророк?", "q": "Кого мусульмане называют матерями правоверных?", "a": "Жен Пророка Мухаммада, да благословит его Аллах и приветствует."}, "026": {"id": "islam_kids-qa-026", "s": "2. Кто наш Пророк?", "q": "Когда и где умер Пророк, да благословит его Аллах и приветствует, и в каком возрасте?", "a": "Пророк, да благословит и приветствует его Аллах, умер в Медине в 10-ом году после хиджры, когда ему было 63 года."}, "033": {"id": "islam_kids-qa-033", "s": "4. Молитва", "q": "Дай опредение молитвы?", "a": "Молитва – это поклонение Аллаху посредством специальных слов и телодвижений, начинающееся такбиром (словами «Аллаху Акбар») и завершающееся таслимом (формулой приветствия: «Ассаляму аляйкум…»)."}, "034": {"id": "islam_kids-qa-034", "s": "4. Молитва", "q": "Сколько молитв обязан совершать мусульманин каждый день и каждую ночь, и каково количество ракаатов каждого из них.", "a": "Мусульманин обязан совершать ежедневно 5 молитв:\n\n- Утренняя молитва (аль-фаджр) – 2 ракаата;\n- Полуденная молитва (аз-зухр) – 4 ракаата;\n- Послеполуденная молитва (аль-аср) – 4 ракаата;\n- Закатная молитва (аль-магриб) – 3 ракаата;\n- Вечерняя молитва (аль-иша) – 4 ракаата."}, "036": {"id": "islam_kids-qa-036", "s": "4. Молитва", "q": "Назови столпы (арканы) малого омовения (аль-вуду).", "a": "1. Мытье лица с полоскаем рта и носа;\n2. Мытье рук до локтей включительно;\n3. Протирание головы и ушей;\n4. Мытье ног до щиколоток включительно;\n5. Соблюдение порядка омовения;\n6. Непрерывность от начала омовения до его конца."}, "040": {"id": "islam_kids-qa-040", "s": "4. Молитва", "q": "Что говорит молящийся в поясном поклоне (рукуъ)?", "a": "سبحان ربي العظيم\nСубхана Роббия-ль-Ъазым (Пречист мой Великий Господь)."}, "041": {"id": "islam_kids-qa-041", "s": "4. Молитва", "q": "Что говорит молящийся в земном поклоне?", "a": "سبحان ربي الأعلى\nСубхана Роббия-ль-Аъля (Пречист мой Высочайший Господь)."}, "042": {"id": "islam_kids-qa-042", "s": "4. Молитва", "q": "Что произносит молящийся в сидении между двумя суджудами?", "a": "رَبِّ اغْفِرْ لِي\nРобби-гъфир ли, Робби-гъфир ли (Господь мой, прости меня. Господь мой, прости меня)."}, "053": {"id": "islam_kids-qa-053", "s": "6. Иман и Ихсан", "q": "Назови столпы (арканы) веры (имана)?", "a": "- вера в Аллаха;\n- вера в ангелов;\n- вера в Писания;\n- вера в посланников;\n- вера в Судный день;\n- вера в предопределение с его добром и злом от Аллаха."}, "054": {"id": "islam_kids-qa-054", "s": "6. Иман и Ихсан", "q": "Назови имена трех самых высших ангелов:", "a": "Джибриль, Микаиль, Исрафиль, мир им."}, "059": {"id": "islam_kids-qa-059", "s": "6. Иман и Ихсан", "q": "Что называется Обителью Щедрот и сколько в ней ворот?", "a": "Обитель Щедрот — это Рай (аль-Джанна), и у нее восемь врат."}, "060": {"id": "islam_kids-qa-060", "s": "6. Иман и Ихсан", "q": "Какая самая великая милость в Раю?", "a": "Лицезрение Всевышнего Аллаха."}, "061": {"id": "islam_kids-qa-061", "s": "6. Иман и Ихсан", "q": "Обладатели каких нравственных качеств будут большинством обитателей Рая?", "a": "Обладатели богобоязненности и благонравия."}, "063": {"id": "islam_kids-qa-063", "s": "6. Иман и Ихсан", "q": "Что такое ихсан?", "a": "Это поклоняться Аллаху так, будто ты видишь Его, а если ты Его не видишь, то, не забывая о том, что Он, поистине, видит тебя."}, "068": {"id": "islam_kids-qa-068", "s": "8. Священный Коран", "q": "Как называется твоя Великая Книга, и сколько в ней джузов?", "a": "Это Священный Коран, и в ней 30 джузов."}, "069": {"id": "islam_kids-qa-069", "s": "8. Священный Коран", "q": "Что нужно делать перед чтением Корана с мусхафа?", "a": "Совершить омовение, а затем произнести слова прибегания к Аллаху за защитой от побиваемого шайтана (аль-истиъаза):\nأعوذ بالله من الشيطان الرجيم\n/Аъузу биЛляхи мин-аш-шайтани-р-раджим/"}, "073": {"id": "islam_kids-qa-073", "s": "8. Священный Коран", "q": "Какая самая лучшая сура в Коране? Прочитай ее наизусть.", "a": "Это сура «аль-Фатиха» /«Открывающая (Книгу)»/.\nبِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ (١)\nالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ (٢)\nالرَّحْمَنِ الرَّحِيمِ (٣)\nمَالِكِ يَوْمِ الدِّينِ (٤)\nإِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ (٥)\nاهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ (٦)\nصِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلا الضَّالِّينَ (٧)\nС именем Аллаха Милостивого, Милосердного\nХвала Аллаху, Господу миров,\nМилостивому, Милосердному,\nВластелину Дня воздаяния!\nТебе одному мы поклоняемся и Тебя одного молим о помощи.\nВеди нас прямым путем,\nпутем тех, кого Ты облагодетельствовал, не тех, на кого пал гнев, и не заблудших."}, "074": {"id": "islam_kids-qa-074", "s": "8. Священный Коран", "q": "Какая самая длинная сура в Коране?", "a": "Это сура «аль-Бакъара»."}, "076": {"id": "islam_kids-qa-076", "s": "8. Священный Коран", "q": "Какая сура равняется трети Корана?", "a": "Это сура «аль-Ихляс»\nقُلْ هُوَ اللَّهُ أَحَدٌ\nاللَّهُ الصَّمَدُ\nلَمْ يَلِدْ وَلَمْ يُولَدْ\nوَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ\nСкажи: «Он — Аллах Единый,\nАллах Самодостаточный.\nОн не родил и не был рожден,\nи нет никого, равного Ему»."}, "078": {"id": "islam_kids-qa-078", "s": "8. Священный Коран", "q": "Какое нравственное качество является самым лучшим, и какое из них является самым худшим?", "a": "Самое лучшее нравственное качество в человеке — правдивость (честность), а самое худшее — это лживость."}}, "pools": {"1": ["001", "002", "003", "005", "006", "008", "010", "011"], "2": ["016", "018", "020", "021", "022", "023", "024", "026"], "4": ["033", "034", "036", "040", "041", "042"], "6": ["053", "054", "059", "060", "061", "063"], "8": ["068", "069", "074", "076", "078", "073"]}, "secs": {"1": "1. Кто наш Господь?", "2": "2. Кто наш Пророк?", "4": "4. Молитва", "6": "6. Иман и Ихсан", "8": "8. Священный Коран"}, "gate": ["001", "002", "006", "010", "016", "018", "020", "021", "022", "023", "024", "025", "054", "059", "060", "061", "068", "074"], "talk": ["005", "063", "078", "061", "003", "019"], "wudu": ["Иметь намерение в душе на совершение омовения.", "Упомянуть имя Аллаха, сказав: «бисми Ллях».", "Помыть кисти рук.", "Прополоскать рот и нос, один раз (как в случае с большим омовением).", "Омыть лицо и протереть бороду (тому, у кого она есть), один раз.", "Омыть руки от кончиков пальцев и до локтей включительно, начиная с правой руки, протирая между их пальцами, один раз.", "Протереть голову влажными руками с передней стороны назад и обратно, затем протереть ушные раковины, внутри и снаружи, один раз.", "И в конце омыть ноги снизу по щиколотки включительно, начиная с правой ноги, протирая между их пальцами, один раз."], "wuduShort": ["Намерение", "«Бисми Ллях»", "Кисти рук", "Рот и нос", "Лицо", "Руки до локтей", "Голова и уши", "Ноги до щиколоток"]};
+const LAST=29;
+const PCOL=['#e0533d','#2c6fd1','#2e9a50','#e3a019'];
+const PCOLN=['красный','синий','зелёный','жёлтый'];
+const SHAPES=['drop','star','dome','leaf'];
+const SHAPEN=['Капля','Звезда','Купол','Листок'];
+const SECCOL={'1':'#2f8076','2':'#5c8b30','4':'#3a67ad','6':'#8b4c8b','8':'#bf5539'};
+const SPECIAL={5:'gate',13:'gate',22:'gate',9:'well',18:'well',26:'well',7:'quiet',16:'quiet',24:'quiet'};
+const KEY='pik-vmeste-v1';
+const AR=/[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]+/g;
+const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,RM?Math.min(ms,40):ms));
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- cells ---------- */
+const CT=[];(()=>{const order=['1','2','4','6','8'];let k=0;for(let i=0;i<=LAST;i++){if(i===0)CT.push({k:'start'});else if(i===LAST)CT.push({k:'mosque'});else if(SPECIAL[i])CT.push({k:SPECIAL[i]});else{CT.push({k:'sec',s:order[k%5]});k++}}})();
+
+/* ---------- speech & sound ---------- */
+let voice=null,hasVoices=false;
+function pickVoice(){try{const v=speechSynthesis.getVoices()||[];hasVoices=v.length>0;voice=v.find(x=>/^ru(-|_|$)/i.test(x.lang))||null}catch(e){}}
+try{if('speechSynthesis' in window){pickVoice();speechSynthesis.addEventListener('voiceschanged',pickVoice)}}catch(e){}
+function speak(t){try{if(!('speechSynthesis' in window))return;pickVoice();if(!hasVoices)return;speechSynthesis.cancel();const clean=String(t).replace(AR,' ').replace(/[«»"]/g,'').replace(/\s+/g,' ').trim();if(!clean)return;const u=new SpeechSynthesisUtterance(clean);u.lang='ru-RU';if(voice)u.voice=voice;u.rate=.92;speechSynthesis.speak(u)}catch(e){}}
+const SAY={};let sayN=0;
+function spk(text){const k='s'+(++sayN);SAY[k]=text;return `<button class="spk" data-act="say" data-k="${k}" aria-label="Прослушать"><svg viewBox="0 0 24 24" fill="none" stroke="#8a5a2b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#f2c35b"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>`}
+let snd=false,ac=null;
+function actx(){try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();return ac}catch(e){return null}}
+function blip(f,dur,vol){if(!snd)return;const c=actx();if(!c)return;try{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(f,c.currentTime);o.frequency.exponentialRampToValueAtTime(f*.6,c.currentTime+dur);g.gain.setValueAtTime(vol,c.currentTime);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+dur);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+dur)}catch(e){}}
+function rattle(){if(!snd)return;const c=actx();if(!c)return;try{const len=c.sampleRate*.35,b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++){const t=i/len;d[i]=(Math.random()*2-1)*(Math.sin(t*60)>0.6?1:.15)*(1-t)}const s=c.createBufferSource(),g=c.createGain(),f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=2200;g.gain.value=.05;s.buffer=b;s.connect(f).connect(g).connect(c.destination);s.start()}catch(e){}}
+const tick=()=>blip(520,.08,.03), drop=()=>blip(900,.25,.05);
+
+/* ---------- token shapes ---------- */
+function star8(r1,r2){let p=[];for(let i=0;i<16;i++){const a=Math.PI/8*i-Math.PI/2,r=i%2?r2:r1;p.push((r*Math.cos(a)).toFixed(1)+','+(r*Math.sin(a)).toFixed(1))}return 'M'+p.join('L')+'Z'}
+function shapeSVG(si,col,extra){
+  const st=`fill="${col}" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"`;
+  switch(SHAPES[si]){
+    case 'drop':return `<path ${st} d="M0,-13 C6,-5 10,0 10,4.5 A10,10 0 0 1 -10,4.5 C-10,0 -6,-5 0,-13Z"/><path d="M-4,3 a4.5,4.5 0 0 0 3,4.5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".8"/>`;
+    case 'star':return `<path ${st} d="${star8(12.5,7.5)}"/><circle r="3" fill="#fff" opacity=".85"/>`;
+    case 'dome':return `<path ${st} d="M-10,11 V4 C-10,-3 -5,-7 0,-8.5 C5,-7 10,-3 10,4 V11Z"/><path d="M0,-8.5 V-13" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cy="-13.5" r="2.2" fill="#fff"/><path d="M-3.5,11 V6 a3.5,3.5 0 0 1 7,0 V11" fill="#fff" opacity=".8"/>`;
+    case 'leaf':return `<path ${st} d="M0,13 C-13,5 -11,-8 0,-13 C11,-8 13,5 0,13Z"/><path d="M0,10 V-9 M0,1 L-5,-3 M0,5 L5,1" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".85"/>`;
+  }
+}
+const tokIcon=(p,vb=32)=>`<svg viewBox="-16 -16 32 32" aria-hidden="true">${shapeSVG(p.shape,PCOL[p.color])}</svg>`;
+
+/* ---------- state ---------- */
+let S=null, draft={n:2,players:[0,1,2,3].map(i=>({name:'',color:i,shape:i}))}, busy=false, demo=false;
+function load(){try{const r=localStorage.getItem(KEY);if(!r)return null;const s=JSON.parse(r);return s&&s.v===1&&Array.isArray(s.players)?s:null}catch(e){return null}}
+function save(){if(demo)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function wipe(){try{localStorage.removeItem(KEY)}catch(e){}}
+const pname=p=>p.name||('Игрок '+(p.idx+1));
+const cur=()=>S.players[S.turn];
+const allDone=()=>S.players.every(p=>p.done);
+function newState(){
+  const players=draft.players.slice(0,draft.n).map((d,i)=>({idx:i,name:d.name.trim().slice(0,14),color:d.color,shape:d.shape,pos:0,rest:false,done:false}));
+  return {v:1,players,turn:0,used:{},gateUsed:[],talk:shuffle(D.talk).slice(0,2),screen:'board'};
+}
+
+/* ---------- screens ---------- */
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));const el=$('#'+id);if(el)el.scrollTop=0}
+
+/* setup */
+function renderSetup(){
+  $('#resumebox').hidden=!load();
+  $('#countseg').innerHTML=[2,3,4].map(n=>`<button aria-pressed="${draft.n===n}" data-act="count" data-n="${n}">${n}<small>игрока</small></button>`).join('');
+  $('#plist').innerHTML=draft.players.slice(0,draft.n).map((p,i)=>`<div class="pl">
+    <button class="tokbtn" data-act="shape" data-i="${i}" aria-label="Фишка: ${SHAPEN[p.shape]}. Сменить">${tokIcon(p)}</button>
+    <button class="colbtn" data-act="color" data-i="${i}" style="background:${PCOL[p.color]}" aria-label="Цвет: ${PCOLN[p.color]}. Сменить"></button>
+    <input type="text" maxlength="14" data-i="${i}" value="${esc(p.name)}" placeholder="Игрок ${i+1}" aria-label="Имя игрока ${i+1} (можно не писать)" autocomplete="off">
+  </div>`).join('');
+  $('#plist').querySelectorAll('input').forEach(inp=>inp.addEventListener('input',()=>{draft.players[+inp.dataset.i].name=inp.value}));
+}
+
+/* board */
+let POS=[];
+function mosqueSVG(x,y,s){
+  return `<g transform="translate(${x},${y}) scale(${s})">
+    <rect x="-62" y="-6" width="10" height="62" fill="#f4e6c8" stroke="#b98b54" stroke-width="1.5"/><path d="M-62,-6 Q-57,-22 -52,-6Z" fill="#3f8a7f"/><rect x="-60" y="10" width="6" height="4" fill="#b98b54"/>
+    <rect x="52" y="-6" width="10" height="62" fill="#f4e6c8" stroke="#b98b54" stroke-width="1.5"/><path d="M52,-6 Q57,-22 62,-6Z" fill="#3f8a7f"/><rect x="54" y="10" width="6" height="4" fill="#b98b54"/>
+    <rect x="-46" y="18" width="92" height="38" fill="#f7ead0" stroke="#b98b54" stroke-width="1.5"/>
+    <path d="M-30,20 C-30,-8 -12,-18 0,-22 C12,-18 30,-8 30,20Z" fill="#3f8a7f" stroke="#2c6a60" stroke-width="1.5"/>
+    <path d="M0,-22 V-32" stroke="#d9a031" stroke-width="2"/><path d="M3,-40 a5,5 0 1 0 0,8 a4,4 0 1 1 0,-8z" fill="#e8b23a"/>
+    <path d="M-10,56 V40 a10,10 0 0 1 20,0 V56Z" fill="#7a4a2b"/>
+    <path d="M-36,48 V36 a5,5 0 0 1 10,0 V48Z M26,48 V36 a5,5 0 0 1 10,0 V48Z" fill="#3f8a7f" opacity=".8"/>
+    <path d="M-46,22 H46" stroke="#d9a031" stroke-width="2" stroke-dasharray="4 3"/>
+  </g>`;
+}
+function tree(x,y,s,c){return `<g transform="translate(${x},${y}) scale(${s||1})"><rect x="-2" y="2" width="4" height="10" rx="1.5" fill="#7a4a2b"/><circle cy="-4" r="10" fill="${c||'#4f8f3e'}"/><circle cx="-4" cy="-7" r="4" fill="#fff" opacity=".12"/></g>`}
+function cypress(x,y,s){return `<g transform="translate(${x},${y}) scale(${s||1})"><rect x="-1.5" y="8" width="3" height="6" fill="#7a4a2b"/><ellipse cy="-4" rx="6" ry="14" fill="#2f6b3a"/></g>`}
+function flower(x,y,c){let p='';for(let i=0;i<5;i++){const a=i*72*Math.PI/180;p+=`<circle cx="${(3.2*Math.cos(a)).toFixed(1)}" cy="${(3.2*Math.sin(a)).toFixed(1)}" r="2.6" fill="${c}"/>`}return `<g transform="translate(${x},${y})">${p}<circle r="1.8" fill="#f7d26a"/></g>`}
+function cellIcon(k){
+  if(k==='gate')return `<path d="M-8,9 V-1 a8,8 0 0 1 16,0 V9" fill="none" stroke="#fff" stroke-width="3"/><path d="M-11,9 H11" stroke="#fff" stroke-width="2.5"/>`;
+  if(k==='well')return `<ellipse cy="3" rx="9" ry="4.5" fill="#fff"/><ellipse cy="2.5" rx="6" ry="2.6" fill="#5fb3dc"/><path d="M-8,-1 V-8 H8 V-1 M-10,-8 H10" stroke="#fff" stroke-width="2.2" fill="none"/><path d="M0,-8 V-2" stroke="#fff" stroke-width="1.5"/>`;
+  if(k==='quiet')return `<path d="M3,-9 a9,9 0 1 0 6,14 a7,7 0 1 1 -6,-14z" fill="#ffe9a8"/><circle cx="-6" cy="-6" r="1.4" fill="#fff"/>`;
+  return '';
+}
+const CELLFILL={gate:'#c98a1c',well:'#2f86b8',quiet:'#4a4f8f',start:'#8a6a4a',mosque:'#e3a72f'};
+function buildBoard(){
+  const svg=$('#boardsvg');
+  const d='M58,520 H282 C322,520 322,432 282,432 H78 C38,432 38,344 78,344 H282 C322,344 322,256 282,256 H78 C38,256 38,170 78,170 H146 C174,170 180,152 180,132';
+  const tmp=document.createElementNS('http://www.w3.org/2000/svg','svg');tmp.setAttribute('style','position:absolute;width:0;height:0;visibility:hidden');
+  tmp.innerHTML=`<path d="${d}"/>`;document.body.appendChild(tmp);
+  const path=tmp.firstChild,L=path.getTotalLength();POS=[];
+  for(let i=0;i<=LAST;i++){const pt=path.getPointAtLength(L*i/LAST);POS.push([+pt.x.toFixed(1),+pt.y.toFixed(1)])}
+  tmp.remove();
+  let g='';
+  g+=`<defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9935e"/><stop offset=".5" stop-color="#b57d4a"/><stop offset="1" stop-color="#a06a3c"/></linearGradient>
+    <pattern id="orn" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#7d2f22"/><g transform="translate(10,10)"><rect x="-5" y="-5" width="10" height="10" fill="#e3b04a"/><rect x="-5" y="-5" width="10" height="10" fill="#e3b04a" transform="rotate(45)"/><circle r="2.4" fill="#2f8076"/></g><circle cx="0" cy="0" r="1.6" fill="#f3d9a0"/><circle cx="20" cy="0" r="1.6" fill="#f3d9a0"/><circle cx="0" cy="20" r="1.6" fill="#f3d9a0"/><circle cx="20" cy="20" r="1.6" fill="#f3d9a0"/></pattern>
+    <radialGradient id="lawn" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#a6c97a"/><stop offset="1" stop-color="#7fae5a"/></radialGradient>
+  </defs>`;
+  g+=`<rect x="2" y="2" width="356" height="556" rx="22" fill="url(#wood)" stroke="#5a3520" stroke-width="3"/>`;
+  for(let i=0;i<14;i++){const y=20+i*39+(i%3)*5;g+=`<path d="M8,${y} C90,${y-6} 200,${y+8} 352,${y-2}" stroke="#8a5a32" stroke-width="1" fill="none" opacity=".35"/>`}
+  g+=`<rect x="10" y="10" width="340" height="540" rx="16" fill="url(#orn)"/>`;
+  g+=`<rect x="20" y="20" width="320" height="520" rx="12" fill="url(#lawn)" stroke="#f3d9a0" stroke-width="2"/>`;
+  // sky glow near mosque
+  g+=`<path d="M20,32 a12,12 0 0 1 12,-12 H328 a12,12 0 0 1 12,12 V120 H20Z" fill="#cfe6ee" opacity=".55"/>`;
+  g+=`<g fill="#fff6d0" opacity=".9"><circle cx="54" cy="40" r="1.8"/><circle cx="300" cy="36" r="2.2"/><circle cx="96" cy="64" r="1.4"/><circle cx="262" cy="70" r="1.4"/></g>`;
+  // pool by mosque
+  g+=`<ellipse cx="282" cy="150" rx="30" ry="9" fill="#5fb3dc" stroke="#e9f6fb" stroke-width="2"/><ellipse cx="282" cy="148" rx="18" ry="4" fill="#bfe3f3" opacity=".7"/>`;
+  g+=mosqueSVG(180,62,1);
+  g+=cypress(48,100,1)+cypress(312,96,1)+tree(78,108,.9)+tree(244,112,.8,'#5d9b48');
+  // road
+  g+=`<path d="${d}" fill="none" stroke="#9c7442" stroke-width="50" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>`;
+  g+=`<path d="${d}" fill="none" stroke="#ecd6a6" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>`;
+  g+=`<path d="${d}" fill="none" stroke="#dcc08a" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>`;
+  // garden beds between rows
+  [476,388,300,213].forEach((y,ri)=>{
+    g+=`<rect x="86" y="${y-11}" width="188" height="22" rx="11" fill="#6c9e48" opacity=".55"/>`;
+    for(let x=100;x<=262;x+=27){const c=['#f3a3b4','#fff2b0','#f4b871','#d7b6f0'][(x/24+ri)%4|0];g+=((x/24|0)%3===0)?tree(x,y-2,.75,ri%2?'#4f8f3e':'#5f9e44'):flower(x,y,c)}
+  });
+  // cells
+  CT.forEach((c,i)=>{
+    const [x,y]=POS[i];const fill=c.k==='sec'?SECCOL[c.s]:CELLFILL[c.k];
+    const r=(i===0||i===LAST)?21:18.5;
+    g+=`<g transform="translate(${x},${y})"><circle r="${r+2.5}" fill="#000" opacity=".12" cy="2"/><circle r="${r}" fill="${fill}" stroke="#fff8e6" stroke-width="3"/>`;
+    if(c.k==='sec')g+=`<text y="6.5" text-anchor="middle" font-family="Alegreya Sans,Arial,sans-serif" font-weight="800" font-size="17" fill="#fff">${c.s}</text>`;
+    else if(c.k==='start')g+=`<text y="5" text-anchor="middle" font-family="Alegreya Sans,Arial,sans-serif" font-weight="800" font-size="12" fill="#fff">Старт</text>`;
+    else if(c.k==='mosque')g+=`<path d="${star8(13,7)}" fill="#fff6d6"/>`;
+    else g+=cellIcon(c.k);
+    g+=`</g>`;
+  });
+  g+=`<g id="toklayer"></g>`;
+  svg.innerHTML=g;
+}
+const OFF=[[0,0],[-9,-8],[9,-8],[-9,8],[9,8]];
+function placeTokens(hopIdx){
+  const lay=$('#toklayer');if(!lay)return;
+  if(lay.childElementCount!==S.players.length){
+    lay.innerHTML=S.players.map((p,i)=>`<g class="tok" id="tok${i}"><g class="hop"><circle class="ring" r="17" fill="none" stroke="#fff6c8" stroke-width="3" style="transform-box:fill-box;transform-origin:center"/><g transform="scale(1.15)">${shapeSVG(p.shape,PCOL[p.color])}</g><g class="zz"></g></g></g>`).join('');
+  }
+  const groups={};S.players.forEach((p,i)=>{(groups[p.pos]=groups[p.pos]||[]).push(i)});
+  S.players.forEach((p,i)=>{
+    const grp=groups[p.pos],k=grp.length>1?grp.indexOf(i)+1:0;
+    let [x,y]=POS[p.pos];if(p.done){const j=S.players.filter(q=>q.done).indexOf(p);x=180+(j-(S.players.filter(q=>q.done).length-1)/2)*24;y=112}
+    else{x+=OFF[k][0];y+=OFF[k][1]}
+    const el=$('#tok'+i);el.style.transform=`translate(${x}px,${y}px)`;
+    el.classList.toggle('active',!p.done&&i===S.turn&&S.screen==='board');
+    el.querySelector('.zz').innerHTML=p.rest?`<g transform="translate(11,-12)"><circle r="7" fill="#4a4f8f" stroke="#fff" stroke-width="1.5"/><path d="M1.5,-4 a4.5,4.5 0 1 0 3,7 a3.5,3.5 0 1 1 -3,-7z" fill="#ffe9a8"/></g>`:'';
+    if(hopIdx===i){el.classList.remove('hopping');void el.getBBox();el.classList.add('hopping')}
+  });
+  // keep active token on top
+  const a=$('#tok'+S.turn);if(a&&a.parentNode.lastChild!==a)a.parentNode.appendChild(a);
+}
+function renderPanel(){
+  const p=cur();
+  $('#curname').innerHTML=`<span style="display:inline-block;width:30px;height:30px;vertical-align:-6px;margin-right:6px">${tokIcon(p)}</span>${esc(pname(p))}`;
+  const left=S.players.filter(q=>!q.done).length;
+  $('#nowlbl').textContent=left===1&&S.players.length>1?'Остался последний — помогайте подсказками!':'Ходит';
+  $('#chips').innerHTML=S.players.map((q,i)=>`<span class="chip ${q.done?'done':i===S.turn?'cur':''}">${tokIcon(q)}${esc(pname(q))} · ${q.done?'у мечети':(q.pos+1)+'/30'}</span>`).join('');
+  $('#dicebtn').disabled=busy;$('#rollbtn').disabled=busy;
+}
+function setMsg(t){$('#msg').textContent=t||''}
+function renderBoard(){placeTokens();renderPanel();sndBtn()}
+
+/* dice */
+const PIPS={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
+const FACEROT={1:[0,0],6:[0,180],2:[0,-90],5:[0,90],3:[-90,0],4:[90,0]};
+let spins=0;
+function buildDice(){$('#cube').innerHTML=[1,2,3,4,5,6].map(n=>`<div class="face f${n}">${[1,2,3,4,5,6,7,8,9].map(c=>PIPS[n].includes(c)?'<i></i>':'<span></span>').join('')}</div>`).join('')}
+function showFace(n,spin){if(spin)spins++;const [x,y]=FACEROT[n];$('#cube').style.transform=`rotateX(${x+spins*720}deg) rotateY(${y+spins*360}deg)`}
+
+/* ---------- game flow ---------- */
+async function doRoll(){
+  if(busy||!S)return;busy=true;renderPanel();
+  const p=cur(),n=1+rnd(6);
+  setMsg('Кубик катится…');rattle();showFace(n,true);
+  await sleep(1050);
+  setMsg(`Выпало ${n}`);
+  await walk(p,n);
+  await land(p);
+}
+async function walk(p,n){for(let i=0;i<n&&p.pos<LAST;i++){p.pos++;placeTokens(S.turn);tick();await sleep(300)}await sleep(150)}
+async function land(p){
+  if(p.pos>=LAST)return reachMosque(p);
+  const c=CT[p.pos];
+  if(c.k==='sec')openQuestion(p,c.s);
+  else if(c.k==='gate')openGate(p);
+  else if(c.k==='well')openWell(p);
+  else if(c.k==='quiet')openQuiet(p);
+  else endTurn();
+}
+async function bonus(p,text){
+  closeSheet();setMsg(text||'Верно! Ещё одна клетка вперёд');
+  await sleep(250);p.pos=Math.min(LAST,p.pos+1);placeTokens(S.turn);tick();await sleep(420);
+  if(p.pos>=LAST)return reachMosque(p);
+  endTurn(true);
+}
+function stay(text){closeSheet();setMsg(text||'Фишка остаётся. В следующий раз получится!');endTurn(true)}
+function reachMosque(p){
+  p.done=true;placeTokens();
+  if(allDone()){S.screen='final';busy=false;save();closeSheet();showFinal();return}
+  const left=S.players.filter(q=>!q.done).length;
+  openSheet(`<div class="stack">
+    <div style="text-align:center"><svg viewBox="-20 -20 40 40" width="84" height="84" aria-hidden="true"><path d="${star8(19,11)}" fill="#f7d98a"/><g transform="scale(.9)">${shapeSVG(p.shape,PCOL[p.color])}</g></svg></div>
+    <h2 class="big">${esc(pname(p))} у мечети!</h2>
+    <p class="note">Игра продолжается, пока не дойдут все. ${left===1?'Остался один игрок — помогайте ему подсказками.':'Ещё в пути: '+left+'.'}</p>
+    <button class="btn" data-act="next">Дальше</button></div>`);
+}
+function endTurn(keepMsg){
+  busy=false;closeSheet(true);
+  if(allDone()){S.screen='final';save();showFinal();return}
+  const n=S.players.length;
+  for(let k=1;k<=n;k++){const j=(S.turn+k)%n;if(!S.players[j].done){S.turn=j;break}}
+  const p=cur();
+  if(!keepMsg)setMsg('');
+  if(p.rest){
+    p.rest=false;save();renderBoard();
+    openSheet(`<div class="stack"><div style="text-align:center"><svg viewBox="-20 -20 40 40" width="76" height="76" aria-hidden="true"><circle r="19" fill="#4a4f8f"/>${cellIcon('quiet').replace('fill="#ffe9a8"','fill="#ffe9a8" transform="scale(1.3)"')}</svg></div>
+      <h2 class="big">${esc(pname(p))} отдыхает</h2><p class="note">Тихая клетка: этот ход пропускаем, без штрафа. Следующий ход — как обычно.</p>
+      <button class="btn" data-act="next">Дальше</button></div>`);
+    busy=true;renderPanel();return;
+  }
+  save();renderBoard();
+}
+
+/* question */
+let CUR=null;
+function pickQ(sec){
+  const pool=D.pools[sec],used=S.used[sec]||[];let left=pool.filter(id=>!used.includes(id));
+  if(!left.length){S.used[sec]=[];left=pool.slice()}
+  const id=left[rnd(left.length)];(S.used[sec]=S.used[sec]||[]).push(id);return D.Q[id];
+}
+function fmt(t){return String(t).split('\n').map(l=>{l=l.trim();if(!l)return '';const ar=(l.match(AR)||[]).join('').length;return ar>l.replace(/\s/g,'').length*.5?`<span class="ar" dir="rtl" lang="ar">${esc(l)}</span>`:esc(l)+'<br>'}).join('').replace(/(<br>)+$/,'')}
+function firstWords(t,n){const line=String(t).split('\n').find(l=>l.trim())||'';const w=line.trim().split(/\s+/);return w.slice(0,n).join(' ')+(w.length>n?' …':'')}
+function secChip(sec){return `<span class="sec" style="background:${SECCOL[sec]}"><span class="dot">${sec}</span>${esc(D.secs[sec])}</span>`}
+function openQuestion(p,sec){
+  const q=pickQ(sec);CUR={p,q,sec};
+  openSheet(`<div class="stack">
+    ${secChip(sec)}
+    <div class="qcard"><div class="lbl">${tokIcon(p)}${esc(pname(p))} отвечает вслух</div>
+      <div class="qline"><div class="qtext">${fmt(q.q)}</div>${spk(q.q)}</div></div>
+    <div id="hintbox"></div>
+    <div id="ansbox"></div>
+    <div id="qbtns" class="stack">
+      <p class="note">Ответь вслух. Потом другой игрок открывает ответ.</p>
+      <button class="btn" data-act="reveal">Показать ответ</button>
+      <button class="btn ghost" data-act="hint">Подсказка от семьи</button>
+    </div></div>`);
+}
+function revealAnswer(){
+  const {p,q}=CUR;
+  $('#ansbox').innerHTML=`<div class="qcard ans"><div class="lbl">Ответ из книги</div><div class="qline"><div class="atext">${fmt(q.a)}</div>${spk(q.a)}</div></div>`;
+  $('#qbtns').innerHTML=`<p class="note">Как ответил${p.name?'(а)':''} ${esc(pname(p))}?</p>
+    <button class="btn green" data-act="right">Ответил верно — +1 клетка</button>
+    <button class="btn alt" data-act="again">Попробуем ещё</button>`;
+  $('#ansbox').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
+}
+function showHint(t){const b=$('#hintbox');if(b)b.innerHTML=`<div class="helpbox">Семья подсказывает начало ответа: «${esc(t)}»</div>`}
+
+/* gate */
+function openGate(p){
+  let left=D.gate.filter(id=>!S.gateUsed.includes(id));if(!left.length){S.gateUsed=[];left=D.gate.slice()}
+  const id=left[rnd(left.length)];S.gateUsed.push(id);const q=D.Q[id];
+  const truth=Math.random()<.5;let cand=q.a;
+  if(!truth){const others=D.gate.filter(o=>D.Q[o].s!==q.s);cand=D.Q[others[rnd(others.length)]].a}
+  CUR={p,q,truth,cand};
+  openSheet(`<div class="stack">
+    <span class="sec" style="background:${CELLFILL.gate}"><span class="dot"><svg viewBox="-12 -12 24 24" width="18" height="18">${cellIcon('gate')}</svg></span>Ворота: верно или неверно?</span>
+    <div class="qcard"><div class="lbl">Вопрос</div><div class="qline"><div class="qtext" style="font-size:24px">${fmt(q.q)}</div>${spk(q.q)}</div></div>
+    <div class="qcard"><div class="lbl">Кто-то ответил так</div><div class="qline"><div class="cand">«${fmt(cand)}»</div>${spk(cand)}</div></div>
+    <div id="gatebtns" class="stack"><p class="note">${esc(pname(p))}, это верный ответ?</p>
+    <div class="row2"><button class="btn green" data-act="gate" data-v="1">Верно</button><button class="btn alt" data-act="gate" data-v="0">Неверно</button></div></div>
+  </div>`);
+}
+function gateAnswer(v){
+  const {q,truth}=CUR,ok=(v===truth);
+  $('#gatebtns').innerHTML=`<h2 class="big">${ok?'Правильно!':'Не совсем'}</h2>
+    <p class="note">${truth?'Это верный ответ.':'Ответ на этот вопрос другой.'} Вот ответ из книги:</p>
+    <div class="qcard ans"><div class="qline"><div class="atext">${fmt(q.a)}</div>${spk(q.a)}</div></div>
+    <button class="btn ${ok?'green':''}" data-act="${ok?'gateok':'gateno'}">${ok?'Дальше — +1 клетка':'Дальше'}</button>`;
+  drop();
+}
+
+/* well */
+function openWell(p){
+  const start=rnd(D.wudu.length-3),idx=[start,start+1,start+2,start+3];
+  CUR={p,idx,order:shuffle(idx),next:0,miss:0};
+  const html=`<div class="stack">
+    <span class="sec" style="background:${CELLFILL.well}"><span class="dot"><svg viewBox="-12 -12 24 24" width="18" height="18">${cellIcon('well')}</svg></span>Колодец</span>
+    <h2 class="big" style="font-size:25px">Расставь шаги омовения по порядку</h2>
+    <p class="note">Шаги с ${start+1}-го по ${start+4}-й из восьми. Нажимай плитки по очереди.</p>
+    <div class="slots" id="slots">${idx.map((_,k)=>`<div class="slot" id="slot${k}"><span class="n">${start+k+1}</span><span class="st"></span></div>`).join('')}</div>
+    <div class="tiles" id="tiles">${CUR.order.map(i=>`<button class="tile" data-act="tile" data-i="${i}">${esc(D.wuduShort[i])}</button>`).join('')}</div>
+    <div id="wellmsg" class="note" aria-live="polite"></div>
+    <button class="btn ghost" data-act="wellhint" id="wellhint">Подсказка от семьи</button>
+  </div>`;
+  openSheet(html);
+}
+function tapTile(b){
+  const i=+b.dataset.i,w=CUR;
+  if(i===w.idx[w.next]){
+    b.classList.add('used');drop();
+    const s=$('#slot'+w.next);s.classList.add('fill');s.querySelector('.st').textContent=D.wuduShort[i];
+    w.next++;$('#wellmsg').textContent='';
+    document.querySelectorAll('.tile.glow').forEach(t=>t.classList.remove('glow'));
+    if(w.next===4)wellDone();
+  }else{w.miss++;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');$('#wellmsg').textContent='Подумай ещё: какой шаг идёт сейчас?'}
+}
+function wellHint(){const t=document.querySelector(`.tile[data-i="${CUR.idx[CUR.next]}"]`);if(t){t.classList.add('glow');$('#wellmsg').textContent='Семья подсказывает: вот этот шаг.'}}
+function wellDone(){
+  const w=CUR,ok=w.miss===0;
+  $('#sheet').innerHTML=`<div class="stack">
+    <span class="sec" style="background:${CELLFILL.well}">Колодец</span>
+    <h2 class="big">${ok?'Всё по порядку!':'Получилось!'}</h2>
+    <p class="note">${ok?'Ни одной ошибки — ещё одна клетка вперёд.':'Порядок собран вместе. Фишка остаётся на месте.'}</p>
+    <ol class="steps">${w.idx.map(i=>`<li><span class="n" style="width:30px;height:30px;border-radius:50%;background:#4b97c4;color:#fff;display:grid;place-items:center;flex:none;font-weight:800">${i+1}</span><span class="t">${esc(D.wudu[i])}</span>${spk(D.wudu[i])}</li>`).join('')}</ol>
+    <p class="note" style="font-size:14px">Пособие «Для начинающих», «Малое омовение»</p>
+    <button class="btn ${ok?'green':''}" data-act="${ok?'wellok':'wellno'}">${ok?'Дальше — +1 клетка':'Дальше'}</button>
+  </div>`;
+  $('#sheet').scrollTop=0;
+}
+
+/* quiet */
+function openQuiet(p){
+  p.rest=true;placeTokens();
+  openSheet(`<div class="stack"><div style="text-align:center"><svg viewBox="-20 -20 40 40" width="76" height="76" aria-hidden="true"><circle r="19" fill="#4a4f8f"/>${cellIcon('quiet')}</svg></div>
+    <h2 class="big">Тихая клетка</h2><p class="note">Здесь можно отдохнуть. ${esc(pname(p))} пропускает следующий ход — это не штраф.</p>
+    <button class="btn" data-act="next">Хорошо</button></div>`);
+}
+
+/* sheet */
+function openSheet(h){$('#sheet').innerHTML=h;$('#veil').classList.add('on');$('#sheet').scrollTop=0;try{$('#sheet').focus({preventScroll:true})}catch(e){}}
+function closeSheet(){$('#veil').classList.remove('on');try{speechSynthesis.cancel()}catch(e){}}
+
+/* final & talk */
+function showFinal(){
+  show('final');
+  const ps=S.players;let g=`<defs><linearGradient id="nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26355e"/><stop offset=".7" stop-color="#5a4f7e"/><stop offset="1" stop-color="#c58c5e"/></linearGradient></defs>
+  <rect width="360" height="330" fill="url(#nsky)"/>`;
+  for(let i=0;i<26;i++){const x=(i*61)%350+5,y=(i*37)%140+8;g+=`<circle cx="${x}" cy="${y}" r="${i%4?1.2:2}" fill="#fff4cf" opacity=".85"/>`}
+  g+=`<path d="M300,30 a16,16 0 1 0 14,26 a13,13 0 1 1 -14,-26z" fill="#f7e2a0"/>`;
+  g+=`<rect y="262" width="360" height="68" fill="#7fae5a"/><rect y="262" width="360" height="6" fill="#a6c97a"/>`;
+  g+=mosqueSVG(180,150,1.85);
+  g+=cypress(30,240,1.4)+cypress(330,240,1.4)+tree(62,252,1.1)+tree(298,252,1.1,'#5d9b48');
+  [[96,150],[264,150],[130,120],[230,120]].forEach(([x,y],i)=>{g+=`<g transform="translate(${x},${y})"><path d="M0,-30 V-14" stroke="#d9a031" stroke-width="1.5"/><g class="lantern" style="animation-delay:${i*.5}s"><circle r="13" fill="#ffd36a" opacity=".35"/></g><path d="M-6,-14 H6 L8,-4 V6 L4,10 H-4 L-8,6 V-4Z" fill="#e8a83a" stroke="#8a5a2b" stroke-width="1.2"/><rect x="-3" y="-6" width="6" height="10" rx="2" fill="#fff1b8"/></g>`});
+  if(!RM)for(let i=0;i<12;i++){const x=20+i*29;g+=`<g class="fall" style="animation-delay:${-i*.5}s;animation-duration:${5+i%4}s"><path transform="translate(${x},0) rotate(${i*30})" d="${star8(5,2.6)}" fill="${['#f7d98a','#f3a3b4','#fff'][i%3]}" opacity=".85"/></g>`}
+  const n=ps.length;ps.forEach((p,i)=>{const x=180+(i-(n-1)/2)*44;g+=`<g transform="translate(${x},290) scale(1.6)">${shapeSVG(p.shape,PCOL[p.color])}</g>`});
+  $('#finart').innerHTML=g;
+  $('#finlist').textContent=ps.map(pname).join(', ')+' — все у мечети.';
+}
+function showTalk(){
+  show('talk');
+  $('#talklist').innerHTML=S.talk.map((id,k)=>{const q=D.Q[id];return `<div class="panel"><div class="lbl" style="font-size:15px;color:var(--muted);font-weight:800;margin-bottom:6px">Вопрос ${k+1} · ${esc(q.s)}</div>
+    <div class="qline"><div class="qtext" style="font-size:24px">${fmt(q.q)}</div>${spk(q.q)}</div>
+    <div id="ta${k}" style="margin-top:12px"><button class="btn alt" data-act="talkans" data-k="${k}">Открыть ответ</button></div></div>`}).join('');
+}
+
+/* menu / about */
+function legendHTML(){
+  const sec=Object.keys(D.secs).map(s=>`<li><svg viewBox="-20 -20 40 40"><circle r="17" fill="${SECCOL[s]}" stroke="#fff8e6" stroke-width="3"/><text y="6" text-anchor="middle" font-weight="800" font-size="16" fill="#fff" font-family="Alegreya Sans,Arial,sans-serif">${s}</text></svg>Вопрос: ${esc(D.secs[s])}</li>`).join('');
+  const sp=[['gate','Ворота — верно или неверно?'],['well','Колодец — шаги омовения по порядку'],['quiet','Тихая клетка — отдых один ход, без штрафа']].map(([k,t])=>`<li><svg viewBox="-20 -20 40 40"><circle r="17" fill="${CELLFILL[k]}" stroke="#fff8e6" stroke-width="3"/>${cellIcon(k)}</svg>${t}</li>`).join('');
+  return `<ul class="legend">${sec}${sp}</ul>`;
+}
+function aboutHTML(){return `<div class="stack about"><h2 class="big">Что здесь показано</h2>
+  <p><b>Концепция Ж — «Играем вместе»:</b> семейная настольная игра на одном телефоне для 2–4 игроков: родитель и ребёнок или двое детей.</p>
+  <p><b>Механики:</b> кубик, дорожка из 30 клеток через сад к мечети, клетки-разделы с вопросами (ответ вслух, другой игрок открывает и отмечает), «Ворота» (верно/неверно), «Колодец» (порядок омовения), «Тихая клетка», подсказка от семьи, финал «дошли все» и вечерний разговор.</p>
+  <p><b>Материал:</b> вопросы и ответы — книга «Детям об Исламе» (ат-Тавиль), шаги омовения — пособие «Для начинающих». Тексты дословные.</p>
+  <button class="btn" data-act="close">Понятно</button></div>`}
+function openMenu(){openSheet(`<div class="stack"><h2 class="big">Меню</h2>${legendHTML()}<div class="menu">
+  <button class="btn alt" data-act="about">Что здесь показано</button>
+  <button class="btn alt" data-act="newgame">Новая игра</button>
+  <button class="btn" data-act="close">Вернуться к игре</button></div></div>`)}
+function sndBtn(){const b=$('#sndbtn');b.setAttribute('aria-pressed',snd);b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/>${snd?'<path d="M16.5 8.5a5 5 0 0 1 0 7"/>':'<path d="M17 9l5 5M22 9l-5 5"/>'}</svg>`}
+
+/* ---------- actions ---------- */
+const ACT={
+  count:b=>{draft.n=+b.dataset.n;renderSetup()},
+  shape:b=>{const p=draft.players[+b.dataset.i];p.shape=(p.shape+1)%4;renderSetup();const nb=document.querySelector(`.tokbtn[data-i="${b.dataset.i}"]`);nb&&nb.focus()},
+  color:b=>{const p=draft.players[+b.dataset.i];p.color=(p.color+1)%4;renderSetup();const nb=document.querySelector(`.colbtn[data-i="${b.dataset.i}"]`);nb&&nb.focus()},
+  start:()=>{demo=false;S=newState();busy=false;save();startBoard()},
+  resume:()=>{const s=load();if(!s)return renderSetup();S=s;busy=false;if(S.screen==='final'){showFinal()}else if(S.screen==='talk'){showTalk()}else startBoard()},
+  roll:()=>doRoll(),
+  say:b=>speak(SAY[b.dataset.k]||''),
+  reveal:()=>revealAnswer(),
+  hint:()=>showHint(firstWords(CUR.q.a,3)),
+  right:()=>bonus(CUR.p),
+  again:()=>stay(),
+  gate:b=>gateAnswer(b.dataset.v==='1'),
+  gateok:()=>bonus(CUR.p,'Правильно! Ворота открыты — ещё клетка'),
+  gateno:()=>stay('Теперь ответ знаем. Фишка остаётся.'),
+  tile:b=>tapTile(b),
+  wellhint:()=>wellHint(),
+  wellok:()=>bonus(CUR.p,'Колодец пройден — ещё клетка'),
+  wellno:()=>stay('Порядок собран. Фишка остаётся.'),
+  next:()=>endTurn(true),
+  menu:()=>openMenu(),
+  about:()=>openSheet(aboutHTML()),
+  close:()=>{closeSheet()},
+  sound:()=>{snd=!snd;sndBtn();if(snd){actx();tick()}},
+  newgame:()=>{closeSheet();wipe();S=null;busy=false;draft.players.forEach(p=>p.name='');renderSetup();show('setup')},
+  talk:()=>{S.screen='talk';save();showTalk()},
+  tofinal:()=>{S.screen='final';save();showFinal()},
+  talkans:b=>{const k=+b.dataset.k,q=D.Q[S.talk[k]];$('#ta'+k).innerHTML=`<div class="qcard ans"><div class="lbl">Ответ из книги</div><div class="qline"><div class="atext">${fmt(q.a)}</div>${spk(q.a)}</div></div>`},
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=ACT[b.dataset.act];if(f)f(b)});
+$('#veil').addEventListener('click',e=>{if(e.target.id==='veil'&&!busy&&$('#sheet').querySelector('[data-act="close"]'))closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#veil').classList.contains('on')&&$('#sheet').querySelector('[data-act="close"]'))closeSheet()});
+
+function startBoard(){S.screen='board';show('board');closeSheet();renderBoard();showFace(1,false);setMsg('')}
+
+/* ---------- init ---------- */
+(function init(){
+  $('#heroart').innerHTML=`<rect x="0" y="92" width="200" height="18" rx="9" fill="#7fae5a"/>`+mosqueSVG(100,40,.82)+cypress(20,84,.9)+cypress(180,84,.9)+
+    `<g transform="translate(46,98) scale(.8)">${shapeSVG(0,PCOL[0])}</g><g transform="translate(70,100) scale(.8)">${shapeSVG(1,PCOL[1])}</g><g transform="translate(130,100) scale(.8)">${shapeSVG(2,PCOL[2])}</g><g transform="translate(154,98) scale(.8)">${shapeSVG(3,PCOL[3])}</g>`;
+  buildBoard();buildDice();sndBtn();
+  const m=(location.hash||'').match(/demo=(\w+)/);
+  if(m){ // preview of deeper screens for checks; never saved
+    demo=true;draft.n=3;S=newState();S.players[0].pos=4;S.players[1].pos=11;S.players[2].pos=11;S.players[2].rest=true;
+    const v=m[1];
+    if(v==='setup'){renderSetup();show('setup');return}
+    startBoard();
+    if(v==='card'){S.players[0].pos=3;placeTokens();openQuestion(S.players[0],'2');if(location.hash.includes('open'))revealAnswer()}
+    else if(v==='gate'){openGate(S.players[0])}
+    else if(v==='well'){S.players[0].pos=9;placeTokens();openWell(S.players[0])}
+    else if(v==='final'){S.players.forEach(p=>{p.pos=LAST;p.done=true});S.screen='final';showFinal()}
+    else if(v==='talk'){S.players.forEach(p=>{p.pos=LAST;p.done=true});S.screen='talk';showTalk();ACT.talkans({dataset:{k:'0'}})}
+    else if(v==='menu'){openMenu()}
+    return;
+  }
+  renderSetup();show('setup');
+})();
+</script>
+</body></html>

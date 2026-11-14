@@ -1,0 +1,826 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><style>*,*::before,*::after{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Четыре стиля</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pangolin&family=Nunito:wght@600;700;800;900&family=Prata&family=Manrope:wght@500;600;700;800&family=Kurale&family=Comfortaa:wght@500;600;700&family=Unbounded:wght@500;700;800&family=Rubik:wght@500;600;700;800&display=swap');
+
+/* ---------- страница-витрина (нейтральная, чтобы не спорить со стилями) ---------- */
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#ebe7df;color:#1f1d1a;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.page{max-width:1420px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
+.proto-tag{position:fixed;top:8px;right:max(10px,env(safe-area-inset-right,0px));z-index:50;font-size:11px;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:999px;background:#1f1d1a;color:#f4f1ea;opacity:.75;pointer-events:none}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 20px;padding-right:72px}
+.top h1{margin:0;font-size:26px;letter-spacing:-.01em}
+.top p{margin:4px 0 0;color:#5f5a52;font-size:14px;max-width:640px;line-height:1.4}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #cfc8bb;background:#f8f6f1;font-size:14px;font-weight:600}
+.chip[aria-pressed="true"]{background:#1f1d1a;color:#f8f6f1;border-color:#1f1d1a}
+.ctrls{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:center;margin:12px -4px 0;padding:8px 4px;background:rgba(235,231,223,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.seg{display:flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:#dcd6cb}
+.seg-l{font-size:12px;font-weight:700;color:#5f5a52;padding:0 8px 0 10px;text-transform:uppercase;letter-spacing:.06em}
+.seg button{min-height:44px;min-width:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;font-size:15px;font-weight:700;color:#3d3933}
+.seg button[aria-current="true"]{background:#fffdf8;color:#1f1d1a;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.seg.styles{display:none}
+:focus-visible{outline:3px solid #2f6fd6;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:10px}
+.card{display:flex;flex-direction:column;gap:12px;min-width:0}
+.card-h{display:flex;align-items:center;gap:10px;justify-content:center}
+.card-h .lt{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#1f1d1a;color:#fff;font-weight:800;font-size:15px}
+.card-h h2{margin:0;font-size:17px;font-weight:800}
+.phone{position:relative;width:100%;max-width:396px;margin:0 auto;padding:7px;border-radius:44px;background:#17161b;box-shadow:0 1px 0 #3a3940 inset,0 18px 40px rgba(30,25,15,.28)}
+.vp{position:relative;width:100%;aspect-ratio:360/740;overflow:hidden;border-radius:37px;background:#ddd;isolation:isolate}
+.meta{background:#f8f6f1;border-radius:18px;padding:14px;box-shadow:0 1px 0 #d8d1c4}
+.sw{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.sw i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.fonts{margin:8px 0 10px;font-size:12px;color:#6b665e;font-weight:600}
+.info{margin:0;display:flex;flex-direction:column;gap:7px}
+.info div{font-size:13px;line-height:1.38}
+.info dt{display:inline;font-weight:800}
+.info dt::after{content:': '}
+.info dd{display:inline;margin:0;color:#3d3933}
+.vote{display:flex;gap:6px;margin-top:12px}
+.vote button{flex:1;min-height:48px;padding:0 6px;border-radius:12px;border:1.5px solid #cfc8bb;background:#fff;font-size:13px;font-weight:700;line-height:1.1}
+.vote button[aria-pressed="true"][data-vote="like"]{background:#2f7d4f;border-color:#2f7d4f;color:#fff}
+.vote button[aria-pressed="true"][data-vote="maybe"]{background:#c98b1b;border-color:#c98b1b;color:#fff}
+.vote button[aria-pressed="true"][data-vote="no"]{background:#7a726a;border-color:#7a726a;color:#fff}
+.foot{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:28px}
+.btn-copy{min-height:52px;padding:0 26px;border:0;border-radius:999px;background:#1f1d1a;color:#fff;font-size:16px;font-weight:700}
+#copyMsg{font-size:14px;color:#4b463f;min-height:20px}
+#copyTa{width:100%;max-width:520px;height:120px;font:13px/1.4 ui-monospace,Menlo,monospace;border-radius:12px;border:1.5px solid #cfc8bb;padding:10px}
+.about{position:fixed;inset:0;z-index:60;background:rgba(20,18,15,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.about[hidden]{display:none}
+.about-box{background:#fbfaf6;border-radius:20px;max-width:520px;width:100%;padding:20px 20px 16px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.about-box h2{margin:0 0 10px;font-size:20px}
+.about-box p{margin:0 0 8px;font-size:14px;line-height:1.45;color:#3d3933}
+.about-box button{margin-top:8px;min-height:48px;padding:0 22px;border:0;border-radius:999px;background:#1f1d1a;color:#fff;font-weight:700}
+
+@media (max-width:1219px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:880px;margin-inline:auto;gap:28px 24px}
+}
+@media (max-width:699px){
+  .top{padding-right:60px}
+  .top h1{font-size:22px}
+  .grid{grid-template-columns:1fr}
+  .card:not(.cur){display:none}
+  .seg.styles{display:flex}
+  .ctrls{gap:6px}
+  .seg{width:100%;justify-content:space-between}
+  .seg button{flex:1;padding:0 4px;font-size:14px;white-space:nowrap}
+  .seg.styles button{font-size:13px}
+  .seg-l{display:none}
+  .phone{padding:5px;border-radius:40px}
+  .vp{border-radius:35px}
+  .card-h{display:none}
+}
+
+/* ---------- общий каркас экрана приложения (360×740, масштабируется) ---------- */
+.app{position:absolute;left:0;top:0;width:360px;height:740px;transform:scale(var(--k,1));transform-origin:0 0;overflow:hidden;font-size:16px}
+:where(.app) button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+.app .decor{position:absolute;inset:0;pointer-events:none;z-index:0}
+.app .decor svg{position:absolute;left:0;top:0;width:360px;height:740px}
+.scr{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;padding:0 18px 20px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none}
+.sbar{height:36px;flex:none;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;padding:2px 8px 0}
+.sbar svg{height:11px;width:auto;margin-left:5px;vertical-align:middle}
+.spk{width:50px;height:50px;flex:none;display:grid;place-items:center;transition:transform .15s}
+.spk svg{width:24px;height:24px}
+.spk:active{transform:scale(.93)}
+.spk.on{animation:spkOn 1s ease-in-out infinite}
+@keyframes spkOn{50%{transform:scale(1.08)}}
+.eyebrow{margin:0;font-size:14px;font-weight:700}
+.hello{display:flex;align-items:center;gap:12px;margin:8px 0 10px}
+.hello .t{flex:1;min-width:0}
+.h{margin:2px 0 0;font-size:27px;line-height:1.08}
+.prog{position:relative}
+.prog .art{display:block;width:100%;height:auto}
+.pc{display:flex;flex-direction:column;gap:2px}
+.pc b{font-size:19px;line-height:1.1;white-space:nowrap}
+.pc span{font-size:13px;font-weight:700}
+.big{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:84px;padding:14px 16px 14px 14px;text-align:left;margin:14px 0 12px;transition:transform .15s}
+.big:active{transform:scale(.98)}
+.big .bi{width:54px;height:54px;flex:none}
+.big .bi svg{width:100%;height:100%;display:block}
+.big .bt{flex:1;min-width:0}
+.big b{display:block;font-size:22px;line-height:1.1}
+.big small{display:block;font-size:13px;margin-top:3px;opacity:.9;font-weight:700}
+.big .arr{width:26px;height:26px;flex:none}
+.tl-h{margin:2px 2px 8px;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{position:relative;min-height:100px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:8px;padding:12px 12px 12px;text-align:left;transition:transform .15s}
+.tile:active{transform:scale(.97)}
+.tile .ti{width:42px;height:42px;display:block;position:relative}
+.tile .ti svg{width:100%;height:100%;display:block}
+.tile .tl{position:relative;font-size:15px;line-height:1.15;font-weight:800}
+.qtop{display:flex;align-items:center;gap:10px;margin:6px 0 14px}
+.back{width:48px;height:48px;flex:none;display:grid;place-items:center}
+.back svg{width:22px;height:22px}
+.qbar{flex:1;height:12px;overflow:hidden}
+.qbar i{display:block;height:100%;transition:width .7s cubic-bezier(.3,1.3,.5,1)}
+.qn{font-size:13px;font-weight:800;min-width:28px;text-align:right}
+.qcard{display:flex;gap:10px;align-items:flex-start;padding:18px 14px 18px 18px}
+.qcard .qt{flex:1;min-width:0}
+.q{margin:4px 0 0;font-size:28px;line-height:1.12}
+.opts{display:flex;flex-direction:column;gap:10px;margin:16px 0 14px}
+.orow{display:flex;gap:8px;align-items:center}
+.orow .spk{width:48px;height:48px}
+.opt{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 14px 10px 10px;text-align:left;font-size:16px;line-height:1.25;font-weight:700;transition:transform .15s,opacity .3s,background .3s}
+.opt:active{transform:scale(.98)}
+.opt .mk{position:relative;width:36px;height:36px;flex:none;display:grid;place-items:center;font-weight:800;font-size:16px}
+.opt .mk svg{position:absolute;inset:0;width:100%;height:100%}
+.opt .mk em{position:relative;font-style:normal;display:grid;place-items:center}
+.opt .mk em svg{position:static;width:18px;height:18px}
+.opt[aria-disabled="true"]{cursor:default}
+.fb{position:relative;padding:14px 14px 14px 16px}
+.fb-h{display:flex;align-items:center;gap:10px}
+.fb-h>div{flex:1}
+.fb b{display:block;font-size:20px;line-height:1.15}
+.fb small{display:block;font-size:14px;font-weight:700;margin-top:2px}
+.fb p{margin:0;font-size:14px;font-weight:700;line-height:1.35}
+.fb .inl{display:inline-block;width:18px;height:18px;vertical-align:-3px}
+.fb .ans{margin:10px 0 12px;font-size:16px;line-height:1.35}
+.fb .ans span{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px;opacity:.8}
+.fb.ok,.fb.no{animation:fbIn .35s ease-out both}
+@keyframes fbIn{from{opacity:0;transform:translateY(8px)}}
+.next,.sec{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;font-size:17px;font-weight:800;transition:transform .15s}
+.next:active,.sec:active{transform:scale(.98)}
+.burst{position:absolute;left:34px;top:26px;width:0;height:0;pointer-events:none}
+.burst i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;opacity:0}
+.fb.just .burst i{animation:burst 1s cubic-bezier(.2,.7,.3,1) forwards;animation-delay:calc(var(--d)*60ms)}
+@keyframes burst{0%{transform:rotate(var(--a)) translateY(0) scale(.3);opacity:1}100%{transform:rotate(var(--a)) translateY(-78px) scale(1) rotate(160deg);opacity:0}}
+.res{display:flex;flex-direction:column;align-items:center;text-align:center;flex:1}
+.res-hrow{display:flex;align-items:center;gap:10px;margin-top:2px}
+.res-t{margin:0;font-size:28px;line-height:1.1}
+.res-art{width:100%;margin:6px 0 2px}
+.res-art .art{display:block;width:100%;height:auto;margin:0 auto}
+.res-rw{margin:4px 0 0;font-size:19px;font-weight:800;line-height:1.2}
+.res-cap{margin:4px 0 0;font-size:13px;font-weight:700}
+.learned{position:relative;width:100%;text-align:left;padding:12px 66px 12px 16px;margin:14px 0 14px}
+.learned .spk{position:absolute;right:10px;top:50%;margin-top:-25px}
+.learned .lb{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.learned .lq{margin:4px 0 2px;font-weight:800;font-size:16px}
+.learned .la{margin:0;font-size:15px;line-height:1.3}
+.res-btns{display:flex;gap:10px;width:100%;margin-top:auto}
+.res-btns .next{flex:1.5}
+.res-btns .sec{flex:1}
+.toast{position:absolute;left:18px;right:18px;bottom:24px;z-index:5;padding:12px 14px;font-size:14px;font-weight:700;line-height:1.3;opacity:0;transform:translateY(12px);transition:opacity .25s,transform .25s;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+.grow,.tile-g,.lay{transform-box:fill-box}
+.grow{transform-origin:50% 100%}
+.grow.new{animation:growIn 1.1s cubic-bezier(.2,1.5,.45,1) .25s both,glowP 2.4s ease-in-out 1.4s infinite}
+@keyframes growIn{0%{transform:scale(0);opacity:0}40%{opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes glowP{0%,100%{filter:drop-shadow(0 0 0 transparent)}50%{filter:drop-shadow(0 0 7px var(--glowc))}}
+.tile-g{transform-origin:50% 50%}
+.tile-g.new{animation:tileIn .9s cubic-bezier(.2,1.3,.4,1) .25s both,glowP 2.4s ease-in-out 1.3s infinite}
+@keyframes tileIn{0%{transform:scale(1.8) rotate(-90deg);opacity:0}100%{transform:none;opacity:1}}
+.lan .glow{transform-box:fill-box;transform-origin:50% 50%}
+.lan.new .glow{animation:lanGlow 1.8s ease-in-out .9s infinite}
+.lan.new .lbody{animation:lanOn 1.3s ease-out .2s both}
+@keyframes lanGlow{0%,100%{opacity:.7;transform:scale(.9)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes lanOn{0%{opacity:.25}30%{opacity:1}45%{opacity:.5}60%{opacity:1}100%{opacity:1}}
+.lay.new{animation:dropIn 1s cubic-bezier(.3,1.2,.5,1) .25s both}
+@keyframes dropIn{0%{transform:translateY(-70px) rotate(-6deg);opacity:0}55%{opacity:1}75%{transform:translateY(5px) rotate(1deg)}100%{transform:none;opacity:1}}
+
+/* =========================== А · Акварельный сад =========================== */
+.sA{--ink:#2f3b31;--mut:#667563;--g1:#3d6a48;--g2:#5d9660;--g3:#a8cf98;--g4:#e4efd8;--bl:#eab49e;--oc:#e6bd6b;--glowc:rgba(255,236,170,.95);
+  color:var(--ink);font-family:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  background:#f5efe1 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42  0 0 0 0 .36  0 0 0 0 .22  0 0 0 .13 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+.sA :focus-visible{outline:3px solid #c2683f;outline-offset:3px}
+.sA .h,.sA .q,.sA .res-t,.sA .pc b,.sA .big b,.sA .fb b{font-family:'Pangolin','Nunito','Comic Sans MS',cursive;font-weight:400}
+.sA .eyebrow{color:var(--g2)}
+.sA .h{font-size:31px;color:var(--g1)}
+.sA .spk,.sA .back{border-radius:46% 54% 50% 50%/55% 45% 55% 45%;background:radial-gradient(circle at 40% 35%,#fffdf6 0,#eef5e6 55%,#d8e8c8 100%);color:var(--g1);box-shadow:inset 0 0 0 2px rgba(61,106,72,.16)}
+.sA .prog{margin:0 -6px}
+.sA .pc{flex-direction:row;justify-content:space-between;align-items:baseline;padding:0 10px;margin-top:-4px}
+.sA .pc b{font-size:22px;color:var(--g1)}
+.sA .pc span{color:var(--mut);font-size:12.5px}
+.sA .big{border-radius:34px 26px 38px 24px/28px 38px 24px 34px;background:radial-gradient(120% 150% at 12% 15%,#9bcb8d 0,#5f9862 52%,#3e6f48 100%);color:#fffdf3;box-shadow:0 9px 0 -3px rgba(61,106,72,.25),inset 0 0 0 2px rgba(255,255,255,.18)}
+.sA .big b{font-size:26px}
+.sA .tl-h{color:var(--mut)}
+.sA .tile{border-radius:26px 20px 28px 18px/20px 28px 18px 26px;background:rgba(255,253,246,.78);box-shadow:inset 0 0 0 1.5px rgba(61,106,72,.14),0 4px 10px rgba(90,100,60,.07);overflow:hidden}
+.sA .tile::before{content:'';position:absolute;right:-22px;top:-26px;width:96px;height:86px;border-radius:48% 52% 45% 55%;background:var(--wash);opacity:.6;filter:blur(5px)}
+.sA .t0{--wash:#cfe6df}.sA .t1{--wash:#c8e3b6}.sA .t2{--wash:#f2cbbb}.sA .t3{--wash:#f2dcaa}
+.sA .tl{color:var(--g1)}
+.sA .qbar{border-radius:9px;background:#e7e0cc}
+.sA .qbar i{border-radius:9px;background:linear-gradient(90deg,#a8cf98,#5d9660)}
+.sA .qn{color:var(--mut)}
+.sA .qcard,.sA .fb,.sA .learned{background:rgba(255,252,243,.92);border-radius:30px 22px 32px 20px/22px 32px 20px 30px;box-shadow:0 6px 18px rgba(80,90,60,.11),inset 0 0 0 1.5px rgba(61,106,72,.1)}
+.sA .q{font-size:32px;color:var(--g1)}
+.sA .opt{background:rgba(255,252,243,.92);border-radius:24px 18px 26px 16px/18px 26px 16px 24px;box-shadow:inset 0 0 0 2px #dbe3c9}
+.sA .opt .mk{border-radius:50% 46% 52% 48%;background:radial-gradient(circle at 38% 32%,#fbecc9,#e6bd6b);color:#6e4c19;font-family:'Pangolin','Nunito',cursive;font-size:18px}
+.sA .opt.ok{background:linear-gradient(135deg,#eef7e4,#d6ebc6);box-shadow:inset 0 0 0 2.5px #7fb072}
+.sA .opt.ok .mk{background:radial-gradient(circle at 38% 32%,#8cc382,#4f8a56);color:#fff}
+.sA .opt.tried{opacity:.5;box-shadow:inset 0 0 0 2px #eadfc9}
+.sA .fb.ok{background:linear-gradient(160deg,#f3f9ea,#e1f0d3)}
+.sA .fb b{font-size:26px;color:var(--g1)}
+.sA .fb small,.sA .fb p{color:var(--mut)}
+.sA .fb.no b{color:#a3603e}
+.sA .next{border-radius:30px 24px 32px 22px/24px 32px 22px 30px;background:radial-gradient(120% 150% at 12% 15%,#9bcb8d 0,#5f9862 52%,#3e6f48 100%);color:#fffdf3;box-shadow:0 7px 0 -3px rgba(61,106,72,.25)}
+.sA .sec{border-radius:24px 30px 22px 32px/30px 22px 32px 24px;background:rgba(255,252,243,.9);color:var(--g1);box-shadow:inset 0 0 0 2px #cfdcbb}
+.sA .burst i{border-radius:50% 45% 55% 50%;filter:blur(.4px)}
+.sA .burst i:nth-child(3n){background:#a8cf98}.sA .burst i:nth-child(3n+1){background:#eab49e}.sA .burst i:nth-child(3n+2){background:#e6bd6b}
+.sA .res-t{font-size:33px;color:var(--g1)}
+.sA .res-rw{color:var(--g1)}
+.sA .res-cap,.sA .learned .lb{color:var(--mut)}
+.sA .toast{background:#fffcf3;border-radius:22px 18px 24px 16px;box-shadow:0 8px 24px rgba(60,70,40,.22);color:var(--g1)}
+
+/* =========================== Б · Изразцы =========================== */
+.sB{--ink:#14224c;--mut:#56628a;--cob:#1d3f95;--cob2:#10276a;--tq:#17a398;--gold:#cf9f35;--gold2:#f2d27b;--cream:#fbf7ee;--glowc:rgba(243,210,123,1);
+  color:var(--ink);font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  background-color:#f3ecdb;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44'><g fill='none' stroke='%231d3f95' stroke-opacity='.1' stroke-width='1.2'><rect x='13' y='13' width='18' height='18'/><rect x='13' y='13' width='18' height='18' transform='rotate(45 22 22)'/><path d='M0 0L8 8M44 0L36 8M0 44L8 36M44 44L36 36'/></g><circle cx='22' cy='22' r='2.2' fill='%23cf9f35' fill-opacity='.3'/></svg>")}
+.sB :focus-visible{outline:3px solid #c4553b;outline-offset:3px}
+.sB .bstrip{position:absolute;left:0;right:0;top:36px;height:16px;z-index:0;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='16'><rect width='24' height='16' fill='%231d3f95'/><g fill='%23f2d27b'><rect x='8.5' y='4.5' width='7' height='7'/><rect x='8.5' y='4.5' width='7' height='7' transform='rotate(45 12 8)'/></g><circle cx='12' cy='8' r='1.5' fill='%2317a398'/><circle cx='0' cy='8' r='2.2' fill='%2317a398'/><circle cx='24' cy='8' r='2.2' fill='%2317a398'/></svg>") repeat-x;box-shadow:0 2px 0 #cf9f35,0 4px 0 #fbf7ee}
+.sB .scr{padding-top:0}
+.sB .scr>.sbar{margin-bottom:22px}
+.sB .h,.sB .q,.sB .res-t,.sB .pc b,.sB .big b,.sB .fb b{font-family:'Prata','Georgia','Times New Roman',serif;font-weight:400}
+.sB .eyebrow{color:var(--tq);letter-spacing:.02em}
+.sB .h{font-size:27px;color:var(--cob)}
+.sB .spk,.sB .back{border-radius:12px;background:var(--cream);color:var(--cob);box-shadow:inset 0 0 0 2px var(--gold),inset 0 0 0 4px var(--cream),inset 0 0 0 5.5px rgba(29,63,149,.4)}
+.sB .prog{display:flex;align-items:center;gap:14px;background:var(--cream);padding:12px;border-radius:6px;box-shadow:0 0 0 2px var(--gold),0 0 0 5px var(--cream),0 0 0 6.5px rgba(29,63,149,.45),0 10px 22px rgba(16,39,106,.14);margin:8px 6px 4px}
+.sB .prog .art{width:146px;height:146px;flex:none}
+.sB .pc{gap:6px}
+.sB .pc b{font-size:23px;color:var(--cob)}
+.sB .pc span{color:var(--mut);font-weight:600;line-height:1.35}
+.sB .big{border-radius:180px 180px 12px 12px/58px 58px 12px 12px;padding-top:22px;background:linear-gradient(180deg,#2b56b8,#132c70);color:#fff;box-shadow:inset 0 0 0 3px var(--gold2),inset 0 0 0 6px #19378a,inset 0 0 0 7.5px rgba(242,210,123,.55),0 10px 20px rgba(16,39,106,.28);margin-top:18px}
+.sB .big b{font-size:24px;color:#fff6dc}
+.sB .big small{color:#bfe9e3}
+.sB .tl-h{color:var(--cob);font-family:'Prata',Georgia,serif;font-weight:400;text-transform:none;letter-spacing:0;font-size:16px}
+.sB .tile{border-radius:6px;background:var(--cream);box-shadow:inset 0 0 0 2px var(--cob),inset 0 0 0 4.5px var(--cream),inset 0 0 0 6px var(--gold),0 6px 14px rgba(16,39,106,.1);padding:14px}
+.sB .tile::after{content:'';position:absolute;right:10px;top:10px;width:8px;height:8px;background:var(--tq);transform:rotate(45deg)}
+.sB .tile .ti{width:46px;height:46px}
+.sB .tl{color:var(--cob)}
+.sB .qbar{height:14px;border-radius:2px;background:#e4d9bf;box-shadow:inset 0 0 0 1.5px rgba(29,63,149,.25)}
+.sB .qbar i{background:repeating-linear-gradient(90deg,var(--tq) 0 12px,var(--cob) 12px 24px)}
+.sB .qn{color:var(--cob)}
+.sB .qcard,.sB .fb,.sB .learned{background:var(--cream);border-radius:6px;box-shadow:0 0 0 2px var(--gold),0 0 0 5px var(--cream),0 0 0 6.5px rgba(29,63,149,.4),0 10px 22px rgba(16,39,106,.12)}
+.sB .qcard{margin:2px 6px 0}
+.sB .q{font-size:29px;color:var(--cob)}
+.sB .opts{margin-top:20px}
+.sB .opt{background:var(--cream);border-radius:6px;box-shadow:inset 0 0 0 2px rgba(29,63,149,.55),0 3px 0 rgba(16,39,106,.12)}
+.sB .opt .mk{color:#fff6dc;font-family:'Prata',Georgia,serif;font-weight:400}
+.sB .opt .mk svg{color:var(--cob)}
+.sB .opt.ok{background:#e1f4f0;box-shadow:inset 0 0 0 3px var(--tq),0 3px 0 rgba(23,163,152,.3)}
+.sB .opt.ok .mk svg{color:var(--tq)}
+.sB .opt.tried{opacity:.48}
+.sB .fb{margin:4px 6px 0}
+.sB .fb.ok{background:linear-gradient(180deg,#eaf7f4,#fbf7ee)}
+.sB .fb b{font-size:24px;color:var(--cob)}
+.sB .fb small,.sB .fb p{color:var(--mut)}
+.sB .fb.no b{color:#a8472f}
+.sB .next{border-radius:8px;background:linear-gradient(180deg,#2b56b8,#132c70);color:#fff6dc;box-shadow:inset 0 0 0 2.5px var(--gold2),inset 0 0 0 5px #19378a,0 6px 14px rgba(16,39,106,.25)}
+.sB .sec{border-radius:8px;background:var(--cream);color:var(--cob);box-shadow:inset 0 0 0 2px var(--cob),inset 0 0 0 4px var(--cream),inset 0 0 0 5.5px var(--gold)}
+.sB .burst i{clip-path:polygon(50% 0,62% 26%,85% 15%,74% 38%,100% 50%,74% 62%,85% 85%,62% 74%,50% 100%,38% 74%,15% 85%,26% 62%,0 50%,26% 38%,15% 15%,38% 26%);width:16px;height:16px;left:-8px;top:-8px}
+.sB .burst i:nth-child(odd){background:var(--gold)}.sB .burst i:nth-child(even){background:var(--tq)}
+.sB .res-art .art{width:236px;height:236px}
+.sB .res-art{margin:10px 0 6px}
+.sB .res-t{color:var(--cob)}
+.sB .res-rw{color:var(--cob)}
+.sB .res-cap,.sB .learned .lb{color:var(--mut)}
+.sB .learned{width:calc(100% - 12px)}
+.sB .toast{background:var(--cob2);color:#fff6dc;border-radius:6px;box-shadow:inset 0 0 0 2px var(--gold2),0 10px 24px rgba(16,39,106,.35)}
+
+/* =========================== В · Звёздная ночь =========================== */
+.sC{--ink:#f6f0df;--mut:#b1b9df;--gold:#f2c35b;--gold2:#ffe39a;--amb:#e39b35;--glowc:rgba(255,214,120,1);
+  color:var(--ink);font-family:'Comfortaa',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  background:linear-gradient(180deg,#070f31 0%,#0f1b52 42%,#1a2b78 78%,#22368a 100%)}
+.sC :focus-visible{outline:3px solid #ffe39a;outline-offset:3px}
+.sC .h,.sC .q,.sC .res-t,.sC .pc b,.sC .big b,.sC .fb b{font-family:'Kurale','Georgia','Times New Roman',serif;font-weight:400}
+.sC .eyebrow{color:var(--gold)}
+.sC .h{font-size:30px;color:var(--gold2);text-shadow:0 0 18px rgba(255,214,120,.35)}
+.sC .spk,.sC .back{border-radius:50%;background:rgba(255,255,255,.07);color:var(--gold2);box-shadow:inset 0 0 0 1.5px rgba(242,195,91,.55)}
+.sC .prog{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border-radius:24px;box-shadow:inset 0 0 0 1px rgba(242,195,91,.25);padding:4px 8px 12px}
+.sC .pc{flex-direction:row;justify-content:space-between;align-items:baseline;padding:0 8px}
+.sC .pc b{font-size:21px;color:var(--gold2)}
+.sC .pc span{color:var(--mut);font-size:12px}
+.sC .big{border-radius:999px;background:linear-gradient(180deg,#ffe394,#efb547 58%,#d98f2b);color:#17204f;box-shadow:0 0 0 5px rgba(242,195,91,.16),0 0 34px rgba(242,195,91,.42),inset 0 -3px 0 rgba(120,60,0,.22),inset 0 2px 0 rgba(255,255,255,.5);padding-left:16px}
+.sC .big b{font-size:25px}
+.sC .big small{color:#5a3d12;font-size:12px;white-space:nowrap}
+.sC .tl-h{color:var(--mut)}
+.sC .tile{border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px rgba(242,195,91,.32)}
+.sC .tile .ti svg{filter:drop-shadow(0 0 4px rgba(255,214,120,.55))}
+.sC .tl{color:var(--ink)}
+.sC .qbar{border-radius:9px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(242,195,91,.3)}
+.sC .qbar i{border-radius:9px;background:linear-gradient(90deg,#f2c35b,#ffe39a);box-shadow:0 0 12px rgba(255,214,120,.8)}
+.sC .qn{color:var(--mut)}
+.sC .qcard,.sC .fb,.sC .learned{background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border-radius:24px;box-shadow:inset 0 0 0 1px rgba(242,195,91,.3)}
+.sC .q{font-size:31px;color:var(--gold2)}
+.sC .opt{font-size:15px;line-height:1.28;background:rgba(255,255,255,.06);border-radius:22px;box-shadow:inset 0 0 0 1.5px rgba(242,195,91,.35)}
+.sC .opt .mk{border-radius:50%;color:var(--gold2);box-shadow:inset 0 0 0 1.5px var(--gold);font-family:'Kurale',Georgia,serif;font-weight:400;font-size:18px}
+.sC .opt.ok{background:rgba(242,195,91,.17);box-shadow:inset 0 0 0 2px var(--gold),0 0 24px rgba(242,195,91,.35)}
+.sC .opt.ok .mk{background:var(--gold);color:#17204f;box-shadow:0 0 12px rgba(255,214,120,.8)}
+.sC .opt.tried{opacity:.42}
+.sC .fb.ok{background:linear-gradient(160deg,rgba(242,195,91,.22),rgba(255,255,255,.04))}
+.sC .fb b{font-size:25px;color:var(--gold2)}
+.sC .fb small,.sC .fb p{color:var(--mut)}
+.sC .next{border-radius:999px;background:linear-gradient(180deg,#ffe394,#efb547 58%,#d98f2b);color:#17204f;box-shadow:0 0 24px rgba(242,195,91,.4),inset 0 -3px 0 rgba(120,60,0,.22)}
+.sC .sec{border-radius:999px;background:rgba(255,255,255,.07);color:var(--gold2);box-shadow:inset 0 0 0 1.5px rgba(242,195,91,.55)}
+.sC .burst i{clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);width:16px;height:16px;left:-8px;top:-8px;background:var(--gold2);filter:drop-shadow(0 0 3px #ffd36e)}
+.sC .res-t{font-size:31px;color:var(--gold2);text-shadow:0 0 18px rgba(255,214,120,.4)}
+.sC .res-rw{color:var(--gold2)}
+.sC .res-cap,.sC .learned .lb{color:var(--mut)}
+.sC .toast{background:#0b1440;color:var(--gold2);border-radius:18px;box-shadow:inset 0 0 0 1px rgba(242,195,91,.5),0 10px 24px rgba(0,0,0,.4)}
+
+/* =========================== Г · Тёплая бумага / аппликация =========================== */
+.sD{--ink:#3a2216;--mut:#80604c;--red:#e4543a;--org:#f29a2e;--yel:#f6c945;--teal:#2a9d8f;--pink:#f3a59a;--cream:#fffaf0;--plum:#6b2e4f;--glowc:rgba(255,236,170,1);
+  color:var(--ink);font-family:'Rubik',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  background:#ffeed3 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.03 .9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .32  0 0 0 0 .12  0 0 0 .12 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}
+.sD :focus-visible{outline:3px solid #2a9d8f;outline-offset:3px}
+.sD .h,.sD .q,.sD .res-t,.sD .pc b,.sD .big b,.sD .fb b,.sD .tl-h{font-family:'Unbounded','Rubik','Arial Black',sans-serif;font-weight:800}
+.sD .eyebrow{color:var(--teal)}
+.sD .h{font-size:21px;color:var(--red);letter-spacing:-.01em}
+.sD .spk,.sD .back{border-radius:50%;background:var(--yel);color:var(--ink);box-shadow:0 3px 0 #dba62a,0 7px 10px rgba(107,58,28,.22)}
+.sD .prog{background:#fff7e8;border-radius:22px;padding:4px 4px 12px;box-shadow:0 5px 0 #f3d4a5,0 12px 18px rgba(107,58,28,.16);transform:rotate(-.7deg);margin-top:2px}
+.sD .pc{flex-direction:row;justify-content:space-between;align-items:baseline;padding:0 12px}
+.sD .pc b{font-size:16px;color:var(--plum)}
+.sD .pc span{color:var(--mut);font-size:12px;font-weight:600}
+.sD .big{border-radius:22px;background:var(--red);color:#fff;box-shadow:0 6px 0 var(--yel),0 12px 0 var(--teal),0 18px 20px rgba(107,58,28,.28);transform:rotate(-1.2deg);margin:12px 2px 24px}
+.sD .big:active{transform:rotate(-1.2deg) translateY(3px)}
+.sD .big b{font-size:21px}
+.sD .big small{color:#ffe1c8}
+.sD .tl-h{color:var(--plum);font-size:12px}
+.sD .tiles{gap:12px 14px}
+.sD .tile{min-height:90px;border-radius:20px;background:var(--cream);box-shadow:0 5px 0 var(--lay),0 11px 14px rgba(107,58,28,.17)}
+.sD .t0{--lay:#2a9d8f;transform:rotate(-1.2deg)}.sD .t1{--lay:#f29a2e;transform:rotate(1deg)}.sD .t2{--lay:#f3a59a;transform:rotate(.8deg)}.sD .t3{--lay:#f6c945;transform:rotate(-.9deg)}
+.sD .tile .ti{width:46px;height:46px}
+.sD .tl{color:var(--ink);font-weight:700}
+.sD .qbar{height:14px;border-radius:9px;background:#f6dcb3;box-shadow:inset 0 2px 0 rgba(107,58,28,.12)}
+.sD .qbar i{border-radius:9px;background:repeating-linear-gradient(-45deg,var(--teal) 0 8px,#36b3a4 8px 16px)}
+.sD .qn{color:var(--mut)}
+.sD .qcard,.sD .fb,.sD .learned{background:var(--cream);border-radius:22px;box-shadow:0 5px 0 #f3d4a5,0 12px 18px rgba(107,58,28,.15)}
+.sD .qcard{transform:rotate(-.6deg)}
+.sD .q{font-size:24px;color:var(--red);line-height:1.2}
+.sD .opt{background:var(--cream);border-radius:18px;box-shadow:0 4px 0 #f0cd97,0 9px 12px rgba(107,58,28,.13)}
+.sD .opt .mk{border-radius:50%;background:var(--org);color:#fff;box-shadow:0 2px 0 #c97a1c;font-family:'Unbounded','Rubik',sans-serif;font-size:15px}
+.sD .opt.ok{background:#e0f4ee;box-shadow:0 4px 0 var(--teal),0 9px 12px rgba(42,157,143,.2)}
+.sD .opt.ok .mk{background:var(--teal);box-shadow:0 2px 0 #1e7c71}
+.sD .opt.tried{opacity:.5;transform:translateY(3px);box-shadow:0 1px 0 #f0cd97}
+.sD .fb.ok{background:#fff8e6}
+.sD .fb b{font-size:20px;color:var(--teal)}
+.sD .fb small,.sD .fb p{color:var(--mut)}
+.sD .fb.no b{color:#c2563c}
+.sD .next{border-radius:18px;background:var(--red);color:#fff;box-shadow:0 5px 0 #b63b25,0 10px 14px rgba(107,58,28,.25)}
+.sD .sec{border-radius:18px;background:var(--yel);color:var(--ink);box-shadow:0 5px 0 #dba62a,0 10px 14px rgba(107,58,28,.2)}
+.sD .burst i{border-radius:2px}
+.sD .burst i:nth-child(4n){background:var(--red)}.sD .burst i:nth-child(4n+1){background:var(--yel)}.sD .burst i:nth-child(4n+2){background:var(--teal)}.sD .burst i:nth-child(4n+3){background:var(--org);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.sD .res-t{font-size:25px;color:var(--red)}
+.sD .res-rw{color:var(--plum)}
+.sD .res-cap,.sD .learned .lb{color:var(--mut)}
+.sD .res-art{background:#fff7e8;border-radius:24px;box-shadow:0 5px 0 #f3d4a5,0 12px 18px rgba(107,58,28,.16);transform:rotate(.8deg);padding:4px;margin:12px 0 6px}
+.sD .toast{background:var(--plum);color:#fff3e6;border-radius:16px;box-shadow:0 5px 0 #4a1e36,0 12px 20px rgba(107,58,28,.3)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+
+<div class="proto-tag" aria-hidden="true">прототип</div>
+
+<svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <!-- А -->
+    <filter id="aWc" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="7" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="aWc2" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="3" seed="3" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="26" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="3"/></filter>
+    <linearGradient id="aLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd08f"/><stop offset="1" stop-color="#4f8a55"/></linearGradient>
+    <linearGradient id="aLeaf2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#6fa36a"/><stop offset="1" stop-color="#c3df9e"/></linearGradient>
+    <radialGradient id="aSoil" cx=".5" cy=".2" r=".8"><stop offset="0" stop-color="#dcc196"/><stop offset="1" stop-color="#b48a5c"/></radialGradient>
+    <radialGradient id="aSky" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#d3ebe5"/><stop offset=".7" stop-color="#dcefe6" stop-opacity=".7"/><stop offset="1" stop-color="#e8f2e2" stop-opacity="0"/></radialGradient>
+    <radialGradient id="aBlush" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fbd9c9"/><stop offset="1" stop-color="#e3957c"/></radialGradient>
+    <radialGradient id="aGold" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#f8e2a6"/><stop offset="1" stop-color="#e0a94c"/></radialGradient>
+    <!-- Б -->
+    <linearGradient id="bCob" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a52b0"/><stop offset="1" stop-color="#132c70"/></linearGradient>
+    <linearGradient id="bTq" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#46c9bc"/><stop offset="1" stop-color="#11938a"/></linearGradient>
+    <linearGradient id="bGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7dc8a"/><stop offset=".5" stop-color="#d9aa42"/><stop offset="1" stop-color="#f2d27b"/></linearGradient>
+    <!-- В -->
+    <radialGradient id="cLit" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#fff7d6"/><stop offset=".45" stop-color="#ffd36e"/><stop offset="1" stop-color="#e3962f"/></radialGradient>
+    <radialGradient id="cGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd878" stop-opacity=".6"/><stop offset="1" stop-color="#ffd878" stop-opacity="0"/></radialGradient>
+    <linearGradient id="cMoon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d2"/><stop offset="1" stop-color="#f2c35b"/></linearGradient>
+    <mask id="cMoonMask" maskUnits="userSpaceOnUse" x="-40" y="-40" width="80" height="80"><rect x="-40" y="-40" width="80" height="80" fill="#fff"/><circle cx="8" cy="-6" r="14.5" fill="#000"/></mask>
+    <!-- Г -->
+    <filter id="dSh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="2.5" stdDeviation="1.6" flood-color="#6b3a1c" flood-opacity=".38"/></filter>
+    <filter id="dSh2" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#6b3a1c" flood-opacity=".3"/></filter>
+  </defs>
+</svg>
+
+<div class="page">
+  <header class="top">
+    <div class="ttl">
+      <h1>Четыре стиля</h1>
+      <p>Одни и те же три экрана в четырёх оформлениях. Тексты и порядок одинаковые — сравнивайте только стиль: цвета, шрифты, кнопки, фон, иконки и образ прогресса.</p>
+    </div>
+    <div class="acts">
+      <button id="soundBtn" class="chip" aria-pressed="false">Звук: выкл</button>
+      <button id="aboutBtn" class="chip">Что здесь показано</button>
+    </div>
+  </header>
+  <div class="ctrls">
+    <div class="seg" role="group" aria-label="Экран" id="segScr">
+      <span class="seg-l">Экран</span>
+      <button data-scr="home">Главный</button><button data-scr="quiz">Вопрос</button><button data-scr="result">Итог</button>
+    </div>
+    <div class="seg styles" role="group" aria-label="Стиль" id="segSty">
+      <span class="seg-l">Стиль</span>
+      <button data-sty="A">А Сад</button><button data-sty="B">Б Изразцы</button><button data-sty="C">В Ночь</button><button data-sty="D">Г Бумага</button>
+    </div>
+  </div>
+  <main class="grid" id="grid"></main>
+  <footer class="foot">
+    <button id="copyBtn" class="btn-copy">Скопировать выбор</button>
+    <span id="copyMsg" aria-live="polite"></span>
+    <textarea id="copyTa" readonly hidden aria-label="Текст выбора"></textarea>
+  </footer>
+</div>
+
+<div class="about" id="about" hidden role="dialog" aria-modal="true" aria-labelledby="aboutH">
+  <div class="about-box">
+    <h2 id="aboutH">Что здесь показано</h2>
+    <p>Сравнение стилей, а не концепций: одинаковые главный экран, вопрос и итог занятия — в четырёх оформлениях. Переключатель «Главный / Вопрос / Итог» меняет все телефоны сразу; внутри каждого телефона всё нажимается.</p>
+    <p>Работает: кнопка «Занятие дня», выбор ответа с откликом (ошибка не наказывается), озвучка по кнопке-динамику, итог с наградой и ростом прогресса. Плитки тем — заглушки.</p>
+    <p>Вопрос и ответы дословно из книги «Детям об Исламе» (ат-Тавиль): вопрос islam_kids-qa-001, неверные варианты — ответы на islam_kids-qa-028 и islam_kids-qa-016. Плитки — названия первых четырёх разделов книги.</p>
+    <button id="aboutClose">Понятно</button>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- данные (дословно из data.json) ---------- */
+var Q={id:'islam_kids-qa-001',q:'Кто твой Господь?',a:'Мой Господь — Аллах, Свят Он и Возвышен.',a_short:'Мой Господь — Аллах, Свят Он и Возвышен.'};
+var WRONG=[
+  {id:'islam_kids-qa-028',a_short:'Моя религия – Ислам.'},
+  {id:'islam_kids-qa-016',a_short:'Посланник Аллаха Мухаммад, да благословит его Аллах и приветствует.'}
+];
+var SECTIONS_RAW=['1. Кто наш Господь?','2. Кто наш Пророк?','3. Какова наша религия?','4. Молитва'];
+var SECTIONS=SECTIONS_RAW.map(function(s){return s.replace(/^\d+\.\s*/,'');});
+var OPTS=[{t:WRONG[0].a_short,ok:false},{t:Q.a_short,ok:true},{t:WRONG[1].a_short,ok:false}];
+var LET=['А','Б','В'];
+
+/* ---------- мелочи ---------- */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function starPts(cx,cy,R,r,n,rot){n=n||8;rot=(rot==null?-90:rot);var p=[];for(var i=0;i<n*2;i++){var a=(rot+i*180/n)*Math.PI/180,rr=i%2?r:R;p.push((cx+rr*Math.cos(a)).toFixed(2)+','+(cy+rr*Math.sin(a)).toFixed(2));}return p.join(' ');}
+function leafPath(l){return 'M0 0C'+(l*.3)+' '+(-l*.36)+' '+(l*.72)+' '+(-l*.34)+' '+l+' 0C'+(l*.72)+' '+(l*.3)+' '+(l*.3)+' '+(l*.34)+' 0 0Z';}
+var SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h3.2L12 5v14l-4.8-4H4z" fill="currentColor"/><path d="M15.5 8.6a4.8 4.8 0 0 1 0 6.8M18.2 6a8.4 8.4 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+var BACK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var ARR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var CHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function spk(text,cls){return '<button class="spk '+(cls||'')+'" data-say="'+esc(text)+'" aria-label="Прослушать">'+SPK+'</button>';}
+function sbar(){return '<div class="sbar"><span>9:41</span><span><svg viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="6" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="8.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="11" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 25 11"><rect x=".6" y=".6" width="21" height="9.8" rx="2.6" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/><rect x="2.2" y="2.2" width="15" height="6.6" rx="1.4" fill="currentColor"/><rect x="22.6" y="3.6" width="1.8" height="3.8" rx=".9" fill="currentColor" fill-opacity=".5"/></svg></span></div>';}
+
+/* общая геометрия иконок тем: 0 — небо и горы, 1 — купол мечети, 2 — Кааба, 3 — молитвенный коврик */
+function iconGeo(i,c,line){
+  function A(f){return line?'fill="none" stroke="'+c.s+'" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"':'fill="'+f+'"'+(c.fx||'');}
+  if(i===0)return '<path d="M3 42L16 22L23 31L31 18L45 42Z" '+A(c[0])+'/><polygon points="'+starPts(33,11,7.5,3.8)+'" '+A(c[1])+'/><circle cx="12" cy="12" r="2" '+A(c[1])+'/>';
+  if(i===1)return '<rect x="11" y="27" width="26" height="15" rx="1.5" '+A(c[0])+'/><path d="M11 28Q11 12 24 10Q37 12 37 28Z" '+A(c[1])+'/><path d="M24 10V5" fill="none" stroke="'+(line?c.s:c[2])+'" stroke-width="2.2" stroke-linecap="round"/><circle cx="24" cy="4" r="2.3" '+A(c[2])+'/><path d="M20 42V35Q24 30 28 35V42Z" '+A(c[3])+'/>';
+  if(i===2)return '<path d="M8 16L24 10L40 16L24 22Z" '+A(c[0])+'/><path d="M8 16L24 22V42L8 36Z" '+A(c[1])+'/><path d="M24 22L40 16V36L24 42Z" '+A(c[2])+'/><path d="M8 21.5L24 27.5L40 21.5" fill="none" stroke="'+(line?c.s:c[3])+'" stroke-width="'+(line?2.2:3)+'" stroke-linejoin="round"/>';
+  return '<rect x="12" y="7" width="24" height="34" rx="2.5" '+A(c[0])+'/><path d="M17 36V20Q24 11 31 20V36Z" '+A(c[1])+'/><path d="M15 3.5V7M19.5 3.5V7M24 3.5V7M28.5 3.5V7M33 3.5V7M15 41V44.5M19.5 41V44.5M24 41V44.5M28.5 41V44.5M33 41V44.5" fill="none" stroke="'+(line?c.s:c[2])+'" stroke-width="1.8" stroke-linecap="round"/>';
+}
+function arr(a,extra){var x=a.slice();for(var k in extra)x[k]=extra[k];return x;}
+
+/* фонарь (общий для стиля В): верх — кольцо в (0,0), высота ~50 */
+function lantern(lit){
+  var st=lit?'#f6d27e':'#5862a6',cap=lit?'#e0a238':'#26357d',body=lit?'url(#cLit)':'#18256a',bar=lit?'#b8741f':'#3d4890';
+  return '<circle cx="0" cy="2" r="2.6" fill="none" stroke="'+st+'" stroke-width="1.4"/>'+
+    '<path d="M-9 13Q-8 5 0 4.5Q8 5 9 13Z" fill="'+cap+'" stroke="'+st+'" stroke-width="1"/>'+
+    '<g class="lbody"><path d="M-11 13H11L14 26L11 40H-11L-14 26Z" fill="'+body+'" stroke="'+st+'" stroke-width="1.4" stroke-linejoin="round"/>'+
+    '<path d="M-4 14V39M4 14V39M-13 26H13" stroke="'+bar+'" stroke-width="1.1" opacity=".8"/></g>'+
+    '<path d="M-9 40H9L0 50Z" fill="'+cap+'" stroke="'+st+'" stroke-width="1" stroke-linejoin="round"/>';
+}
+function sparkle(x,y,s,col,op){return '<path d="M'+x+' '+(y-s)+'Q'+x+' '+y+' '+(x+s)+' '+y+'Q'+x+' '+y+' '+x+' '+(y+s)+'Q'+x+' '+y+' '+(x-s)+' '+y+'Q'+x+' '+y+' '+x+' '+(y-s)+'Z" fill="'+col+'" opacity="'+(op||1)+'"/>';}
+
+/* ================= А · Акварельный сад ================= */
+var AC=[['url(#aLeaf2)','url(#aGold)'],['#f1e3c6','url(#aLeaf)','#d9a94e','#b58e63'],['#76747c','#45444b','#5b5a62','#e6bd6b'],['url(#aBlush)','#fff7ea','#d48a74']];
+function aIcon(i){return '<svg viewBox="0 0 48 48" aria-hidden="true"><g filter="url(#aWc)">'+iconGeo(i,AC[i],false)+'</g></svg>';}
+function aBig(){return '<svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="25" fill="#fffaf0" opacity=".22"/><g filter="url(#aWc)"><path d="M27 44C27 36 27 30 27 23" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M27 32C19 32 14 27 13 20C21 20 26 25 27 32Z" fill="#e2f3cf"/><path d="M27 25C28 17 34 12 42 12C41 20 35 25 27 25Z" fill="#fffaf0"/></g></svg>';}
+function aLeaf(x,y,a,l,f){return '<g transform="translate('+x+' '+y+') rotate('+a+')"><path d="'+leafPath(l)+'" fill="url(#'+f+')"/><path d="M3 0L'+(l*.8)+' 0" stroke="#3d6a48" stroke-opacity=".35" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>';}
+function aFlower(x,y,s){var p='';for(var i=0;i<6;i++)p+='<ellipse cx="0" cy="-12" rx="7.5" ry="12.5" fill="url(#aBlush)" transform="rotate('+(i*60)+')" opacity=".92"/>';return '<g transform="translate('+x+' '+y+') scale('+s+')">'+p+'<circle r="7" fill="url(#aGold)"/></g>';}
+function aProg(n,nw){
+  function g(i,inner){return i<=n?'<g class="grow'+(i===nw?' new':'')+'">'+inner+'</g>':'';}
+  var stem=function(d){return '<path d="'+d+'" stroke="#4e7f52" stroke-width="4.5" stroke-linecap="round" fill="none"/>';};
+  return '<svg class="art" viewBox="0 0 300 206" role="img" aria-label="Росток: '+n+' из 6">'+
+    '<ellipse cx="150" cy="98" rx="140" ry="92" fill="url(#aSky)" filter="url(#aWc2)"/>'+
+    '<g filter="url(#aWc)"><circle cx="58" cy="50" r="20" fill="url(#aGold)" opacity=".7"/>'+
+    '<path d="M16 186C62 166 112 162 150 164C192 162 238 166 286 186L286 206L16 206Z" fill="url(#aSoil)" opacity=".9"/>'+
+    '<path d="M40 180l3-10M46 180l-1-12M52 181l4-9M236 180l-3-10M243 181l1-12M250 180l4-8M108 172l2-8M114 172l-1-9M188 172l2-9M194 173l3-7" stroke="#6ea56a" stroke-width="2.2" stroke-linecap="round" fill="none"/>'+
+    g(1,stem('M150 172C147 156 153 142 150 126')+aLeaf(150,146,-158,36,'aLeaf')+aLeaf(150,140,-24,38,'aLeaf2'))+
+    g(2,stem('M150 128C147 114 153 102 150 92')+aLeaf(150,114,-148,31,'aLeaf2')+aLeaf(150,108,-32,33,'aLeaf'))+
+    g(3,stem('M150 94C148 82 152 72 150 64')+aLeaf(150,84,-138,25,'aLeaf')+aLeaf(150,80,-42,26,'aLeaf2'))+
+    (n>=5?'':g(4,'<g transform="translate(150 66)"><path d="M0 2C-9 -4 -8 -18 0 -27C8 -18 9 -4 0 2Z" fill="url(#aBlush)"/><path d="M0 4C-6 0 -10 -6 -10 -11C-5 -7 -2 -6 0 -5C2 -6 5 -7 10 -11C10 -6 6 0 0 4Z" fill="#5f9a5c"/></g>'))+
+    g(5,aFlower(150,50,1))+
+    g(6,stem('M150 124C162 118 172 110 182 100')+aLeaf(170,112,-70,16,'aLeaf2')+aFlower(184,96,.55))+
+    '</g></svg>';
+}
+function aDecor(){
+  var spr=function(x,y,a,s){return '<g transform="translate('+x+' '+y+') rotate('+a+') scale('+s+')"><path d="M0 0C-10 -24 -8 -48 4 -70" stroke="#7aa874" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+
+    aLeaf(-4,-16,-150,18,'aLeaf2')+aLeaf(-4,-24,-30,17,'aLeaf')+aLeaf(-3,-40,-140,16,'aLeaf')+aLeaf(-2,-46,-38,15,'aLeaf2')+aLeaf(2,-62,-120,13,'aLeaf2')+'</g>';};
+  return '<svg viewBox="0 0 360 740" aria-hidden="true"><g filter="url(#aWc2)" opacity=".55"><ellipse cx="320" cy="30" rx="130" ry="72" fill="#cfe6e0"/><ellipse cx="30" cy="720" rx="150" ry="70" fill="#d6e8c6"/><ellipse cx="340" cy="740" rx="120" ry="50" fill="#f1dbb5"/></g>'+
+    '<g filter="url(#aWc)" opacity=".75">'+spr(356,206,-24,.95)+spr(8,742,22,1.1)+'</g></svg>';
+}
+
+/* ================= Б · Изразцы ================= */
+var BC=[['#17a398','#f2d27b'],['#f8f2e4','#17a398','#f2d27b','#10276a'],['#2a2e44','#12152a','#1d2238','#f2d27b'],['#c4553b','#f8f2e4','#f2d27b']];
+function bIcon(i){return '<svg viewBox="0 0 48 48" aria-hidden="true"><polygon points="'+starPts(24,24,23.4,18)+'" fill="url(#bCob)" stroke="#cf9f35" stroke-width="1.6"/><g transform="translate(24 25) scale(.56) translate(-24 -24)">'+iconGeo(i,BC[i],false)+'</g></svg>';}
+function bBig(){return '<svg viewBox="0 0 54 54" aria-hidden="true"><polygon points="'+starPts(27,27,25,19.1)+'" fill="url(#bGold)"/><polygon points="'+starPts(27,27,16,12.2)+'" fill="#17a398"/><polygon points="'+starPts(27,27,7,4)+'" fill="#fbf7ee"/></svg>';}
+function bMark(){return '<svg viewBox="0 0 36 36" aria-hidden="true"><polygon points="'+starPts(18,18,17.5,13.4)+'" fill="currentColor"/><polygon points="'+starPts(18,18,17.5,13.4)+'" fill="none" stroke="#cf9f35" stroke-width="1.2"/></svg>';}
+function bTile(i,filled,isNew){
+  var c=i%3,r=(i/3|0),x=16+c*56,y=16+r*56,cx=x+28,cy=y+28;
+  if(!filled)return '<rect x="'+(x+3)+'" y="'+(y+3)+'" width="50" height="50" rx="2" fill="#efe5cf" stroke="#c8b27f" stroke-dasharray="4 4" stroke-width="1.4"/><polygon points="'+starPts(cx,cy,15,11.5)+'" fill="none" stroke="#c8b27f" stroke-width="1.2" opacity=".75"/>';
+  var t;
+  if((c+r)%2===0){
+    t='<rect x="'+x+'" y="'+y+'" width="56" height="56" fill="url(#bCob)"/>'+
+      '<polygon points="'+starPts(cx,cy,25,19.1)+'" fill="url(#bTq)" stroke="#f2d27b" stroke-width="1.6"/>'+
+      '<polygon points="'+starPts(cx,cy,11,6)+'" fill="#fbf7ee"/><circle cx="'+cx+'" cy="'+cy+'" r="2.6" fill="#cf9f35"/>'+
+      ['M'+x+' '+y+'h8l-8 8z','M'+(x+56)+' '+y+'h-8l8 8z','M'+x+' '+(y+56)+'h8l-8 -8z','M'+(x+56)+' '+(y+56)+'h-8l8 -8z'].map(function(d){return '<path d="'+d+'" fill="#f2d27b"/>';}).join('');
+  }else{
+    t='<rect x="'+x+'" y="'+y+'" width="56" height="56" fill="#fbf6ea"/>'+
+      ['M'+x+' '+y+'h11a11 11 0 0 1-11 11z','M'+(x+56)+' '+y+'v11a11 11 0 0 1-11-11z','M'+x+' '+(y+56)+'v-11a11 11 0 0 1 11 11z','M'+(x+56)+' '+(y+56)+'h-11a11 11 0 0 1 11-11z'].map(function(d){return '<path d="'+d+'" fill="#17a398"/>';}).join('')+
+      '<polygon points="'+starPts(cx,cy,20,15.3,8,-67.5)+'" fill="url(#bCob)"/>'+
+      '<rect x="'+(cx-6.5)+'" y="'+(cy-6.5)+'" width="13" height="13" transform="rotate(45 '+cx+' '+cy+')" fill="url(#bTq)"/><circle cx="'+cx+'" cy="'+cy+'" r="2.4" fill="#f2d27b"/>';
+  }
+  return '<g class="tile-g'+(isNew?' new':'')+'">'+t+'</g>';
+}
+function bProg(n,nw){
+  var s='';for(var i=0;i<9;i++)s+=bTile(i,i<n,i===nw-1);
+  var gr='';for(var k=1;k<3;k++){gr+='<path d="M'+(16+k*56)+' 16V184M16 '+(16+k*56)+'H184" stroke="#cf9f35" stroke-width="1.6" opacity=".9"/>';}
+  return '<svg class="art" viewBox="0 0 200 200" role="img" aria-label="Узор: '+n+' из 9 плиток"><rect x="5" y="5" width="190" height="190" rx="3" fill="#fbf7ee" stroke="url(#bGold)" stroke-width="5"/><rect x="12.5" y="12.5" width="175" height="175" fill="none" stroke="#1d3f95" stroke-width="1.5"/>'+s+gr+'</svg>';
+}
+function bDecor(){
+  var ros=function(x,y){return '<g opacity=".16"><polygon points="'+starPts(x,y,60,46)+'" fill="none" stroke="#1d3f95" stroke-width="3"/><polygon points="'+starPts(x,y,40,30.6,8,-67.5)+'" fill="none" stroke="#cf9f35" stroke-width="3"/><circle cx="'+x+'" cy="'+y+'" r="14" fill="#17a398"/></g>';};
+  return '<svg viewBox="0 0 360 740" aria-hidden="true">'+ros(0,740)+ros(360,740)+'</svg><div class="bstrip"></div>';
+}
+
+/* ================= В · Звёздная ночь ================= */
+function cIcon(i){return '<svg viewBox="0 0 48 48" aria-hidden="true">'+iconGeo(i,{s:'#f2c35b'},true)+'</svg>';}
+function cBig(){return '<svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26" fill="#17204f"/><circle cx="27" cy="31" r="18" fill="url(#cGlow)"/><g transform="translate(27 5) scale(.86)">'+lantern(true)+'</g></svg>';}
+function cProg(n,nw){
+  var N=7,s='<path d="M4 16Q150 78 296 16" fill="none" stroke="#f2c35b" stroke-opacity=".55" stroke-width="1.6"/>';
+  var sp=[[20,120,4],[62,140,3],[118,150,3.5],[180,146,3],[226,148,3],[150,8,3],[90,30,2.5],[214,28,2.5]];
+  s+='<g transform="translate(268 126)"><circle r="34" fill="url(#cGlow)" opacity=".8"/><circle r="17" fill="url(#cMoon)" mask="url(#cMoonMask)"/></g>';
+  sp.forEach(function(p,i){s+=sparkle(p[0],p[1],p[2],'#ffe39a',i%2?.55:.85);});
+  for(var i=0;i<N;i++){
+    var t=(i+.5)/N,x=4+292*t,y=(1-t)*(1-t)*16+2*(1-t)*t*78+t*t*16,L=i%2?24:12,lit=i<n,ny=y+L;
+    s+='<g class="lan'+(lit?' lit':'')+(i===nw-1?' new':'')+'"><line x1="'+x.toFixed(1)+'" y1="'+y.toFixed(1)+'" x2="'+x.toFixed(1)+'" y2="'+ny.toFixed(1)+'" stroke="#f2c35b" stroke-opacity=".7" stroke-width="1.2"/>'+
+      (lit?'<circle class="glow" cx="'+x.toFixed(1)+'" cy="'+(ny+27).toFixed(1)+'" r="28" fill="url(#cGlow)"/>':'')+
+      '<g transform="translate('+x.toFixed(1)+' '+ny.toFixed(1)+')">'+lantern(lit)+'</g></g>';
+  }
+  return '<svg class="art" viewBox="0 0 300 166" role="img" aria-label="Фонари: '+n+' из 7">'+s+'</svg>';
+}
+function cDecor(){
+  var seed=11,rnd=function(){seed=(seed*16807)%2147483647;return seed/2147483647;},st='';
+  for(var i=0;i<46;i++){var x=rnd()*360,y=rnd()*520,r=rnd()<.15?1.6:(rnd()*.8+.5);st+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r.toFixed(2)+'" fill="#fff8e1" opacity="'+(.35+rnd()*.6).toFixed(2)+'"/>';}
+  st+=sparkle(40,96,5,'#ffe39a',.8)+sparkle(250,250,4,'#ffe39a',.6)+sparkle(330,420,4,'#ffe39a',.5);
+  var city='<path d="M0 740V706H22V680L28 666L34 680V706H54Q54 682 80 672Q106 682 106 706H126V694Q146 666 166 694V706H186V656L192 640L198 656V706H220Q220 676 252 664Q284 676 284 706H304V686L310 672L316 686V706H360V740Z" fill="#050b29" opacity=".8"/>';
+  return '<svg viewBox="0 0 360 740" aria-hidden="true">'+st+city+'</svg>';
+}
+
+/* ================= Г · Тёплая бумага / аппликация ================= */
+var DC=[['#2a9d8f','#f6c945'],['#fff6e6','#2a9d8f','#f6c945','#6b2e4f'],['#3d2b2b','#2a1d1d','#332424','#f6c945'],['#e4543a','#fff6e6','#f29a2e']];
+function dIcon(i){return '<svg viewBox="0 0 48 48" aria-hidden="true">'+iconGeo(i,arr(DC[i],{fx:' filter="url(#dSh)"'}),false)+'</svg>';}
+function dBig(){return '<svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="24" fill="#f6c945" filter="url(#dSh)"/><circle cx="27" cy="27" r="17" fill="#f29a2e" filter="url(#dSh)"/><polygon points="'+starPts(27,27,13,7.5)+'" fill="#fff6e6" filter="url(#dSh)"/></svg>';}
+function dProg(n,nw){
+  function L(i,inner){return i<=n?'<g class="lay'+(i===nw?' new':'')+'" filter="url(#dSh)">'+inner+'</g>':'';}
+  var flags='';for(var k=0;k<9;k++){var t=(k+.5)/9,x=62+176*t,y=(1-t)*(1-t)*84+2*(1-t)*t*106+t*t*84;flags+='<path d="M'+(x-6).toFixed(1)+' '+(y-1).toFixed(1)+'L'+(x+6).toFixed(1)+' '+(y+1).toFixed(1)+'L'+x.toFixed(1)+' '+(y+12).toFixed(1)+'Z" fill="'+['#e4543a','#f6c945','#2a9d8f','#fff6e6'][k%4]+'"/>';}
+  var stars=function(){return '<polygon points="'+starPts(70,40,7,3.5)+'" fill="#f6c945"/><polygon points="'+starPts(230,40,7,3.5)+'" fill="#f6c945"/><polygon points="'+starPts(150,30,8,4)+'" fill="#f6c945"/>';};
+  return '<svg class="art" viewBox="0 14 300 192" role="img" aria-label="Мечеть из бумаги: '+n+' из 6 слоёв">'+
+    '<g filter="url(#dSh)"><circle cx="252" cy="46" r="24" fill="#f6c945"/><circle cx="252" cy="46" r="15" fill="#f9dc7a"/></g>'+
+    '<path d="M24 58h44a10 10 0 0 0-10-14a14 14 0 0 0-25 3a9 9 0 0 0-9 11z" fill="#fffaf0" filter="url(#dSh)"/>'+
+    '<path d="M0 170C50 144 96 152 140 164C190 142 250 142 300 162V206H0Z" fill="#9fd3b6" filter="url(#dSh)"/>'+
+    L(3,'<rect x="58" y="72" width="22" height="104" fill="#fff6e6"/><rect x="54" y="100" width="30" height="7" rx="2" fill="#2a9d8f"/><path d="M56 72L69 46L82 72Z" fill="#e4543a"/>'+
+        '<rect x="220" y="72" width="22" height="104" fill="#fff6e6"/><rect x="216" y="100" width="30" height="7" rx="2" fill="#2a9d8f"/><path d="M218 72L231 46L244 72Z" fill="#e4543a"/>')+
+    L(1,'<rect x="86" y="116" width="128" height="62" rx="3" fill="#f29a2e"/><rect x="82" y="110" width="136" height="10" rx="3" fill="#e4543a"/>')+
+    L(2,'<path d="M136 178V152Q150 132 164 152V178Z" fill="#6b2e4f"/><path d="M100 162V146Q109 134 118 146V162Z" fill="#fff6e6"/><path d="M182 162V146Q191 134 200 146V162Z" fill="#fff6e6"/>')+
+    L(4,'<rect x="98" y="104" width="104" height="9" rx="3" fill="#2a9d8f"/><path d="M106 106Q106 62 150 56Q194 62 194 106Z" fill="#e4543a"/><path d="M122 106Q122 74 150 69Q178 74 178 106Z" fill="#f3a59a"/><rect x="148.5" y="40" width="3" height="18" fill="#6b2e4f"/><circle cx="150" cy="40" r="4.5" fill="#f6c945"/>')+
+    L(5,stars())+
+    L(6,'<path d="M62 84Q150 128 238 84" stroke="#6b2e4f" stroke-width="1.6" fill="none"/>'+flags)+
+    '<path d="M0 186C60 172 120 178 170 188C220 176 262 174 300 182V206H0Z" fill="#2a9d8f" filter="url(#dSh)"/>'+
+    '</svg>';
+}
+function dDecor(){
+  var cloud=function(x,y,s){return '<path transform="translate('+x+' '+y+') scale('+s+')" d="M0 14h60a10 10 0 0 0-10-14a14 14 0 0 0-25 3a9 9 0 0 0-11 11z" fill="#fffaf0" filter="url(#dSh)"/>';};
+  return '<svg viewBox="0 0 360 740" aria-hidden="true">'+cloud(250,40,1)+cloud(-14,560,1.2)+
+    '<path d="M0 706C70 684 140 694 200 708C260 692 320 690 360 700V740H0Z" fill="#f6c945" filter="url(#dSh2)"/>'+
+    '<path d="M0 724C80 710 150 716 210 728C270 716 330 714 360 720V740H0Z" fill="#e4543a" filter="url(#dSh2)"/></svg>';
+}
+
+/* ================= описания стилей ================= */
+var STY={
+  A:{L:'А',name:'Акварельный сад',cls:'sA',fonts:'Шрифты: Pangolin (заголовки) · Nunito (текст)',
+    sw:['#f5efe1','#cfe6df','#a8cf98','#5d9660','#3d6a48','#eab49e','#e6bd6b'],
+    info:{what:'Мягкая акварель на бумажной фактуре, неровные «рукотворные» края, с каждым занятием растёт росток.',
+      who:'Младшим (4–7 лет) и спокойным детям; родителям, которым важны тишина и мягкость.',
+      risk:'Нужен иллюстратор, чтобы держать акварель на сотнях экранов; бледноват на солнце; старшим может показаться «малышовым».'},
+    base:3,progTitle:'Твой сад',progCap:function(n){return n+' из 6 · растёт с каждым занятием';},
+    progShort:function(n){return 'росток: '+n+' из 6';},okLine:'Твой росток подрос.',reward:'В твоём саду появился бутон',
+    progress:aProg,icon:aIcon,bigIcon:aBig,decor:aDecor,mark:null},
+  B:{L:'Б',name:'Изразцы',cls:'sB',fonts:'Шрифты: Prata (заголовки) · Manrope (текст)',
+    sw:['#fbf7ee','#17a398','#1d3f95','#10276a','#cf9f35','#f2d27b'],
+    info:{what:'Исламская геометрия: бирюза, кобальт и золото, восьмиконечные звёзды; за занятия собирается изразцовое панно.',
+      who:'7–11 лет и тем, кто любит собирать и раскладывать; сразу узнаётся как «исламское» приложение.',
+      risk:'Может выглядеть строгим и «взрослым»; мелкий узор рябит на маленьком экране; золото легко перегрузить.'},
+    base:5,progTitle:'Твой узор',progCap:function(n){return n+' из 9 плиток · каждое занятие — новая плитка';},
+    okLine:'В узор легла новая плитка.',reward:'Новая плитка легла в узор',
+    progress:bProg,icon:bIcon,bigIcon:bBig,decor:bDecor,mark:bMark},
+  C:{L:'В',name:'Звёздная ночь',cls:'sC',fonts:'Шрифты: Kurale (заголовки) · Comfortaa (текст)',
+    sw:['#070f31','#14215f','#22368a','#f2c35b','#ffe39a','#b1b9df'],
+    info:{what:'Вечерний мир: тёмно-синее небо, звёзды и луна, золотые фонари; каждое занятие зажигает фонарь.',
+      who:'Для вечерних занятий и перед сном, для атмосферы Рамадана; красиво на тёмных экранах.',
+      risk:'Тёмный фон хуже читается днём и малышами; без дневного варианта однообразно; легко уйти в «праздник» вместо учёбы.'},
+    base:3,progTitle:'Твои фонари',progCap:function(n){return n+' из 7 · фонарь за занятие';},
+    progShort:function(n){return 'зажжено '+n+' из 7';},okLine:'Зажёгся новый фонарь.',reward:'Зажёгся новый фонарь',
+    progress:cProg,icon:cIcon,bigIcon:cBig,decor:cDecor,mark:null},
+  D:{L:'Г',name:'Тёплая бумага / аппликация',cls:'sD',fonts:'Шрифты: Unbounded (заголовки) · Rubik (текст)',
+    sw:['#ffeed3','#e4543a','#f29a2e','#f6c945','#2a9d8f','#f3a59a','#6b2e4f'],
+    info:{what:'Аппликация: слои вырезанной бумаги с тенями, яркие тёплые цвета; из слоёв собирается мечеть.',
+      who:'5–9 лет; ощущение «сделано руками», как книжка-игрушка; хорошо смотрится и на планшете.',
+      risk:'Тени и слои требуют строгой системы, иначе выглядит грязно; яркость может утомлять; сложно держать иконки в одном стиле.'},
+    base:3,progTitle:'Твоя мечеть',progCap:function(n){return n+' из 6 слоёв · слой за занятие';},
+    progShort:function(n){return n+' из 6 слоёв';},okLine:'У мечети новый слой.',reward:'У мечети появился купол',
+    progress:dProg,icon:dIcon,bigIcon:dBig,decor:dDecor,mark:null}
+};
+var KEYS=['A','B','C','D'];
+var ST={};KEYS.forEach(function(k){ST[k]={scr:'home',done:false,tried:[],solved:false,just:false};});
+var curStyle='A',soundOn=false;
+var VKEY='pik-chetyre-stilya-v1',votes={};
+try{votes=JSON.parse(localStorage.getItem(VKEY)||'{}')||{};}catch(e){votes={};}
+
+/* ================= экраны ================= */
+function homeHTML(k){
+  var S=STY[k],n=S.base+(ST[k].done?1:0);
+  return sbar()+
+    '<header class="hello"><div class="t"><p class="eyebrow">Ассаляму алейкум!</p><h2 class="h">Готов к занятию?</h2></div>'+spk('Ассаляму алейкум! Готов к занятию? Нажми «Занятие дня».')+'</header>'+
+    '<section class="prog">'+S.progress(n,0)+'<div class="pc"><b>'+S.progTitle+'</b><span>'+(S.progShort?S.progShort(n):S.progCap(n))+'</span></div></section>'+
+    '<button class="big" data-go="quiz"><span class="bi">'+S.bigIcon()+'</span><span class="bt"><b>Занятие дня</b><small>1 вопрос · можно слушать</small></span><span class="arr">'+ARR+'</span></button>'+
+    '<p class="tl-h">Темы</p><div class="tiles">'+SECTIONS.map(function(s,i){return '<button class="tile t'+i+'" data-tile="'+i+'"><span class="ti">'+S.icon(i)+'</span><span class="tl">'+esc(s)+'</span></button>';}).join('')+'</div>';
+}
+function quizHTML(k){
+  var S=STY[k],st=ST[k];
+  var opts=OPTS.map(function(o,i){
+    var cls=(st.solved&&o.ok)?' ok':(st.tried.indexOf(i)>=0?' tried':'');
+    return '<div class="orow"><button class="opt'+cls+'" data-opt="'+i+'"'+(st.solved?' aria-disabled="true"':'')+'><span class="mk">'+(S.mark?S.mark():'')+'<em>'+((st.solved&&o.ok)?CHECK:LET[i])+'</em></span><span class="ot">'+esc(o.t)+'</span></button>'+spk(LET[i]+'. '+o.t,'sm')+'</div>';
+  }).join('');
+  var fb;
+  if(st.solved){
+    var burst='<span class="burst" aria-hidden="true">';for(var i=0;i<10;i++)burst+='<i style="--a:'+(i*36)+'deg;--d:'+(i%3)+'"></i>';burst+='</span>';
+    fb='<div class="fb ok'+(st.just?' just':'')+'" role="status">'+burst+'<div class="fb-h"><div><b>Верно! Молодец!</b><small>'+S.okLine+'</small></div>'+spk('Верно! Молодец! Ответ: '+Q.a)+'</div><p class="ans"><span>Ответ</span>'+esc(Q.a)+'</p><button class="next" data-go="result">Дальше '+ARR.replace('<svg','<svg width="22" height="22"')+'</button></div>';
+  }else if(st.tried.length){
+    fb='<div class="fb no" role="status"><div class="fb-h"><div><b>Не совсем так</b><small>Подумай ещё и выбери другой ответ.</small></div>'+spk('Не совсем так. Подумай ещё и выбери другой ответ.')+'</div></div>';
+  }else{
+    fb='<div class="fb hint"><p>Выбери один ответ. Нажми <span class="inl">'+SPK+'</span>, чтобы послушать.</p></div>';
+  }
+  return sbar()+
+    '<div class="qtop"><button class="back" data-go="home" aria-label="Назад, на главный">'+BACK+'</button><div class="qbar" role="progressbar" aria-valuemin="0" aria-valuemax="1" aria-valuenow="'+(st.solved?1:0)+'" aria-label="Прогресс занятия"><i style="width:'+(st.solved?100:10)+'%"></i></div><span class="qn">1/1</span></div>'+
+    '<div class="qcard"><div class="qt"><p class="eyebrow">Выбери ответ</p><h2 class="q">'+esc(Q.q)+'</h2></div>'+spk(Q.q)+'</div>'+
+    '<div class="opts">'+opts+'</div>'+fb;
+}
+function resultHTML(k){
+  var S=STY[k],n=S.base+1;
+  return sbar()+'<div class="res">'+
+    '<p class="eyebrow">Занятие дня</p>'+
+    '<div class="res-hrow"><h2 class="res-t">Занятие пройдено!</h2>'+spk('Занятие пройдено! '+S.reward+'.')+'</div>'+
+    '<div class="res-art">'+S.progress(n,n)+'</div>'+
+    '<p class="res-rw">'+S.reward+'</p><p class="res-cap">'+S.progCap(n)+'</p>'+
+    '<div class="learned"><span class="lb">Сегодня ты узнал</span><p class="lq">'+esc(Q.q)+'</p><p class="la">'+esc(Q.a)+'</p>'+spk(Q.q+' '+Q.a)+'</div>'+
+    '<div class="res-btns"><button class="next" data-go="home">На главный</button><button class="sec" data-act="again">Ещё раз</button></div>'+
+    '</div>';
+}
+function render(k){
+  var host=document.getElementById('host-'+k);if(!host)return;
+  var st=ST[k],body=st.scr==='quiz'?quizHTML(k):(st.scr==='result'?resultHTML(k):homeHTML(k));
+  host.innerHTML='<div class="decor">'+STY[k].decor()+'</div><div class="scr" data-scr="'+st.scr+'">'+body+'</div><div class="toast" aria-live="polite"></div>';
+  st.just=false;
+}
+function syncSeg(){
+  var s=ST.A.scr,same=KEYS.every(function(k){return ST[k].scr===s;});
+  document.querySelectorAll('#segScr button').forEach(function(b){if(same&&b.dataset.scr===s)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
+  document.querySelectorAll('#segSty button').forEach(function(b){if(b.dataset.sty===curStyle)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
+}
+function go(k,scr){
+  try{speechSynthesis.cancel();}catch(e){}
+  var st=ST[k];
+  if(scr==='quiz'){st.tried=[];st.solved=false;}
+  st.scr=scr;render(k);syncSeg();
+}
+
+/* ================= голос и звук ================= */
+var voice=null,speakingBtn=null;
+function pickVoice(){try{var vs=speechSynthesis.getVoices()||[];voice=vs.filter(function(v){return /^ru([-_]|$)/i.test(v.lang);})[0]||null;}catch(e){voice=null;}}
+try{if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}}catch(e){}
+function speak(text,btn){
+  try{
+    if(!('speechSynthesis' in window))return;
+    var vs=speechSynthesis.getVoices();
+    if(vs&&vs.length&&!voice)pickVoice();
+    if(vs&&vs.length===0)return;
+    speechSynthesis.cancel();
+    if(speakingBtn)speakingBtn.classList.remove('on');
+    var u=new SpeechSynthesisUtterance(String(text).replace(/[\/]/g,' '));
+    u.lang='ru-RU';if(voice)u.voice=voice;u.rate=.92;
+    if(btn){btn.classList.add('on');speakingBtn=btn;}
+    u.onend=u.onerror=function(){if(btn)btn.classList.remove('on');};
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+var actx=null;
+function tone(f,dur,vol){
+  if(!soundOn)return;
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    var t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();
+    o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.82,t+dur);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.04,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+dur+.05);
+  }catch(e){}
+}
+
+/* ================= витрина ================= */
+function buildGrid(){
+  document.getElementById('grid').innerHTML=KEYS.map(function(k){
+    var S=STY[k];
+    return '<section class="card'+(k===curStyle?' cur':'')+'" data-k="'+k+'" aria-label="Стиль '+S.L+' — '+esc(S.name)+'">'+
+      '<div class="card-h"><span class="lt">'+S.L+'</span><h2>'+esc(S.name)+'</h2></div>'+
+      '<div class="phone"><div class="vp"><div class="app '+S.cls+'" id="host-'+k+'"></div></div></div>'+
+      '<div class="meta"><div class="sw" aria-hidden="true">'+S.sw.map(function(c){return '<i style="background:'+c+'"></i>';}).join('')+'</div>'+
+      '<p class="fonts">'+S.fonts+'</p>'+
+      '<dl class="info"><div><dt>Что это</dt><dd>'+S.info.what+'</dd></div><div><dt>Кому подходит</dt><dd>'+S.info.who+'</dd></div><div><dt>Риски</dt><dd>'+S.info.risk+'</dd></div></dl>'+
+      '<div class="vote" role="group" aria-label="Оценка стиля '+S.L+'">'+[['like','Нравится'],['maybe','Может быть'],['no','Не надо']].map(function(v){return '<button data-vote="'+v[0]+'" data-k="'+k+'" aria-pressed="'+(votes[k]===v[0])+'">'+v[1]+'</button>';}).join('')+'</div>'+
+      '</div></section>';
+  }).join('');
+  KEYS.forEach(render);
+  var fit=function(vp){var w=vp.clientWidth;if(w>0)vp.style.setProperty('--k',(w/360).toFixed(4));};
+  var vps=document.querySelectorAll('.vp');
+  if('ResizeObserver' in window){var ro=new ResizeObserver(function(es){es.forEach(function(e){fit(e.target);});});vps.forEach(function(v){ro.observe(v);});}
+  var all=function(){vps.forEach(fit);};all();window.addEventListener('resize',all);
+}
+function toast(k,msg){
+  var t=document.querySelector('#host-'+k+' .toast');if(!t)return;
+  t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show');},2200);
+}
+var VL={like:'Нравится',maybe:'Может быть',no:'Не надо'};
+function choiceText(){
+  return 'Четыре стиля — мой выбор:\n'+KEYS.map(function(k){return STY[k].L+' «'+STY[k].name+'» — '+(votes[k]?VL[votes[k]]:'не выбрано');}).join('\n');
+}
+
+document.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  var host=b.closest('.app'),k=host?host.id.replace('host-',''):null;
+  if(b.dataset.say!=null){speak(b.dataset.say,b);return;}
+  if(k&&b.dataset.go){tone(b.dataset.go==='quiz'?660:520,.18,.03);go(k,b.dataset.go);return;}
+  if(k&&b.dataset.act==='again'){ST[k].done=true;go(k,'quiz');return;}
+  if(k&&b.dataset.tile!=null){toast(k,'Тема «'+SECTIONS[+b.dataset.tile]+'» откроется позже. Сейчас работает «Занятие дня».');return;}
+  if(k&&b.dataset.opt!=null){
+    var st=ST[k],i=+b.dataset.opt;if(st.solved)return;
+    try{speechSynthesis.cancel();}catch(err){}
+    if(OPTS[i].ok){st.solved=true;st.done=true;st.just=true;tone(1180,.4,.04);}
+    else{if(st.tried.indexOf(i)<0)st.tried.push(i);tone(330,.25,.025);}
+    var sc=host.querySelector('.scr'),top=sc?sc.scrollTop:0;
+    render(k);
+    var sc2=host.querySelector('.scr');if(sc2){sc2.scrollTop=top;if(st.solved){var f=sc2.querySelector('.fb');if(f&&f.scrollIntoView)setTimeout(function(){try{f.scrollIntoView({block:'nearest',behavior:'smooth'});}catch(er){}},60);}}
+    return;
+  }
+  if(b.dataset.scr){var s=b.dataset.scr;KEYS.forEach(function(kk){go(kk,s);});return;}
+  if(b.dataset.sty){curStyle=b.dataset.sty;document.querySelectorAll('.card').forEach(function(c){c.classList.toggle('cur',c.dataset.k===curStyle);});syncSeg();return;}
+  if(b.dataset.vote){
+    var kk=b.dataset.k,v=b.dataset.vote;votes[kk]=(votes[kk]===v)?undefined:v;if(!votes[kk])delete votes[kk];
+    try{localStorage.setItem(VKEY,JSON.stringify(votes));}catch(err){}
+    b.parentNode.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(votes[kk]===x.dataset.vote));});
+    return;
+  }
+});
+
+document.getElementById('soundBtn').addEventListener('click',function(){
+  soundOn=!soundOn;this.setAttribute('aria-pressed',String(soundOn));this.textContent='Звук: '+(soundOn?'вкл':'выкл');tone(880,.2,.03);
+});
+var about=document.getElementById('about');
+document.getElementById('aboutBtn').addEventListener('click',function(){about.hidden=false;document.getElementById('aboutClose').focus();});
+document.getElementById('aboutClose').addEventListener('click',function(){about.hidden=true;document.getElementById('aboutBtn').focus();});
+about.addEventListener('click',function(e){if(e.target===about){about.hidden=true;}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!about.hidden){about.hidden=true;document.getElementById('aboutBtn').focus();}});
+
+document.getElementById('copyBtn').addEventListener('click',function(){
+  var txt=choiceText(),msg=document.getElementById('copyMsg'),ta=document.getElementById('copyTa');
+  var fallback=function(){
+    ta.hidden=false;ta.value=txt;ta.focus();ta.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){ok=false;}
+    msg.textContent=ok?'Скопировано. Текст ниже — на всякий случай.':'Не получилось скопировать автоматически — выделите текст ниже и скопируйте.';
+  };
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){msg.textContent='Скопировано: '+KEYS.map(function(k){return STY[k].L+' — '+(votes[k]?VL[votes[k]]:'не выбрано');}).join(', ');ta.hidden=true;},fallback);
+    }else fallback();
+  }catch(e){fallback();}
+});
+
+/* ---------- начальное состояние, в т.ч. из адреса: #scr=quiz&st=C&ans=ok ---------- */
+var P={};try{location.hash.replace(/^#/,'').split('&').forEach(function(kv){var p=kv.split('=');if(p[0])P[p[0]]=decodeURIComponent(p[1]||'');});}catch(e){}
+if(P.st&&STY[P.st])curStyle=P.st;
+buildGrid();
+if(P.scr==='quiz'||P.scr==='result'||P.scr==='home'){KEYS.forEach(function(k){
+  ST[k].scr=P.scr;
+  if(P.scr==='quiz'&&P.ans==='ok'){ST[k].solved=true;ST[k].done=true;ST[k].just=true;}
+  if(P.scr==='quiz'&&P.ans==='no'){ST[k].tried=[0];}
+  render(k);
+});}
+syncSeg();
+})();
+</script>
+</body></html>

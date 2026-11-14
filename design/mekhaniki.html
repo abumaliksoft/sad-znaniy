@@ -1,0 +1,952 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><style>*,*::before,*::after{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Площадка механик</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{
+  --page:#E6DEC6;--bg:#F5EFE0;--card:#FFFFFF;--ink:#22362A;--muted:#5E7266;
+  --green:#3C7A4E;--green2:#2A5C39;--leaf:#78B465;--mint:#E2F0DA;--sand:#E9D9B4;--sand2:#F7EEDA;
+  --sky:#DCECEC;--ok:#2E874A;--okbg:#E0F2E2;--try:#A8652E;--trybg:#FBEADB;--line:#DCCFAF;--focus:#1D6BB0;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font-family:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:17px;line-height:1.4;overflow-x:hidden}
+button,a{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:14px}
+.app{position:relative;max-width:440px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--bg);overflow:clip}
+@media (min-width:600px){body{padding:24px 0}.app{min-height:calc(100dvh - 48px);border-radius:34px;box-shadow:0 0 0 10px #2E3B32,0 24px 60px rgba(40,50,30,.35)}}
+.pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.proto{position:absolute;top:3px;right:10px;z-index:30;font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--muted);background:rgba(255,255,255,.75);border:1px solid var(--line);padding:1px 8px;border-radius:99px;pointer-events:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- list ---------- */
+.hero{position:relative;padding-top:30px;padding-bottom:6px}
+.hero svg.band{position:absolute;left:0;right:0;top:0;width:100%;height:150px;z-index:0}
+.hero .in{position:relative;z-index:1;display:flex;align-items:flex-start;gap:10px}
+.hero h1{margin:6px 0 2px;font-size:28px;font-weight:900;line-height:1.1;color:var(--green2)}
+.hero p{margin:0;color:var(--muted);font-weight:600;font-size:15px}
+.hero .grow{flex:1}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:56px 0 12px;position:relative;z-index:1}
+.chip{min-height:48px;display:inline-flex;align-items:center;gap:8px;padding:0 16px;border-radius:24px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:15px}
+.chip svg{width:20px;height:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:28px}
+.mcard{display:flex;flex-direction:column;gap:6px;min-height:150px;padding:14px;border-radius:22px;background:var(--card);border:2px solid #EFE6CF;text-decoration:none;box-shadow:0 3px 0 #E3D6B5;transition:transform .15s}
+.mcard:active{transform:translateY(2px);box-shadow:0 1px 0 #E3D6B5}
+.mcard .ic{width:52px;height:52px;border-radius:16px;background:var(--mint);display:grid;place-items:center}
+.mcard .ic svg{width:34px;height:34px}
+.mcard b{font-size:17px;font-weight:900;line-height:1.15}
+.mcard span{font-size:14px;color:var(--muted);font-weight:600;line-height:1.25}
+.mcard i{margin-top:auto;font-style:normal;font-size:13px;font-weight:800;color:var(--green)}
+
+/* ---------- plant in header ---------- */
+.plant{display:flex;align-items:center;gap:2px;min-width:64px;justify-content:flex-end}
+.plant svg{width:40px;height:48px;overflow:visible}
+.plant b{font-size:18px;font-weight:900;color:var(--green2);min-width:20px;text-align:right}
+.lf{transform-box:fill-box;transform-origin:center bottom}
+.lf.new{animation:grow .7s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes grow{from{transform:scale(0)}to{transform:scale(1)}}
+
+/* ---------- game shell ---------- */
+.top{position:sticky;top:0;z-index:20;background:rgba(245,239,224,.96);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid #EADFC4;padding-top:24px}
+.bar{display:flex;align-items:center;gap:8px}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:48px;padding:0 14px 0 8px;border-radius:24px;background:var(--card);border:2px solid var(--line);text-decoration:none;font-weight:800;font-size:15px;white-space:nowrap}
+.back svg{width:22px;height:22px}
+.ttl{flex:1;min-width:0}
+.ttl h1{margin:0;font-size:17px;font-weight:900;line-height:1.1}
+.ttl div{font-size:13px;color:var(--muted);font-weight:700}
+.dots{display:flex;gap:6px;padding-top:8px;padding-bottom:6px}
+.dots span{flex:1;height:8px;border-radius:8px;background:#E6DABD}
+.dots span.d{background:var(--leaf)}
+.dots span.c{background:var(--green)}
+.fb{min-height:30px;padding-bottom:8px;font-weight:800;font-size:16px;display:flex;align-items:center;gap:6px}
+.fb.good{color:var(--ok)}
+.fb.try{color:var(--try)}
+.fb.show{color:var(--green2)}
+.fb.good::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;flex:none}
+.stage{padding-top:14px;padding-bottom:16px;min-height:52vh}
+.nextbar{position:sticky;bottom:0;z-index:15;padding-bottom:max(12px,env(safe-area-inset-bottom,0px));padding-top:8px;background:linear-gradient(rgba(245,239,224,0),var(--bg) 35%)}
+.nextbar:empty{padding:0}
+.src{padding-top:10px;padding-bottom:22px;font-size:12px;color:var(--muted);line-height:1.45;word-break:break-word;border-top:1px dashed var(--line)}
+.src b{font-weight:800}
+
+/* ---------- common blocks ---------- */
+.btn{width:100%;min-height:56px;border:0;border-radius:28px;background:var(--green);color:#fff;font-weight:900;font-size:18px;box-shadow:0 4px 0 var(--green2)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--green2)}
+.btn.sec{background:var(--card);color:var(--green2);border:2px solid var(--line);box-shadow:0 3px 0 #E3D6B5}
+.card{background:var(--card);border-radius:22px;padding:14px 14px 14px 16px;border:2px solid #EFE6CF;display:flex;gap:10px;align-items:flex-start}
+.card .tx{flex:1;min-width:0}
+.card small{display:block;font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin-bottom:2px}
+.card p{margin:0;font-size:19px;font-weight:800;line-height:1.3}
+.card.ans{background:var(--sand2)}
+.card.ans p{font-weight:700}
+.hint{font-size:14px;color:var(--muted);font-weight:700;margin:12px 2px 8px}
+.note{font-size:13px;color:#7A5A2E;background:#FFF6E4;border:1px dashed #E2C58E;border-radius:14px;padding:8px 12px;font-weight:700;margin:10px 0}
+.spk{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:#fff;display:grid;place-items:center;padding:0}
+.spk svg{width:24px;height:24px}
+.spk:active{background:var(--mint)}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.orow{display:flex;gap:8px;align-items:center}
+.opt{flex:1;min-height:56px;text-align:left;padding:12px 16px;border-radius:20px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:17px;line-height:1.3;box-shadow:0 3px 0 #E8DCBE;transition:background .2s,border-color .2s,opacity .2s}
+.opt small{display:block;font-size:12px;font-weight:900;color:var(--green);text-transform:uppercase;letter-spacing:.05em}
+.opt.ok,.tile.ok,.slot.ok{background:var(--okbg);border-color:var(--ok);box-shadow:0 3px 0 #BFE0C5}
+.opt.ok::after{content:"";display:inline-block;vertical-align:-3px;margin-left:8px;width:20px;height:20px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/15px no-repeat}
+.opt.no{opacity:.55;border-style:dashed;box-shadow:none}
+.opts.done .opt:not(.ok){opacity:.5}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.tf .opt{text-align:center;font-size:19px;min-height:64px}
+.shake{animation:shake .45s}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.pop{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.04)}}
+
+/* ---------- order ---------- */
+.seq{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.slot{display:flex;align-items:center;gap:8px;min-height:52px;border-radius:18px;border:2px dashed var(--line);background:rgba(255,255,255,.45);padding:4px 4px 4px 6px}
+.slot .n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font-weight:900;font-size:15px}
+.slot .t{flex:1;font-weight:800;font-size:16px;line-height:1.25;color:var(--muted)}
+.slot.ok{border-style:solid}
+.slot.ok .n{background:var(--ok);color:#fff}
+.slot.ok .t{color:var(--ink)}
+.slot.next{border-color:var(--green)}
+.bank{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.tile{display:flex;align-items:center;gap:6px;border-radius:18px;border:2px solid var(--line);background:var(--card);box-shadow:0 3px 0 #E8DCBE;padding:3px}
+.tile .tt{flex:1;min-height:48px;border:0;background:transparent;text-align:left;padding:8px 10px;font-weight:800;font-size:16px;line-height:1.25;border-radius:14px}
+.tile.sel{border-color:var(--green);background:var(--mint)}
+.tile.hint,.hintglow{animation:glow 1.2s ease-in-out infinite;border-color:var(--leaf)}
+@keyframes glow{50%{box-shadow:0 0 0 6px rgba(120,180,101,.35)}}
+.mini{flex:none;width:48px;height:48px;border-radius:14px;border:0;background:var(--sand2);display:grid;place-items:center;padding:0}
+.mini svg{width:22px;height:22px}
+
+/* ---------- memory ---------- */
+.mem{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.mc{position:relative;min-height:132px;border:0;padding:0;background:none;perspective:900px}
+.mc .in{position:absolute;inset:0;transition:transform .45s;transform-style:preserve-3d}
+.mc.open .in{transform:rotateY(180deg)}
+.mc .f{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;padding:10px 12px;text-align:left}
+.mc .fr{background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M20 4l4 12 12 4-12 4-4 12-4-12-12-4 12-4z' fill='%2378B465' opacity='.55'/%3E%3C/svg%3E");border:3px solid var(--green2);align-items:center}
+.mc .fr span{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.2)}
+.mc .bk{transform:rotateY(180deg);background:var(--card);border:2px solid var(--line);font-weight:800;font-size:14px;line-height:1.25}
+.mc .bk small{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:var(--green);margin-bottom:3px}
+.mc .bk.a{background:var(--sand2)}
+.mc.ok .bk{border-color:var(--ok);background:var(--okbg)}
+.mc.peek .bk{border-color:var(--leaf);box-shadow:0 0 0 4px rgba(120,180,101,.35)}
+.tool{display:flex;gap:8px;align-items:center;margin-top:10px}
+.tool .hint{margin:0;flex:1}
+
+/* ---------- phrase ---------- */
+.built{min-height:76px;margin-top:14px;padding:10px;border-radius:20px;border:2px dashed var(--line);background:rgba(255,255,255,.55);display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.built.ok{border-style:solid;border-color:var(--ok);background:var(--okbg)}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.w{min-height:48px;padding:0 14px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:17px;box-shadow:0 3px 0 #E8DCBE}
+.built .w{background:var(--mint);border-color:#B9D8AE}
+.gapline{font-size:19px;font-weight:800;line-height:1.5}
+.gapline .blank{display:inline-block;min-width:90px;border-bottom:3px solid var(--green);text-align:center;color:var(--ok)}
+
+/* ---------- connect ---------- */
+.connect{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px 30px;margin-top:12px}
+.connect .col{display:flex;flex-direction:column;gap:10px;justify-content:space-around}
+.connect svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+.cc{min-height:56px;padding:8px 10px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:13.5px;line-height:1.25;text-align:left;box-shadow:0 3px 0 #E8DCBE}
+.cc.lq{touch-action:none}
+.cc.ra{background:var(--sand2)}
+.cc.sel{border-color:var(--green);background:var(--mint)}
+.cc.ok{border-color:var(--ok);background:var(--okbg);box-shadow:none}
+.ln{stroke-width:4;stroke-linecap:round;fill:none}
+.ln.ok{stroke:var(--ok)}
+.ln.rev{stroke:var(--leaf);stroke-dasharray:8 7}
+.ln.tmp{stroke:var(--green);stroke-dasharray:3 7;opacity:.8}
+.ln.bad{stroke:var(--try);opacity:.7}
+.dotc{fill:var(--ok)}
+
+/* ---------- buckets ---------- */
+.buckets{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.bucket{min-height:118px;border-radius:22px;border:3px solid #CFE3C6;background:linear-gradient(#F2F8EE,#E2F0DA);padding:10px;text-align:left;display:flex;flex-direction:column;gap:6px}
+.bucket.b2{border-color:#E7D3A7;background:linear-gradient(#FCF6E9,#F3E5C4)}
+.bucket b{font-size:15px;font-weight:900;line-height:1.2}
+.bucket ul{margin:0;padding:0 0 0 16px;font-size:13px;font-weight:700;color:var(--ink)}
+.bucket.armed{box-shadow:0 0 0 4px rgba(60,122,78,.3)}
+
+/* ---------- words grid ---------- */
+.wl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.wl span{padding:6px 12px;border-radius:14px;background:var(--card);border:2px solid var(--line);font-weight:900;letter-spacing:.05em;font-size:15px}
+.wl span.f{background:var(--okbg);border-color:var(--ok);text-decoration:line-through;color:var(--ok)}
+.lg{display:grid;gap:4px;margin-top:14px;touch-action:none;user-select:none;-webkit-user-select:none}
+.lg button{aspect-ratio:1;min-height:44px;border-radius:12px;border:2px solid #EADFC4;background:var(--card);font-weight:900;font-size:21px;padding:0;color:var(--ink)}
+.lg button.on{background:#CFE6C4;border-color:var(--green)}
+.lg button.anchor{background:var(--green);color:#fff}
+.lg button.f0{background:#CDE8C9;border-color:#9CCB94}
+.lg button.f1{background:#F2E1B6;border-color:#DCC07E}
+.lg button.f2{background:#CFE5E6;border-color:#93C2C4}
+.lg button.hintglow{border-color:var(--leaf)}
+
+/* ---------- path ---------- */
+.path{background:linear-gradient(#DCECEC,#EAF2E2 55%,#E3EED8);border-radius:24px;border:2px solid #D8E6CF;overflow:hidden}
+.path svg{display:block;width:100%;height:auto}
+.mk{transition:transform .9s ease-in-out}
+
+/* ---------- flash ---------- */
+.flip{display:block;width:100%;min-height:230px;border:0;padding:0;background:none;perspective:1100px;margin-top:12px}
+.flip .in{display:block;position:relative;min-height:230px;transition:transform .5s;transform-style:preserve-3d}
+.flip.open .in{transform:rotateY(180deg)}
+.flip .f{position:absolute;inset:0;border-radius:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:18px;display:flex;flex-direction:column;justify-content:center;text-align:left;border:2px solid #EFE6CF;background:var(--card);box-shadow:0 4px 0 #E3D6B5}
+.flip .bk{transform:rotateY(180deg);background:var(--sand2)}
+.flip small{font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin-bottom:6px}
+.flip p{margin:0;font-size:19px;font-weight:800;line-height:1.3}
+.flip .bk p{font-size:17px;font-weight:700;white-space:pre-line}
+.flip em{font-style:normal;font-size:13px;color:var(--muted);font-weight:700;margin-top:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.shelf{display:flex;gap:4px;align-items:center;font-size:13px;font-weight:800;color:var(--muted)}
+.shelf i{width:18px;height:8px;border-radius:4px;background:#E6DABD}
+.shelf i.on{background:var(--leaf)}
+
+/* ---------- finish + sheet ---------- */
+.fin{text-align:center;padding-top:24px}
+.fin svg{width:150px;height:150px}
+.fin h2{font-size:26px;font-weight:900;margin:8px 0 4px;color:var(--green2)}
+.fin p{margin:0 0 20px;color:var(--muted);font-weight:700}
+.fin .btn{margin-top:10px}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(34,54,42,.45);display:flex;align-items:flex-end;justify-content:center}
+.ov[hidden]{display:none}
+.sheet{width:100%;max-width:440px;max-height:85vh;overflow:auto;background:var(--bg);border-radius:26px 26px 0 0;padding-top:18px;padding-bottom:max(18px,env(safe-area-inset-bottom,0px));animation:up .3s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet h2{margin:0 0 10px;font-size:20px;font-weight:900;color:var(--green2)}
+.sheet p{margin:0 0 10px;font-size:16px;font-weight:600}
+.sheet .row{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.sheet .row p{flex:1;font-size:18px;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+</style>
+
+<div class="app" id="app">
+  <span class="proto">прототип</span>
+  <main id="view"></main>
+</div>
+<div class="ov" id="ov" hidden><div class="sheet pad" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"></div></div>
+
+<script>
+const D = {"qa":{"islam_kids-qa-001":{"s":"1. Кто наш Господь?","q":"Кто твой Господь?","a":"Мой Господь — Аллах, Свят Он и Возвышен.","as":"Мой Господь — Аллах, Свят Он и Возвышен."},"islam_kids-qa-002":{"s":"1. Кто наш Господь?","q":"Где Аллах?","a":"Аллах над небесами.","as":"Аллах над небесами."},"islam_kids-qa-006":{"s":"1. Кто наш Господь?","q":"Какая самая великая обязанность на нас?","a":"Это единобожие, то есть уединение Аллаха, Свят Он и Возвышен, в том, что присуще только Ему.","as":"Это единобожие, то есть уединение Аллаха, Свят Он и Возвышен, в том, что присуще только Ему."},"islam_kids-qa-010":{"s":"1. Кто наш Господь?","q":"Какой грех самый великий?","a":"Придавание Аллаху, Свят Он и Возвышен, сотоварищей (многобожие /ширк/).","as":"Придавание Аллаху, Свят Он и Возвышен, сотоварищей (многобожие /ширк/)."},"islam_kids-qa-011":{"s":"1. Кто наш Господь?","q":"Что такое многобожие /ширк/?","a":"Это поклонение кому или чему-либо помимо Аллаха, Свят Он и Возвышен, или наряду с Ним.","as":"Это поклонение кому или чему-либо помимо Аллаха, Свят Он и Возвышен, или наряду с Ним."},"islam_kids-qa-016":{"s":"2. Кто наш Пророк?","q":"Кто твой Пророк, да благословит его Аллах и приветствует?","a":"Посланник Аллаха Мухаммад, да благословит его Аллах и приветствует.","as":"Посланник Аллаха Мухаммад, да благословит его Аллах и приветствует."},"islam_kids-qa-018":{"s":"2. Кто наш Пророк?","q":"Как зовут нашего Пророка, да благословит его Аллах и приветствует, его отца и его деда?","a":"Его зовут Мухаммад ибн Абдуллах ибн Абдуль-Мутталиб, да благословит его Аллах и приветствует.","as":"Его зовут Мухаммад ибн Абдуллах ибн Абдуль-Мутталиб, да благословит его Аллах и приветствует."},"islam_kids-qa-020":{"s":"2. Кто наш Пророк?","q":"Когда и в каком городе родился Пророк (да благословит его Аллах и приветствует)?","a":"Пророк, да благословит его Аллах и приветствует, родился в год Слона в Мекке.","as":"Пророк, да благословит его Аллах и приветствует, родился в год Слона в Мекке."},"islam_kids-qa-021":{"s":"2. Кто наш Пророк?","q":"Сколько лет было Пророку, да благословит и приветствует его Аллах, когда Всевышний Аллах послал его пророком?","a":"Пророку, да благословит его Аллах и приветствует, было сорок лет.","as":"Пророку, да благословит его Аллах и приветствует, было сорок лет."},"islam_kids-qa-022":{"s":"2. Кто наш Пророк?","q":"Сколько лет прожил Посланник Аллаха, да благословит и приветствует его Аллах, в Мекке после начала пророчества и до переселения В Медину?","a":"Тринадцать лет.","as":"Тринадцать лет."},"islam_kids-qa-023":{"s":"2. Кто наш Пророк?","q":"В какой город совершил переселение Пророк, да благословит его Аллах и приветствует?","a":"В Пророческую Медину.","as":"В Пророческую Медину."},"islam_kids-qa-024":{"s":"2. Кто наш Пророк?","q":"Сколько лет прожил Пророк, да благословит его Аллах и приветствует, в Медине после переселения?","a":"Десять лет.","as":"Десять лет."},"islam_kids-qa-025":{"s":"2. Кто наш Пророк?","q":"Кого мусульмане называют матерями правоверных?","a":"Жен Пророка Мухаммада, да благословит его Аллах и приветствует.","as":"Жен Пророка Мухаммада, да благословит его Аллах и приветствует."},"islam_kids-qa-028":{"s":"3. Какова наша религия?","q":"Какая у тебя религия?","a":"Моя религия – Ислам.","as":"Моя религия – Ислам."},"islam_kids-qa-031":{"s":"3. Какова наша религия?","q":"Что является опорой Ислама?","a":"Молитва.","as":"Молитва."},"islam_kids-qa-039":{"s":"4. Молитва","q":"Чтение какой суры в молитве является обязательным?","a":"Чтение суры «аль-Фатиха».\n\nبِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ (١)\nالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ (٢)\nالرَّحْمَنِ الرَّحِيمِ (٣)\nمَالِكِ يَوْمِ الدِّينِ (٤)\nإِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ (٥)\nاهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ (٦)\nصِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلا الضَّالِّينَ (٧)\n\nС именем Аллаха Милостивого, Милосердного\nХвала Аллаху, Господу миров,\nМилостивому, Милосердному,\nВластелину Дня воздаяния!\nТебе одному мы поклоняемся и Тебя одного молим о помощи.\nВеди нас прямым путем,\nпутем тех, кого Ты облагодетельствовал, не тех, на кого пал гнев, и не заблудших. Сура «аль-Фатиха», аят 1-7.","as":"Чтение суры «аль-Фатиха»."},"islam_kids-qa-054":{"s":"6. Иман и Ихсан","q":"Назови имена трех самых высших ангелов:","a":"Джибриль, Микаиль, Исрафиль, мир им.","as":"Джибриль, Микаиль, Исрафиль, мир им."},"islam_kids-qa-058":{"s":"6. Иман и Ихсан","q":"Когда настанет Судный час, и каков довод на это?","a":"Знание об этом принадлежит только Всевышнему Аллаху, и никто, кроме Него, не ведает об этом. Доказательством этому служат слова Всевышнего:\n\n«Воистину, только Аллах обладает знанием о Часе…» Сура «Лукман», аят 34.","as":"Знание об этом принадлежит только Всевышнему Аллаху, и никто, кроме Него, не ведает об этом."},"islam_kids-qa-059":{"s":"6. Иман и Ихсан","q":"Что называется Обителью Щедрот и сколько в ней ворот?","a":"Обитель Щедрот — это Рай (аль-Джанна), и у нее восемь врат.","as":"Обитель Щедрот — это Рай (аль-Джанна), и у нее восемь врат."},"islam_kids-qa-060":{"s":"6. Иман и Ихсан","q":"Какая самая великая милость в Раю?","a":"Лицезрение Всевышнего Аллаха.","as":"Лицезрение Всевышнего Аллаха."},"islam_kids-qa-061":{"s":"6. Иман и Ихсан","q":"Обладатели каких нравственных качеств будут большинством обитателей Рая?","a":"Обладатели богобоязненности и благонравия.","as":"Обладатели богобоязненности и благонравия."},"islam_kids-qa-062":{"s":"6. Иман и Ихсан","q":"Что называется Обителью Мук и Унижений и сколько у нее ворот?","a":"Это – Ад. Ворот у него – семь.","as":"Это – Ад."},"islam_kids-qa-064":{"s":"7. Благочестие к людям","q":"Кто из людей более других достоин проявления к ним благочестия и почтения с твоей стороны?","a":"Это – родители.","as":"Это – родители."},"islam_kids-qa-068":{"s":"8. Священный Коран","q":"Как называется твоя Великая Книга, и сколько в ней джузов?","a":"Это Священный Коран, и в ней 30 джузов.","as":"Это Священный Коран, и в ней 30 джузов."},"islam_kids-qa-074":{"s":"8. Священный Коран","q":"Какая самая длинная сура в Коране?","a":"Это сура «аль-Бакъара».","as":"Это сура «аль-Бакъара»."},"islam_kids-qa-080":{"s":"9. Шайтан и лицемеры","q":"Кто твой самый первый враг?","a":"Проклятый Шайтан.","as":"Проклятый Шайтан."},"islam_kids-qa-082":{"s":"9. Шайтан и лицемеры","q":"Какая самая опасная болезнь сердца?","a":"Это лицемерие (ан-нифакъ).","as":"Это лицемерие (ан-нифакъ)."},"islam_kids-qa-083":{"s":"9. Шайтан и лицемеры","q":"Какие из групповых обязательных молитв являются самыми тяжелыми для лицемеров (мунафиков)?","a":"Рассветная и ночная молитвы.","as":"Рассветная и ночная молитвы."},"islam_kids-qa-085":{"s":"10. Наш язык","q":"Что в человеке является самым опасным для него самого и для других?","a":"Это язык.","as":"Это язык."},"islam_kids-qa-094":{"s":"11. Поминания Аллаха","q":"Какой рукой обязан есть и пить мусульманин?","a":"Мусульманин ест и пьет правой рукой.","as":"Мусульманин ест и пьет правой рукой."},"islam_kids-qa-097":{"s":"11. Поминания Аллаха","q":"Что нужно сказать тому, кто чихнул и восхвалил Аллаха?","a":"Нужно сказать ему: «Ярхамука-Ллах» /да помилует тебя Аллах/. Женщине говорится: «Ярхамуки-Ллях».","as":"Нужно сказать ему: «Ярхамука-Ллах» /да помилует тебя Аллах/."},"islam_kids-qa-099":{"s":"12. Разное","q":"Какие места являются самыми любимыми для Аллаха, и какие места – самыми нелюбимыми?","a":"Самыми любимыми местами для Аллаха являются мечети, а самыми нелюбимыми – рынки.","as":"Самыми любимыми местами для Аллаха являются мечети, а самыми нелюбимыми – рынки."},"islam_kids-qa-100":{"s":"12. Разное","q":"Какой день является лучшим днем недели, какой – лучшим днем в году?","a":"Лучшим днем недели является пятница, а лучшим днем года – день Арафа.","as":"Лучшим днем недели является пятница, а лучшим днем года – день Арафа."},"islam_kids-qa-030":{"s":"3. Какова наша религия?","q":"Сколько столпов в Исламе? Какое доказательство на это?","a":"Столпов Ислама пять, и доказательством этому служит хадис: «Ислам построен на пяти (столпах): свидетельстве «Нет божества достойного поклонения кроме Аллаха и Мухаммад — посланник Аллаха», совершении молитвы, выплате закята, хадже и соблюдении поста в рамадан». Хадис передали Бухари (8) и Муслим (16).","as":""},"islam_kids-qa-053":{"s":"6. Иман и Ихсан","q":"Назови столпы (арканы) веры (имана)?","a":"- вера в Аллаха;\n- вера в ангелов;\n- вера в Писания;\n- вера в посланников;\n- вера в Судный день;\n- вера в предопределение с его добром и злом от Аллаха.","as":""},"islam_kids-qa-056":{"s":"6. Иман и Ихсан","q":"Кто из посланников Аллаха, называются обладателями величия?","a":"1) Нух, мир ему;\n2) Ибрахим, мир ему;\n3) Муса, мир ему;\n4) Иса, мир ему;\n5) Мухаммад, мир ему и благословение Аллаха.","as":""},"islam_kids-qa-095":{"s":"11. Поминания Аллаха","q":"Когда необходимо произносить: «Бисми-Ллях» («С именем Аллаха»)?","a":"1) Перед едой и питьем;\n2) Перед входом в туалет;\n3) Перед входом в мечеть;\n4) При выходе из мечети;\n5) Перед снятием одежды;\n6) При входе в дом.","as":""},"islam_kids-qa-096":{"s":"11. Поминания Аллаха","q":"Когда нужно говорить: «Аль-хамду ли-Ллях» («Вся хвала Аллаху»)?","a":"1) После еды и питья;\n2) После чихания;\n3) После каждой милости Аллаха, проявленной тебе.\n4) Во всех случаях.","as":"1) После еды и питья; 2) После чихания; 3) После каждой милости Аллаха, проявленной тебе."},"islam_kids-qa-052":{"s":"5. Закят","q":"Заверши хадис:  «Посланник Аллаха, да благословит его Аллах и приветствует, сказал:  «Тот, кто совершит хадж, не сквернословя и не делая грехов,…»».","a":"Посланник Аллаха, да благословит его Аллах и приветствует, сказал:  «Тот, кто совершит хадж, не сквернословя и не делая грехов, вернется (из него чистым от грехов) как в тот день, когда его родила мать». Хадис от Абу Хурайры (да будет доволен им Аллах) передали Бухари (37) и Муслим (860).","as":""}},"pool":["islam_kids-qa-001","islam_kids-qa-002","islam_kids-qa-006","islam_kids-qa-010","islam_kids-qa-011","islam_kids-qa-016","islam_kids-qa-018","islam_kids-qa-020","islam_kids-qa-021","islam_kids-qa-022","islam_kids-qa-023","islam_kids-qa-024","islam_kids-qa-025","islam_kids-qa-028","islam_kids-qa-031","islam_kids-qa-039","islam_kids-qa-054","islam_kids-qa-058","islam_kids-qa-059","islam_kids-qa-060","islam_kids-qa-061","islam_kids-qa-062","islam_kids-qa-064","islam_kids-qa-068","islam_kids-qa-074","islam_kids-qa-080","islam_kids-qa-082","islam_kids-qa-083","islam_kids-qa-085","islam_kids-qa-094","islam_kids-qa-097","islam_kids-qa-099","islam_kids-qa-100"],"lists":{"islam_kids-qa-030":{"title":"Столпы Ислама","items":["свидетельстве «Нет божества достойного поклонения кроме Аллаха и Мухаммад — посланник Аллаха»","совершении молитвы","выплате закята","хадже","соблюдении поста в рамадан"]},"islam_kids-qa-053":{"title":"Столпы веры (имана)","items":["вера в Аллаха","вера в ангелов","вера в Писания","вера в посланников","вера в Судный день","вера в предопределение с его добром и злом от Аллаха"]},"islam_kids-qa-054":{"title":"Три самых высших ангела","items":["Джибриль","Микаиль","Исрафиль"]},"islam_kids-qa-056":{"title":"Посланники — обладатели величия","items":["Нух, мир ему","Ибрахим, мир ему","Муса, мир ему","Иса, мир ему","Мухаммад, мир ему и благословение Аллаха"]},"islam_kids-qa-095":{"title":"Когда говорим «Бисми-Ллях»","items":["Перед едой и питьем","Перед входом в туалет","Перед входом в мечеть","При выходе из мечети","Перед снятием одежды","При входе в дом"]},"islam_kids-qa-096":{"title":"Когда говорим «Аль-хамду ли-Ллях»","items":["После еды и питья","После чихания","После каждой милости Аллаха, проявленной тебе","Во всех случаях"]}},"wudu":[{"short":"Намерение","full":"Иметь намерение в душе на совершение омовения."},{"short":"«Бисми Ллях»","full":"Упомянуть имя Аллаха, сказав: «бисми Ллях»."},{"short":"Кисти рук","full":"Помыть кисти рук."},{"short":"Рот и нос","full":"Прополоскать рот и нос, один раз (как в случае с большим омовением)."},{"short":"Лицо","full":"Омыть лицо и протереть бороду (тому, у кого она есть), один раз."},{"short":"Руки до локтей","full":"Омыть руки от кончиков пальцев и до локтей включительно, начиная с правой руки, протирая между их пальцами, один раз."},{"short":"Голова и уши","full":"Протереть голову влажными руками с передней стороны назад и обратно, затем протереть ушные раковины, внутри и снаружи, один раз."},{"short":"Ноги до щиколоток","full":"И в конце омыть ноги снизу по щиколотки включительно, начиная с правой ноги, протирая между их пальцами, один раз."}],"salah":[{"short":"Сказать «Аллаху Акбар»","full":"Сказать «Аллаху Акбар» («Аллах Велик») что является входом в молитву, сопровождается поднятием рук до уровня шеи (груди или лица), тыльными сторонами ладоней вперед. После чего, руки нужно сложить на грудь, правую поверх левой, а взор устремить на место земного поклона."},{"short":"Прочитать суру «Фатиха» в положении стоя","full":"Прочитать суру «Фатиха» в положении стоя, и в конце её сказать «Амин» (смысл чего: «О Аллах ответь»)."},{"short":"Сказать «Аллаху Акбар» и совершать поясной поклон","full":"Сказать «Аллаху Акбар» и совершать поясной поклон, наклонив спину параллельно земле, после чего обхватив руками колени."},{"short":"Сказать «Субхан Раббияль-‘Азым»","full":"Сказать «Субхан Раббияль-‘Азым» («Пречист Ты мой Господь Великий») в поясном поклоне один раз."},{"short":"Сказать «Сами’а-Ллаху лиман хамидаh»","full":"Сказать «Сами’а-Ллаху лиман хамидаh» («Да услышит Аллах того, кто восхвалил Его») начиная выпрямление, один раз."},{"short":"Вернувшись в исходное положение сказать «Раббана уа ляка-ль-Хамд»","full":"Вернувшись в исходное положение сказать «Раббана уа ляка-ль-Хамд» («Господь Наш хвала Тебе»), один раз."}],"suras":[{"id":"quran-sura-112","title":"Сура Аль-Ихлас (112)","ayat":["Скажи: «Он - Аллах Единый,","Аллах Самодостаточный.","Он не родил и не был рожден,","и нет никого равного Ему»."]},{"id":"quran-sura-113","title":"Сура Аль-Фаляк (113)","ayat":["Скажи: «Прибегаю к защите Господа рассвета","от зла того, что Он сотворил,","от зла мрака, когда он наступает,","от зла колдуний, поплевывающих на узлы,","от зла завистника, когда он завидует»."]},{"id":"quran-sura-114","title":"Сура Ан-Нас (114)","ayat":["Скажи: «Прибегаю к защите Господа людей,","Царя людей,","Бога людей,","от зла искусителя отступающего (или сжимающегося) при поминании Аллаха,","который наущает в груди людей","и бывает из джиннов и людей»."]},{"id":"quran-sura-103","title":"Сура Аль-Аср (103)","ayat":["Клянусь предвечерним временем (или временем)!","Воистину, каждый человек в убытке,","кроме тех, которые уверовали, совершали праведные деяния, заповедали друг другу истину и заповедали друг другу терпение!"]}],"words":[[{"w":"АЛЛАХ","id":"islam_kids-qa-001"},{"w":"ИСЛАМ","id":"islam_kids-qa-028"},{"w":"КОРАН","id":"islam_kids-qa-068"}],[{"w":"МОЛИТВА","id":"islam_kids-qa-031"},{"w":"ПЯТНИЦА","id":"islam_kids-qa-100"},{"w":"ЯЗЫК","id":"islam_kids-qa-085"}],[{"w":"МЕЧЕТИ","id":"islam_kids-qa-099"},{"w":"РАЙ","id":"islam_kids-qa-059"},{"w":"ХАДЖ","id":"islam_kids-qa-052"}]],"gap":[{"id":"islam_kids-qa-001","w":"Аллах"},{"id":"islam_kids-qa-028","w":"Ислам"},{"id":"islam_kids-qa-085","w":"язык"},{"id":"islam_kids-qa-100","w":"пятница"},{"id":"islam_kids-qa-068","w":"Коран"},{"id":"islam_kids-qa-099","w":"мечети"}],"phrase":["islam_kids-qa-001","islam_kids-qa-094","islam_kids-qa-061","islam_kids-qa-083","islam_kids-qa-060","islam_kids-qa-023"],"memory":[["islam_kids-qa-001","islam_kids-qa-002","islam_kids-qa-028","islam_kids-qa-031"],["islam_kids-qa-064","islam_kids-qa-080","islam_kids-qa-085","islam_kids-qa-082"],["islam_kids-qa-094","islam_kids-qa-068","islam_kids-qa-074","islam_kids-qa-060"]],"connect":[["islam_kids-qa-021","islam_kids-qa-022","islam_kids-qa-023","islam_kids-qa-024"],["islam_kids-qa-080","islam_kids-qa-082","islam_kids-qa-085","islam_kids-qa-064"],["islam_kids-qa-059","islam_kids-qa-060","islam_kids-qa-061","islam_kids-qa-062"]],"wudu_source":"Пособие «Для начинающих», «Малое омовение»","salah_source":"Пособие «Для начинающих», «Порядок совершения молитвы»"};
+
+/* ========== helpers ========== */
+const $ = (s, r = document) => r.querySelector(s);
+function el(t, a, ...c) {
+  const e = document.createElement(t);
+  if (a) for (const k in a) {
+    const v = a[k];
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k === 'html') e.innerHTML = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const x of c.flat()) { if (x == null || x === false) continue; e.append(x.nodeType ? x : document.createTextNode(String(x))); }
+  return e;
+}
+const SVGNS = 'http://www.w3.org/2000/svg';
+function sv(t, a) { const e = document.createElementNS(SVGNS, t); for (const k in a || {}) e.setAttribute(k, a[k]); return e; }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function shuffleNot(a) { if (a.length < 2) return a.slice(); let s; let k = 0; do { s = shuffle(a); k++; } while (k < 20 && s.every((x, i) => x === a[i])); return s; }
+const sample = (a, n) => shuffle(a).slice(0, n);
+const rand = n => Math.random() * n | 0;
+const Q = id => D.qa[id];
+const ans = id => { const x = D.qa[id]; return x.a.length <= 70 ? x.a : x.as; };
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+function shake(e) { if (!e) return; e.classList.remove('shake'); void e.offsetWidth; e.classList.add('shake'); }
+function pop(e) { if (!e) return; e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); }
+
+/* ========== voice ========== */
+let ruVoice = null;
+function pickVoice() { try { const v = speechSynthesis.getVoices(); ruVoice = v.find(x => /^ru(-|_|$)/i.test(x.lang)) || null; } catch (e) {} }
+try { if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.addEventListener('voiceschanged', pickVoice); } } catch (e) {}
+function speak(t) {
+  try {
+    if (!('speechSynthesis' in window) || !t) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(String(t).replace(/ﷺ/g, '').replace(/[«»/]/g, ' ').replace(/_{2,}/g, ' пропуск '));
+    u.lang = 'ru-RU'; if (ruVoice) u.voice = ruVoice; u.rate = 0.95;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+/* ========== quiet sound (off by default) ========== */
+let soundOn = LS.get('pik_mech_sound', false), actx = null;
+function drop() {
+  if (!soundOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+    o.type = 'sine'; o.frequency.setValueAtTime(880, t); o.frequency.exponentialRampToValueAtTime(420, t + 0.16);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.25);
+    o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 0.3);
+  } catch (e) {}
+}
+
+/* ========== icons (only plants, geometry, buildings) ========== */
+const IC = {
+  spk: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#3C7A4E"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#3C7A4E" stroke-width="2" stroke-linecap="round"/></svg>',
+  back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#2A5C39" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c3-1 6-1 9 1v14c-3-2-6-2-9-1z" fill="#E9D9B4" stroke="#2A5C39" stroke-width="1.8" stroke-linejoin="round"/><path d="M21 5c-3-1-6-1-9 1v14c3-2 6-2 9-1z" fill="#fff" stroke="#2A5C39" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  info: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#E2F0DA" stroke="#3C7A4E" stroke-width="2"/><path d="M12 11v6" stroke="#3C7A4E" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="7.5" r="1.6" fill="#3C7A4E"/></svg>',
+  sound: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9.5a5 5 0 0 1-10 0C7 9.5 9 7 12 3z" fill="#9CCFE0" stroke="#3C7A4E" stroke-width="1.8"/></svg>'
+};
+const MI = { // mechanic icons
+  choose: '<circle cx="9" cy="10" r="5" fill="#78B465"/><circle cx="25" cy="10" r="5" fill="#E9D9B4"/><circle cx="17" cy="24" r="5" fill="#E9D9B4"/>',
+  truefalse: '<rect x="3" y="7" width="13" height="20" rx="5" fill="#78B465"/><path d="M6.5 17l3 3 4-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="18" y="7" width="13" height="20" rx="5" fill="#E9D9B4"/><path d="M21.5 14l6 6M27.5 14l-6 6" stroke="#A8652E" stroke-width="2.4" stroke-linecap="round"/>',
+  sort: '<path d="M17 4c4 5 7 9 7 13a7 7 0 0 1-14 0c0-4 3-8 7-13z" fill="#9CCFE0"/><rect x="4" y="25" width="8" height="5" rx="2" fill="#78B465"/><rect x="13" y="25" width="8" height="5" rx="2" fill="#3C7A4E"/><rect x="22" y="25" width="8" height="5" rx="2" fill="#E9D9B4"/>',
+  salah: '<path d="M6 31V15a11 11 0 0 1 22 0v16z" fill="#E9D9B4"/><path d="M11 31V17a6 6 0 0 1 12 0v14z" fill="#3C7A4E"/><circle cx="17" cy="5" r="2.2" fill="#78B465"/>',
+  memory: '<rect x="3" y="6" width="13" height="18" rx="4" fill="#3C7A4E"/><rect x="18" y="10" width="13" height="18" rx="4" fill="#E9D9B4"/><path d="M9.5 11l2 4 4 .5-3 3 1 4-4-2-4 2 1-4-3-3 4-.5z" fill="#78B465"/>',
+  phrase: '<rect x="2" y="8" width="12" height="8" rx="3" fill="#78B465"/><rect x="16" y="8" width="16" height="8" rx="3" fill="#E9D9B4"/><rect x="6" y="19" width="18" height="8" rx="3" fill="#3C7A4E"/>',
+  gap: '<rect x="2" y="12" width="8" height="8" rx="3" fill="#E9D9B4"/><rect x="12" y="12" width="10" height="8" rx="3" fill="none" stroke="#3C7A4E" stroke-width="2" stroke-dasharray="3 2"/><rect x="24" y="12" width="8" height="8" rx="3" fill="#E9D9B4"/><path d="M13 27h8" stroke="#78B465" stroke-width="3" stroke-linecap="round"/>',
+  connect: '<circle cx="7" cy="9" r="4" fill="#3C7A4E"/><circle cx="27" cy="25" r="4" fill="#E9D9B4"/><circle cx="7" cy="25" r="4" fill="#3C7A4E"/><circle cx="27" cy="9" r="4" fill="#E9D9B4"/><path d="M10 10l14 14M10 24L24 10" stroke="#78B465" stroke-width="2.6" stroke-linecap="round"/>',
+  sura: '<path d="M3 8c5-2 9-1 14 2v18c-5-3-9-4-14-2z" fill="#E9D9B4"/><path d="M31 8c-5-2-9-1-14 2v18c5-3 9-4 14-2z" fill="#78B465"/><path d="M21 14h6M21 18h6M21 22h4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>',
+  cards: '<rect x="9" y="3" width="18" height="24" rx="4" fill="#E9D9B4"/><rect x="5" y="7" width="18" height="24" rx="4" fill="#3C7A4E"/><path d="M14 14c4 0 6 3 4 8-5 0-7-4-4-8z" fill="#78B465"/>',
+  buckets: '<path d="M2 15h14l-2 13H4z" fill="#78B465"/><path d="M18 15h14l-2 13H20z" fill="#E9D9B4"/><circle cx="9" cy="9" r="3.5" fill="#3C7A4E"/><circle cx="25" cy="8" r="3.5" fill="#C9A35A"/>',
+  odd: '<circle cx="9" cy="9" r="5" fill="#78B465"/><circle cx="25" cy="9" r="5" fill="#78B465"/><circle cx="9" cy="25" r="5" fill="#78B465"/><rect x="20" y="20" width="10" height="10" rx="2" fill="#E9A85A"/>',
+  words: '<rect x="3" y="3" width="28" height="28" rx="5" fill="#fff" stroke="#E9D9B4" stroke-width="2"/><path d="M8 10h18" stroke="#78B465" stroke-width="5" stroke-linecap="round"/><path d="M10 17v9" stroke="#3C7A4E" stroke-width="5" stroke-linecap="round"/><circle cx="18" cy="21" r="1.6" fill="#C9A35A"/><circle cx="24" cy="21" r="1.6" fill="#C9A35A"/><circle cx="24" cy="26" r="1.6" fill="#C9A35A"/>',
+  path: '<path d="M17 32c-9-3 5-8-3-13S22 9 17 2" stroke="#E9D9B4" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="7" cy="11" r="4" fill="#78B465"/><circle cx="28" cy="20" r="4" fill="#3C7A4E"/><path d="M14 4l3-3 3 3z" fill="#3C7A4E"/>'
+};
+const ico = k => `<svg viewBox="0 0 34 34" aria-hidden="true">${MI[k]}</svg>`;
+
+function spk(get, label) {
+  return el('button', { class: 'spk', type: 'button', 'aria-label': label || 'Прослушать', html: IC.spk,
+    onclick(e) { e.stopPropagation(); speak(typeof get === 'function' ? get() : get); } });
+}
+function qcard(text, label, cls) {
+  return el('div', { class: 'card' + (cls ? ' ' + cls : '') },
+    el('div', { class: 'tx' }, el('small', { text: label || 'Вопрос' }), el('p', { text: text })), spk(text));
+}
+function hintLine(text) { return el('div', { class: 'tool' }, el('p', { class: 'hint', text }), spk(text)); }
+
+/* ========== sheet ========== */
+const ov = $('#ov'), sheet = $('#sheet');
+let lastFocus = null;
+function openSheet(title, paras, withSpeak) {
+  lastFocus = document.activeElement;
+  sheet.innerHTML = '';
+  sheet.append(el('h2', { id: 'shT', text: title }));
+  paras.forEach(p => sheet.append(withSpeak ? el('div', { class: 'row' }, el('p', { text: p }), spk(p)) : el('p', { text: p })));
+  const c = el('button', { class: 'btn', type: 'button', text: 'Закрыть', onclick: closeSheet });
+  sheet.append(c); ov.hidden = false; c.focus();
+}
+function closeSheet() { ov.hidden = true; try { speechSynthesis.cancel(); } catch (e) {} if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+ov.addEventListener('click', e => { if (e.target === ov) closeSheet(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !ov.hidden) closeSheet(); });
+
+/* ========== leaves (header plant) ========== */
+let leaves = LS.get('pik_mech_leaves', 0);
+function plantSVG(n, fresh) {
+  const k = Math.min(n, 8), top = 38 - 4 - k * 4;
+  let s = `<svg viewBox="0 0 40 48" aria-hidden="true"><path d="M11 40h18l-2 7H13z" fill="#C9A35A"/><rect x="9" y="38" width="22" height="4" rx="2" fill="#B88F45"/>`;
+  s += `<path d="M20 39V${top}" stroke="#3C7A4E" stroke-width="2.4" stroke-linecap="round"/>`;
+  for (let i = 0; i < k; i++) {
+    const y = 36 - i * 4, L = i % 2 === 0;
+    const d = L ? `M20 ${y}c-3-1-9-1-12-6 6-1 10 1 12 6z` : `M20 ${y}c3-1 9-1 12-6-6-1-10 1-12 6z`;
+    s += `<path class="lf${fresh && i === k - 1 ? ' new' : ''}" d="${d}" fill="${i % 3 === 2 ? '#5E9E52' : '#78B465'}"/>`;
+  }
+  if (n === 0) s += `<circle cx="20" cy="36" r="2.5" fill="#78B465"/>`;
+  return s + '</svg>';
+}
+function plantBox() {
+  return el('div', { class: 'plant', role: 'img', 'aria-label': 'Листков в саду: ' + leaves, html: plantSVG(leaves) + `<b>${leaves}</b>` });
+}
+function addLeaf() {
+  leaves++; LS.set('pik_mech_leaves', leaves);
+  document.querySelectorAll('.plant').forEach(p => { p.innerHTML = plantSVG(leaves, true) + `<b>${leaves}</b>`; p.setAttribute('aria-label', 'Листков в саду: ' + leaves); });
+}
+
+/* ========== option helper ========== */
+// items: [{text, node?, correct, say?}]
+function choices(st, h, items, opt = {}) {
+  const box = el('div', { class: opt.cls || 'opts' });
+  let wrong = 0, over = false; const btns = [];
+  function end() { over = true; box.classList.add('done'); btns.forEach(b => b.setAttribute('aria-disabled', 'true')); }
+  function reveal() {
+    const i = items.findIndex(x => x.correct);
+    btns[i].classList.add('ok'); pop(btns[i]); end();
+    h.show(opt.revealMsg ? opt.revealMsg() : 'Правильный ответ: ' + items[i].text);
+    opt.onEnd && opt.onEnd(false); h.done();
+  }
+  items.forEach(it => {
+    const b = el('button', { class: 'opt', type: 'button' }, it.node || it.text);
+    b.addEventListener('click', () => {
+      if (over || b.classList.contains('no')) return;
+      if (it.correct) { b.classList.add('ok'); pop(b); end(); h.ok(null, opt.okMsg && opt.okMsg()); opt.onEnd && opt.onEnd(true); h.done(); }
+      else {
+        wrong++; b.classList.add('no'); shake(b);
+        if (wrong >= 2) { h.bad(null, 'Не страшно!'); reveal(); } else h.bad(null);
+      }
+    });
+    btns.push(b);
+    box.append(opt.noSpk ? b : el('div', { class: 'orow' }, b, spk(it.say || it.text)));
+  });
+  st.append(box);
+  return box;
+}
+function distract(id, n) {
+  const sec = Q(id).s, pool = D.pool.filter(x => x !== id), idx = D.pool.indexOf(id);
+  const same = shuffle(pool.filter(x => Q(x).s === sec));
+  const near = shuffle(pool.filter(x => Q(x).s !== sec).sort((a, b) => Math.abs(D.pool.indexOf(a) - idx) - Math.abs(D.pool.indexOf(b) - idx)).slice(0, 6));
+  const out = [], seen = new Set([ans(id)]);
+  for (const x of [...same, ...near]) { if (out.length >= n) break; const t = ans(x); if (seen.has(t)) continue; seen.add(t); out.push(x); }
+  return out;
+}
+
+/* ========== order helper (wudu, salah, sura) ========== */
+function orderGame(st, h, items, o) {
+  if (o.note) st.append(el('div', { class: 'note', text: o.note }));
+  st.append(hintLine(o.prompt));
+  const seq = el('ol', { class: 'seq' }), bank = el('div', { class: 'bank' });
+  const slots = items.map((it, i) => {
+    const li = el('li', { class: 'slot' + (i === 0 ? ' next' : '') }, el('span', { class: 'n', text: o.num ? o.num(i) : String(i + 1) }), el('span', { class: 't', text: '…' }));
+    seq.append(li); return li;
+  });
+  let next = 0, wrong = 0;
+  const tiles = [];
+  const extra = it => o.detail
+    ? el('button', { class: 'mini', type: 'button', 'aria-label': 'Полный текст', html: IC.book, onclick(e) { e.stopPropagation(); openSheet(o.detailTitle || 'Полный текст', [it.full], true); } })
+    : spk(it.full);
+  shuffleNot(items.map((_, i) => i)).forEach(k => {
+    const it = items[k];
+    const tile = el('div', { class: 'tile' });
+    const tt = el('button', { class: 'tt', type: 'button', text: it.short + (o.ellipsis && it.short !== it.full ? '…' : '') });
+    tt.addEventListener('click', () => {
+      if (next >= items.length) return;
+      if (k === next) {
+        const s = slots[next];
+        s.classList.remove('next'); s.classList.add('ok');
+        s.querySelector('.t').textContent = it.short + (o.ellipsis && it.short !== it.full ? '…' : '');
+        s.append(extra(it)); pop(s);
+        tile.remove(); wrong = 0; tiles.forEach(t => t.classList.remove('hint'));
+        next++;
+        if (next < items.length) slots[next].classList.add('next');
+        h.ok(null, next === items.length ? 'Всё по порядку!' : null);
+        if (next === items.length) h.done();
+      } else {
+        wrong++; shake(tile);
+        if (wrong >= 2) {
+          const t = tiles.find(t => t._k === next); if (t) t.classList.add('hint');
+          h.show('Подсказка: нужный шаг подсвечен');
+        } else h.bad(null);
+      }
+    });
+    tile._k = k; tile.append(tt, extra(it)); tiles.push(tile); bank.append(tile);
+  });
+  st.append(seq, el('p', { class: 'hint', text: o.bankLabel || 'Нажимай по очереди:' }), bank);
+}
+
+/* ========== mechanics ========== */
+const MECH = [
+{ key: 'choose', name: 'Выбери ответ', desc: 'Вопрос и три ответа', n: '5 заданий',
+  make() { return sample(D.pool, 5).map(id => ({ id, src: [id, ...[]], opts: shuffle([id, ...distract(id, 2)]) })).map(t => (t.src = t.opts.slice(), t)); },
+  render(t, st, h) {
+    st.append(qcard(Q(t.id).q));
+    st.append(el('p', { class: 'hint', text: 'Выбери верный ответ:' }));
+    choices(st, h, t.opts.map(id => ({ text: ans(id), correct: id === t.id })));
+  } },
+{ key: 'truefalse', name: 'Верно или нет', desc: 'Подходит ли ответ к вопросу', n: '6 заданий',
+  make() {
+    const flags = shuffle([1, 1, 1, 0, 0, 0]);
+    return sample(D.pool, 6).map((id, i) => { const other = flags[i] ? id : distract(id, 1)[0]; return { id, other, truth: !!flags[i], src: flags[i] ? [id] : [id, other] }; });
+  },
+  render(t, st, h) {
+    st.append(qcard(Q(t.id).q));
+    st.append(el('div', { style: 'height:10px' }));
+    st.append(qcard(ans(t.other), 'Ответ', 'ans'));
+    st.append(el('p', { class: 'hint', text: 'Этот ответ подходит к вопросу?' }));
+    choices(st, h, [{ text: 'Верно', correct: t.truth }, { text: 'Неверно', correct: !t.truth }], {
+      cls: 'tf', noSpk: true,
+      okMsg: () => t.truth ? 'Верно! Ответ подходит.' : 'Верно! Правильный ответ: ' + ans(t.id),
+      revealMsg: () => t.truth ? 'Этот ответ подходит к вопросу.' : 'Правильный ответ: ' + ans(t.id)
+    });
+  } },
+{ key: 'sort', name: 'Шаги омовения', desc: 'Расставь по порядку', n: '3 задания',
+  make() {
+    const all = D.wudu.map((x, i) => i);
+    return [[0, 1, 2, 3], [4, 5, 6, 7], all].map(r => ({ r, src: ['wudu_steps[' + (r[0] + 1) + '–' + (r[r.length - 1] + 1) + ']', 'wudu_steps_short'] }));
+  },
+  render(t, st, h) {
+    const items = t.r.map(i => D.wudu[i]);
+    orderGame(st, h, items, { prompt: t.r.length === 8 ? 'Расставь все шаги малого омовения по порядку.' : 'Расставь шаги малого омовения по порядку.', detail: true, detailTitle: 'Шаг омовения', num: i => String(t.r[i] + 1) });
+  } },
+{ key: 'salah', name: 'Порядок молитвы', desc: 'Первые шесть шагов', n: '3 задания',
+  make() { return [[0, 1, 2], [3, 4, 5], [0, 1, 2, 3, 4, 5]].map(r => ({ r, src: ['salah_steps[' + (r[0] + 1) + '–' + (r[r.length - 1] + 1) + ']'] })); },
+  render(t, st, h) {
+    orderGame(st, h, t.r.map(i => D.salah[i]), { prompt: 'Расставь шаги молитвы по порядку. Книжка — полный текст шага.', detail: true, detailTitle: 'Шаг молитвы', ellipsis: true, num: i => String(t.r[i] + 1) });
+  } },
+{ key: 'memory', name: 'Найди пару', desc: 'Открой карточки: вопрос и ответ', n: '3 поля',
+  make() { return D.memory.map(ids => ({ ids, src: ids })); },
+  render(t, st, h) {
+    const cards = shuffle(t.ids.flatMap(id => [{ id, k: 'q', text: Q(id).q }, { id, k: 'a', text: ans(id) }]));
+    let open = [], busy = false, found = 0, last = [];
+    const miss = {};
+    const grid = el('div', { class: 'mem' });
+    const tb = el('div', { class: 'tool' }, el('p', { class: 'hint', text: 'Открой две карточки: вопрос и его ответ.' }),
+      spk(() => (open.length ? open : last).map(c => c.text).join('. ') || 'Открой две карточки: вопрос и его ответ.', 'Прочитать открытые карточки'));
+    cards.forEach(c => {
+      const b = el('button', { class: 'mc', type: 'button', 'aria-label': 'Закрытая карточка' },
+        el('span', { class: 'in' }, el('span', { class: 'f fr' }, el('span')), el('span', { class: 'f bk' + (c.k === 'a' ? ' a' : '') }, el('small', { text: c.k === 'q' ? 'вопрос' : 'ответ' }), c.text)));
+      c.b = b;
+      b.addEventListener('click', () => {
+        if (busy || c.done || open.includes(c)) return;
+        b.classList.add('open'); b.setAttribute('aria-label', (c.k === 'q' ? 'Вопрос: ' : 'Ответ: ') + c.text);
+        open.push(c);
+        if (open.length === 2) {
+          const [x, y] = open; last = open.slice();
+          if (x.id === y.id) {
+            x.done = y.done = true; x.b.classList.add('ok'); y.b.classList.add('ok'); open = []; found++;
+            h.ok(null, found === t.ids.length ? 'Все пары найдены!' : 'Пара!');
+            if (found === t.ids.length) h.done();
+          } else {
+            busy = true; shake(x.b); shake(y.b);
+            miss[x.id] = (miss[x.id] || 0) + 1;
+            const hintId = miss[x.id] >= 2 ? x.id : null;
+            h.bad(null, hintId ? 'Не страшно! Смотри, вот пара' : 'Попробуй ещё');
+            setTimeout(() => {
+              [x, y].forEach(c => { c.b.classList.remove('open'); c.b.setAttribute('aria-label', 'Закрытая карточка'); });
+              open = []; busy = false;
+              if (hintId) {
+                const pair = cards.filter(c => c.id === hintId);
+                busy = true;
+                pair.forEach(c => c.b.classList.add('open', 'peek'));
+                setTimeout(() => { pair.forEach(c => { c.b.classList.remove('open', 'peek'); }); busy = false; miss[hintId] = 0; }, 1800);
+              }
+            }, 1100);
+          }
+        }
+      });
+      grid.append(b);
+    });
+    st.append(tb, grid);
+  } },
+{ key: 'phrase', name: 'Собери фразу', desc: 'Слова ответа перемешались', n: '5 заданий',
+  make() { return sample(D.phrase, 5).map(id => ({ id, src: [id] })); },
+  render(t, st, h) {
+    const toks = [];
+    Q(t.id).as.split(/\s+/).filter(Boolean).forEach(w => { if (/^[—–-]$/.test(w) && toks.length) toks[toks.length - 1] += ' ' + w; else toks.push(w); });
+    const target = toks.join(' ');
+    st.append(qcard(Q(t.id).q));
+    st.append(el('p', { class: 'hint', text: 'Собери ответ из слов. Нажми на слово, чтобы вернуть его.' }));
+    const built = el('div', { class: 'built', 'aria-label': 'Собранный ответ' });
+    const bank = el('div', { class: 'words' });
+    let wrong = 0, over = false;
+    const tool = el('div', { class: 'tool' }, el('p', { class: 'hint', text: 'Прослушать собранное:' }), spk(() => [...built.children].map(b => b.textContent).join(' ') || 'Пока пусто'));
+    function check() {
+      if (bank.children.length) return;
+      const got = [...built.children].map(b => b.textContent).join(' ');
+      if (got === target) { over = true; built.classList.add('ok'); h.ok(); h.done(); }
+      else {
+        wrong++; shake(built);
+        if (wrong >= 2) { over = true; h.bad(null, 'Не страшно!'); built.innerHTML = ''; toks.forEach(w => built.append(el('span', { class: 'w', text: w }))); built.classList.add('ok'); h.show('Правильно так: ' + target); h.done(); }
+        else h.bad(null, 'Попробуй ещё — нажми на слово, чтобы вернуть его');
+      }
+    }
+    shuffleNot(toks.map((w, i) => i)).forEach(i => {
+      const b = el('button', { class: 'w', type: 'button', text: toks[i] });
+      b.addEventListener('click', () => {
+        if (over) return;
+        if (b.parentNode === bank) built.append(b); else bank.append(b);
+        check();
+      });
+      bank.append(b);
+    });
+    st.append(built, bank, tool);
+  } },
+{ key: 'gap', name: 'Вставь слово', desc: 'Одно слово спряталось', n: '5 заданий',
+  make() {
+    return sample(D.gap, 5).map(g => {
+      const others = shuffle(D.gap.filter(x => x.w !== g.w)).slice(0, 2);
+      return { id: g.id, w: g.w, opts: shuffle([g, ...others]), src: [g.id, ...others.map(x => x.id)] };
+    });
+  },
+  render(t, st, h) {
+    const s = Q(t.id).as, i = s.indexOf(t.w);
+    const blank = el('span', { class: 'blank', text: ' ' });
+    st.append(qcard(Q(t.id).q));
+    const line = el('div', { class: 'card ans' }, el('div', { class: 'tx' }, el('small', { text: 'Ответ' }), el('p', { class: 'gapline' }, s.slice(0, i), blank, s.slice(i + t.w.length))),
+      spk(() => blank.textContent.trim() ? s : s.slice(0, i) + ' __ ' + s.slice(i + t.w.length)));
+    st.append(el('div', { style: 'height:10px' }), line, el('p', { class: 'hint', text: 'Какое слово пропущено?' }));
+    choices(st, h, t.opts.map(g => ({ text: g.w, correct: g.w === t.w })), { onEnd() { blank.textContent = t.w; } });
+  } },
+{ key: 'connect', name: 'Соедини линиями', desc: 'Вопросы слева, ответы справа', n: '3 поля',
+  make() { return D.connect.map(ids => ({ ids, src: ids })); },
+  render(t, st, h) {
+    const wrap = el('div', { class: 'connect' }), L = el('div', { class: 'col' }), R = el('div', { class: 'col' });
+    const svg = sv('svg', { 'aria-hidden': 'true' });
+    const lc = {}, rc = {}, matched = new Set(), rev = new Set(), wr = {};
+    let sel = null, temp = null, badLine = null;
+    st.append(el('div', { class: 'tool' }, el('p', { class: 'hint', text: 'Нажми на вопрос, потом на ответ. Можно провести линию пальцем.' }),
+      spk(() => sel ? Q(sel).q : t.ids.map(id => Q(id).q).join('. '), 'Прочитать вопросы')));
+    t.ids.forEach(id => { const b = el('button', { class: 'cc lq', type: 'button', text: Q(id).q }); lc[id] = b; L.append(b); });
+    shuffleNot(t.ids).forEach(id => { const b = el('button', { class: 'cc ra', type: 'button', text: ans(id) }); b.dataset.id = id; rc[id] = b; R.append(b); });
+    wrap.append(L, R, svg);
+    st.append(wrap);
+    function pt(b, side) { const w = wrap.getBoundingClientRect(), r = b.getBoundingClientRect(); return { x: (side === 'l' ? r.right + 2 : r.left - 2) - w.left, y: r.top - w.top + r.height / 2 }; }
+    function line(a, b, cls) { svg.append(sv('path', { d: `M${a.x} ${a.y} C ${a.x + 14} ${a.y}, ${b.x - 14} ${b.y}, ${b.x} ${b.y}`, class: 'ln ' + cls })); svg.append(sv('circle', { cx: a.x, cy: a.y, r: 4, class: 'dotc' })); svg.append(sv('circle', { cx: b.x, cy: b.y, r: 4, class: 'dotc' })); }
+    function draw() {
+      if (!wrap.isConnected) return;
+      svg.innerHTML = '';
+      matched.forEach(id => line(pt(lc[id], 'l'), pt(rc[id], 'r'), rev.has(id) ? 'ok rev' : 'ok'));
+      if (badLine) line(pt(lc[badLine[0]], 'l'), pt(rc[badLine[1]], 'r'), 'bad');
+      if (temp) svg.append(sv('path', { d: `M${temp.a.x} ${temp.a.y} L${temp.b.x} ${temp.b.y}`, class: 'ln tmp' }));
+    }
+    function select(id) { if (matched.has(id)) return; sel = id; Object.values(lc).forEach(b => b.classList.remove('sel')); lc[id].classList.add('sel'); }
+    function attempt(lid, rid) {
+      if (!lid || matched.has(lid) || matched.has(rid)) return;
+      lc[lid].classList.remove('sel'); sel = null;
+      if (lid === rid) { matched.add(lid); lc[lid].classList.add('ok'); rc[rid].classList.add('ok'); h.ok(null, matched.size === t.ids.length ? 'Всё соединено!' : null); }
+      else {
+        wr[lid] = (wr[lid] || 0) + 1; shake(rc[rid]); badLine = [lid, rid]; draw();
+        setTimeout(() => { badLine = null; draw(); }, 650);
+        if (wr[lid] >= 2) { matched.add(lid); rev.add(lid); lc[lid].classList.add('ok'); rc[lid].classList.add('ok'); h.bad(null); h.show('Правильный ответ: ' + ans(lid)); }
+        else h.bad(null);
+      }
+      draw();
+      if (matched.size === t.ids.length) h.done();
+    }
+    let drag = null;
+    t.ids.forEach(id => {
+      const b = lc[id];
+      b.addEventListener('click', () => select(id));
+      b.addEventListener('pointerdown', e => {
+        if (matched.has(id)) return;
+        select(id); drag = { id, x: e.clientX, y: e.clientY, moved: false };
+      });
+    });
+    const move = e => {
+      if (!drag || !wrap.isConnected) return;
+      if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 8) drag.moved = true;
+      if (!drag.moved) return;
+      const w = wrap.getBoundingClientRect();
+      temp = { a: pt(lc[drag.id], 'l'), b: { x: e.clientX - w.left, y: e.clientY - w.top } }; draw();
+    };
+    const up = e => {
+      if (!drag) return;
+      const d = drag; drag = null; temp = null;
+      if (!wrap.isConnected) return cleanup();
+      if (d.moved) { const tEl = document.elementFromPoint(e.clientX, e.clientY); const r = tEl && tEl.closest && tEl.closest('.ra'); if (r) attempt(d.id, r.dataset.id); }
+      draw();
+    };
+    t.ids.forEach(id => rc[id].addEventListener('click', () => { if (sel) attempt(sel, id); else { shake(rc[id]); h.say('Сначала нажми на вопрос слева'); } }));
+    function cleanup() { removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('resize', draw); }
+    addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('resize', draw);
+    h.onLeave(cleanup);
+    requestAnimationFrame(draw);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  } },
+{ key: 'sura', name: 'Сура по аятам', desc: 'Расставь аяты по порядку', n: '4 суры',
+  make() { return D.suras.map(s => ({ s, src: [s.id + ' (перевод Кулиева)'] })); },
+  render(t, st, h) {
+    st.append(el('div', { class: 'card' }, el('div', { class: 'tx' }, el('small', { text: 'Сура' }), el('p', { text: t.s.title })), spk(t.s.title)));
+    orderGame(st, h, t.s.ayat.map(a => ({ short: a, full: a })), {
+      note: 'Арабского текста и чтения суры пока нет — только смысловой перевод (Кулиев).',
+      prompt: 'Расставь аяты по порядку: какой первый, какой следующий.', num: i => String(i + 1), bankLabel: 'Нажимай аяты по очереди:'
+    });
+  } },
+{ key: 'cards', name: 'Карточки', desc: '«Знаю» или «Ещё учу» — повторение', n: 'до 6 карточек',
+  make() {
+    const srs = LS.get('pik_mech_srs', {}), now = Date.now();
+    const due = D.pool.filter(id => !srs[id] || srs[id].due <= now);
+    let ids, ahead = false;
+    if (due.length) ids = shuffle(due).slice(0, 6);
+    else { ids = D.pool.slice().sort((a, b) => srs[a].due - srs[b].due).slice(0, 6); ahead = true; }
+    return ids.map(id => ({ id, ahead, src: [id] }));
+  },
+  render(t, st, h) {
+    const DAYS = [0, 1, 2, 4, 8];
+    const srs = LS.get('pik_mech_srs', {});
+    const r = srs[t.id] || { box: 0, due: 0 };
+    const shelf = el('div', { class: 'shelf' }, 'Полка ', ...[0, 1, 2, 3, 4].map(i => el('i', { class: i <= r.box ? 'on' : '' })), ' ' + (r.box + 1) + ' из 5');
+    if (t.ahead) st.append(el('div', { class: 'note', text: 'Всё, что нужно было повторить сегодня, уже повторено. Это карточки наперёд.' }));
+    if (t.again) st.append(el('div', { class: 'note', text: 'Эта карточка вернулась ещё раз.' }));
+    st.append(shelf);
+    const card = el('button', { class: 'flip', type: 'button', 'aria-label': 'Карточка. Нажми, чтобы перевернуть' },
+      el('span', { class: 'in' },
+        el('span', { class: 'f' }, el('small', { text: 'Вопрос' }), el('p', { text: Q(t.id).q }), el('em', { text: 'Нажми, чтобы увидеть ответ' })),
+        el('span', { class: 'f bk' }, el('small', { text: 'Ответ' }), el('p', { text: Q(t.id).a }))));
+    const acts = el('div', { class: 'two', hidden: true });
+    let seen = false;
+    card.addEventListener('click', () => { card.classList.toggle('open'); if (!seen) { seen = true; acts.hidden = false; } });
+    const sp = el('div', { class: 'two' },
+      el('div', { class: 'orow' }, el('span', { class: 'hint', style: 'margin:0;flex:1;text-align:right', text: 'вопрос' }), spk(Q(t.id).q)),
+      el('div', { class: 'orow' }, el('span', { class: 'hint', style: 'margin:0;flex:1;text-align:right', text: 'ответ' }), spk(() => { if (!seen) { card.click(); } return Q(t.id).a; })));
+    let done = false;
+    function save(box) { const s = LS.get('pik_mech_srs', {}); s[t.id] = { box, due: Date.now() + DAYS[box] * 864e5 }; LS.set('pik_mech_srs', s); }
+    const know = el('button', { class: 'btn', type: 'button', text: 'Знаю', onclick() {
+      if (done) return; done = true; const nb = Math.min(r.box + 1, 4); save(nb); acts.hidden = true; h.ok(null, 'Карточка поднялась на полку ' + (nb + 1) + '. Вернётся через ' + DAYS[nb] + ' ' + (DAYS[nb] === 1 ? 'день' : DAYS[nb] < 5 ? 'дня' : 'дней') + '.'); h.done(); } });
+    const learn = el('button', { class: 'btn sec', type: 'button', text: 'Ещё учу', onclick() {
+      if (done) return; done = true; save(0); acts.hidden = true; if (!t.again) h.requeue(t); h.show(t.again ? 'Хорошо, повторим в следующий раз.' : 'Хорошо, эта карточка вернётся ещё раз.'); h.done(); } });
+    acts.append(know, learn);
+    st.append(card, sp, acts);
+  } },
+{ key: 'buckets', name: 'Разложи по корзинам', desc: 'К какому списку относится', n: '3 задания',
+  make() {
+    const pairs = [['islam_kids-qa-030', 'islam_kids-qa-053'], ['islam_kids-qa-095', 'islam_kids-qa-096'], ['islam_kids-qa-054', 'islam_kids-qa-056']];
+    return pairs.map(([a, b]) => ({ a, b, items: shuffle([...sample(D.lists[a].items, 3).map(x => ({ x, l: a })), ...sample(D.lists[b].items, 3).map(x => ({ x, l: b }))]), src: [a, b] }));
+  },
+  render(t, st, h) {
+    st.append(hintLine('Выбери пункт, потом нажми на корзину, куда он относится.'));
+    let sel = null, left = t.items.length;
+    const mk = (id, cls) => { const ul = el('ul'); const b = el('button', { class: 'bucket ' + cls, type: 'button' }, el('b', { text: D.lists[id].title }), ul); b._ul = ul; b._id = id; return b; };
+    const B = { [t.a]: mk(t.a, 'b1'), [t.b]: mk(t.b, 'b2') };
+    const bank = el('div', { class: 'bank' });
+    function place(it) { B[it.l]._ul.append(el('li', { text: it.x })); it.tile.remove(); left--; sel = null; Object.values(B).forEach(b => b.classList.remove('armed')); if (!left) h.done(); }
+    Object.values(B).forEach(b => b.addEventListener('click', () => {
+      if (!sel) { shake(b); h.say('Сначала выбери пункт внизу'); return; }
+      const it = sel;
+      if (it.l === b._id) { pop(b); h.ok(null, left === 1 ? 'Всё разложено!' : null); place(it); }
+      else {
+        it.w = (it.w || 0) + 1; shake(it.tile); shake(b);
+        if (it.w >= 2) { h.bad(null); h.show('Это из списка «' + D.lists[it.l].title + '»'); place(it); }
+        else h.bad(null);
+      }
+    }));
+    t.items.forEach(it => {
+      const tile = el('div', { class: 'tile' });
+      const tt = el('button', { class: 'tt', type: 'button', text: it.x, 'aria-pressed': 'false' });
+      tt.addEventListener('click', () => {
+        bank.querySelectorAll('.tile').forEach(x => { x.classList.remove('sel'); x.firstChild.setAttribute('aria-pressed', 'false'); });
+        sel = it; tile.classList.add('sel'); tt.setAttribute('aria-pressed', 'true');
+        Object.values(B).forEach(b => b.classList.add('armed'));
+      });
+      it.tile = tile; tile.append(tt, spk(it.x)); bank.append(tile);
+    });
+    st.append(el('div', { class: 'buckets' }, B[t.a], B[t.b]), el('p', { class: 'hint', text: 'Пункты:' }), bank);
+  } },
+{ key: 'odd', name: 'Найди лишнее', desc: 'Одно — из другого списка', n: '5 заданий',
+  make() {
+    const P = [['053', '030'], ['030', '053'], ['095', '096'], ['096', '095'], ['056', '054']].map(p => p.map(x => 'islam_kids-qa-' + x));
+    return P.map(([a, b]) => { const odd = sample(D.lists[b].items, 1)[0]; return { a, b, odd, opts: shuffle([...sample(D.lists[a].items, 3), odd]), src: [a, b] }; });
+  },
+  render(t, st, h) {
+    st.append(hintLine('Три пункта из одного списка, а один — из другого. Найди лишний.'));
+    const msg = () => '«' + t.odd + '» — из списка «' + D.lists[t.b].title + '». Остальные — «' + D.lists[t.a].title + '».';
+    choices(st, h, t.opts.map(x => ({ text: x, correct: x === t.odd })), { okMsg: msg, revealMsg: msg });
+  } },
+{ key: 'words', name: 'Найди слова', desc: 'Слова спрятаны среди букв', n: '3 поля',
+  make() { return D.words.map(ws => ({ ws, src: ws.map(w => w.w + ' — ' + w.id) })); },
+  render(t, st, h) {
+    const N = 7, words = t.ws.map(x => x.w);
+    let grid = null;
+    for (let tries = 0; tries < 300 && !grid; tries++) {
+      const g = Array(N * N).fill(''), pos = {}; let ok = true;
+      for (const w of shuffle(words)) {
+        let placed = false;
+        for (let k = 0; k < 120 && !placed; k++) {
+          const dir = rand(2), L = w.length;
+          const r = dir ? rand(N - L + 1) : rand(N), c = dir ? rand(N) : rand(N - L + 1);
+          let fit = true; const cells = [];
+          for (let j = 0; j < L; j++) { const ix = (r + (dir ? j : 0)) * N + c + (dir ? 0 : j); if (g[ix] && g[ix] !== w[j]) { fit = false; break; } cells.push(ix); }
+          if (fit) { cells.forEach((ix, j) => g[ix] = w[j]); pos[w] = cells; placed = true; }
+        }
+        if (!placed) { ok = false; break; }
+      }
+      if (ok) { const AB = 'АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЭЮЯ'; for (let i = 0; i < g.length; i++) if (!g[i]) g[i] = AB[rand(AB.length)]; grid = { g, pos }; }
+    }
+    const found = new Set(); let wrong = 0, anchor = null, start = null, cur = null;
+    const wl = el('div', { class: 'wl' }, ...words.map(w => el('span', { text: w })));
+    st.append(hintLine('Найди слова: ' + words.join(', ') + '. Проведи пальцем по буквам или нажми первую и последнюю букву.'), wl);
+    const lg = el('div', { class: 'lg', style: `grid-template-columns:repeat(${N},1fr)`, 'aria-label': 'Сетка букв' });
+    const cells = grid.g.map((ch, i) => { const b = el('button', { type: 'button', text: ch, 'aria-label': ch }); b._i = i; lg.append(b); return b; });
+    st.append(lg);
+    function lineCells(a, b) {
+      const ra = a / N | 0, ca = a % N, rb = b / N | 0, cb = b % N;
+      if (ra !== rb && ca !== cb) return null;
+      const out = []; const n = Math.max(Math.abs(rb - ra), Math.abs(cb - ca));
+      const dr = Math.sign(rb - ra), dc = Math.sign(cb - ca);
+      for (let k = 0; k <= n; k++) out.push((ra + dr * k) * N + ca + dc * k);
+      return out;
+    }
+    function paint(list) { cells.forEach(c => c.classList.remove('on')); (list || []).forEach(i => cells[i].classList.add('on')); }
+    function check(a, b) {
+      const lc = lineCells(a, b); paint(null);
+      cells.forEach(c => c.classList.remove('anchor'));
+      if (!lc || lc.length < 2) { miss(); return; }
+      const s = lc.map(i => grid.g[i]).join(''), rs = [...s].reverse().join('');
+      const w = words.find(w => !found.has(w) && (w === s || w === rs));
+      if (w) {
+        found.add(w); const col = 'f' + words.indexOf(w);
+        lc.forEach(i => { cells[i].classList.add(col); cells[i].classList.remove('hintglow'); });
+        wl.children[words.indexOf(w)].classList.add('f'); wrong = 0;
+        h.ok(null, found.size === words.length ? 'Все слова найдены!' : 'Нашёл: ' + w); speak(w);
+        if (found.size === words.length) h.done();
+      } else miss();
+    }
+    function miss() {
+      wrong++; shake(lg);
+      if (wrong >= 2) {
+        const w = words.find(w => !found.has(w));
+        cells[grid.pos[w][0]].classList.add('hintglow');
+        h.show('Подсказка: слово «' + w + '» начинается с подсвеченной буквы'); wrong = 0;
+      } else h.bad(null);
+    }
+    const cellAt = e => { const x = document.elementFromPoint(e.clientX, e.clientY); return x && x.parentNode === lg ? x._i : null; };
+    lg.addEventListener('pointerdown', e => { const i = cellAt(e); if (i == null) return; e.preventDefault(); start = i; cur = i; paint([i]); });
+    lg.addEventListener('pointermove', e => { if (start == null) return; const i = cellAt(e); if (i == null || i === cur) return; cur = i; paint(lineCells(start, i) || [start]); });
+    const end = () => {
+      if (start == null) return;
+      const a = start, b = cur; start = cur = null;
+      if (a === b) {
+        if (anchor == null) { anchor = a; paint(null); cells[a].classList.add('anchor'); }
+        else { const s = anchor; anchor = null; check(s, a); }
+      } else { anchor = null; check(a, b); }
+    };
+    lg.addEventListener('pointerup', end);
+    lg.addEventListener('pointercancel', () => { start = cur = null; paint(null); });
+    lg.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' && e.key !== ' ') return; const i = e.target._i; if (i == null) return; e.preventDefault();
+      if (anchor == null) { anchor = i; cells[i].classList.add('anchor'); } else { const s = anchor; anchor = null; check(s, i); }
+    });
+  } },
+{ key: 'path', name: 'Тропинка', desc: 'На развилке выбери верный ответ', n: '5 развилок',
+  make() { const ids = sample(D.pool, 5); return ids.map((id, i) => ({ id, step: i, other: distract(id, 1)[0], flip: Math.random() < .5, src: [] })).map(t => (t.src = [t.id, t.other], t)); },
+  render(t, st, h) {
+    const P = [[160, 268], [92, 220], [226, 172], [96, 124], [220, 78], [160, 30]];
+    const box = el('div', { class: 'path' });
+    const s = sv('svg', { viewBox: '0 0 320 290', role: 'img', 'aria-label': 'Тропинка в саду: развилка ' + (t.step + 1) + ' из 5' });
+    let d = `M${P[0][0]} ${P[0][1] + 30} L${P[0][0]} ${P[0][1]}`;
+    for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i]; d += ` C ${a[0]} ${(a[1] + b[1]) / 2}, ${b[0]} ${(a[1] + b[1]) / 2}, ${b[0]} ${b[1]}`; }
+    // hills, trees, flowers
+    s.append(sv('path', { d: 'M0 230 C 60 200, 120 215, 170 225 S 280 200, 320 215 V290 H0z', fill: '#CFE3C0' }));
+    s.append(sv('path', { d: 'M0 255 C 80 240, 200 270, 320 248 V290 H0z', fill: '#BCD9AA' }));
+    // dead-end forks
+    for (let i = 1; i < 5; i++) { const [x, y] = P[i]; const dx = x < 160 ? -1 : 1; s.append(sv('path', { d: `M${x} ${y} q ${dx * 26} -6 ${dx * 44} -26`, stroke: '#EADBB8', 'stroke-width': 9, fill: 'none', 'stroke-linecap': 'round', opacity: .8 })); }
+    s.append(sv('path', { d, stroke: '#E9D9B4', 'stroke-width': 16, fill: 'none', 'stroke-linecap': 'round' }));
+    s.append(sv('path', { d, stroke: '#F7EEDA', 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round', 'stroke-dasharray': '2 12' }));
+    [[40, 200], [282, 150], [36, 96], [290, 250], [270, 64], [30, 160]].forEach(([x, y], k) => {
+      s.append(sv('rect', { x: x - 2, y: y, width: 4, height: 14, fill: '#8C6B3E', rx: 1 }));
+      s.append(sv('circle', { cx: x, cy: y - 2, r: 13, fill: k % 2 ? '#78B465' : '#5E9E52' }));
+    });
+    // goal: arch with dome
+    s.append(sv('path', { d: 'M136 34 V14 a24 22 0 0 1 48 0 V34 z', fill: '#FFFDF8', stroke: '#C9A35A', 'stroke-width': 2 }));
+    s.append(sv('path', { d: 'M150 34 V22 a10 10 0 0 1 20 0 V34 z', fill: '#3C7A4E' }));
+    s.append(sv('circle', { cx: 160, cy: -6, r: 3, fill: '#C9A35A' }));
+    // nodes
+    for (let i = 0; i < 5; i++) {
+      const [x, y] = P[i];
+      const passed = i < t.step;
+      s.append(sv('circle', { cx: x, cy: y, r: 11, fill: passed ? '#78B465' : '#FFFDF8', stroke: passed ? '#3C7A4E' : '#D8C79E', 'stroke-width': 2.5 }));
+      if (passed) for (let k = 0; k < 5; k++) { const a = k * 72 * Math.PI / 180; s.append(sv('circle', { cx: x + Math.cos(a) * 5, cy: y + Math.sin(a) * 5, r: 3.4, fill: '#F7EEDA' })); }
+    }
+    const mk = sv('g', { class: 'mk' });
+    mk.append(sv('circle', { cx: 0, cy: 0, r: 15, fill: '#F6D27A', opacity: .45 }));
+    mk.append(sv('circle', { cx: 0, cy: 0, r: 8, fill: '#E9A83A', stroke: '#fff', 'stroke-width': 3 }));
+    mk.style.transform = `translate(${P[t.step][0]}px,${P[t.step][1]}px)`;
+    s.append(mk);
+    box.append(s);
+    st.append(box, el('div', { style: 'height:12px' }), qcard(Q(t.id).q, 'Развилка ' + (t.step + 1) + ' из 5'));
+    st.append(el('p', { class: 'hint', text: 'По какой тропинке пойдём? Выбери верный ответ.' }));
+    const both = [{ id: t.id, correct: true }, { id: t.other, correct: false }];
+    if (t.flip) both.reverse();
+    const go = () => { const n = P[t.step + 1]; requestAnimationFrame(() => { mk.style.transform = `translate(${n[0]}px,${n[1]}px)`; }); };
+    choices(st, h, both.map((x, i) => ({ text: ans(x.id), say: ans(x.id), correct: x.correct,
+      node: el('span', {}, el('small', { text: i ? 'Правая тропинка →' : '← Левая тропинка' }), ans(x.id)) })), { onEnd: go });
+  } }
+];
+
+/* ========== screens ========== */
+const view = $('#view');
+let leaveFns = [];
+function leave() { leaveFns.forEach(f => { try { f(); } catch (e) {} }); leaveFns = []; try { speechSynthesis.cancel(); } catch (e) {} }
+
+function about() {
+  openSheet('Что здесь показано', [
+    'Площадка механик «Сада знаний»: 14 мини-игр, и каждую можно пройти по-настоящему.',
+    'Вопросы и ответы — из книги «Детям об Исламе» (ат-Тавиль), шаги омовения и молитвы — из пособия «Для начинающих», аяты — смысловой перевод Кулиева. Неверные варианты — это ответы на другие вопросы, ничего не придумано.',
+    'За верный ответ в саду вырастает листок. Арабского текста и чтения сур пока нет.'
+  ], true);
+}
+function heroBand() {
+  return `<svg class="band" viewBox="0 0 440 150" preserveAspectRatio="none" aria-hidden="true">
+  <rect width="440" height="150" fill="#DCECEC"/><circle cx="372" cy="40" r="18" fill="#F6D98A"/>
+  <path d="M0 112 C 80 86, 150 100, 220 108 S 360 84, 440 100 V150 H0z" fill="#CFE3C0"/>
+  <path d="M0 130 C 110 112, 260 140, 440 120 V150 H0z" fill="#B9D7A6"/>
+  <g fill="#FFFDF8" stroke="#D9C38F" stroke-width="1.5"><path d="M286 118 V96 a14 14 0 0 1 28 0 V118z"/><path d="M318 118 V90 a18 18 0 0 1 36 0 V118z"/></g>
+  <path d="M294 118 V102 a6 6 0 0 1 12 0 V118z M328 118 V98 a8 8 0 0 1 16 0 V118z" fill="#3C7A4E"/>
+  <circle cx="40" cy="104" r="14" fill="#78B465"/><rect x="38" y="112" width="4" height="12" fill="#8C6B3E"/>
+  <circle cx="70" cy="110" r="10" fill="#5E9E52"/><rect x="68.5" y="116" width="3" height="9" fill="#8C6B3E"/>
+  <path d="M0 150 V146 H440 V150z" fill="#F5EFE0"/></svg>`;
+}
+function openList() {
+  leave();
+  document.title = 'Площадка механик';
+  view.innerHTML = '';
+  const hero = el('header', { class: 'hero pad', html: heroBand() });
+  hero.append(el('div', { class: 'in' }, el('div', { class: 'grow' }, el('h1', { text: 'Площадка механик' }), el('p', { text: 'Сад знаний · 14 игр на настоящем материале' })), plantBox()));
+  const sndBtn = el('button', { class: 'chip', type: 'button', 'aria-pressed': String(soundOn) });
+  const sndUpd = () => { sndBtn.innerHTML = IC.sound + (soundOn ? ' Звук: вкл' : ' Звук: выкл'); sndBtn.setAttribute('aria-pressed', String(soundOn)); };
+  sndUpd(); sndBtn.addEventListener('click', () => { soundOn = !soundOn; LS.set('pik_mech_sound', soundOn); sndUpd(); drop(); });
+  hero.append(el('div', { class: 'tools' }, el('button', { class: 'chip', type: 'button', html: IC.info + ' Что здесь показано', onclick: about }), sndBtn));
+  const grid = el('nav', { class: 'grid pad', 'aria-label': 'Механики' });
+  MECH.forEach(m => grid.append(el('a', { class: 'mcard', href: '#m=' + m.key },
+    el('span', { class: 'ic', html: ico(m.key) }), el('b', { text: m.name }), el('span', { text: m.desc }), el('i', { text: m.n }))));
+  view.append(hero, grid);
+}
+
+function openGame(m) {
+  leave();
+  document.title = m.name + ' · Площадка механик';
+  view.innerHTML = '';
+  window.scrollTo(0, 0);
+  const cnt = el('div');
+  const dots = el('div', { class: 'dots' });
+  const fb = el('div', { class: 'fb', 'aria-live': 'polite' });
+  const top = el('header', { class: 'top pad' },
+    el('div', { class: 'bar' }, el('a', { class: 'back', href: '#', html: IC.back + 'к списку' }), el('div', { class: 'ttl' }, el('h1', { text: m.name }), cnt), plantBox()),
+    dots, fb);
+  const stage = el('section', { class: 'stage pad' });
+  const nextbar = el('div', { class: 'nextbar pad' });
+  const src = el('footer', { class: 'src pad' });
+  view.append(top, stage, nextbar, src);
+  let tasks, i;
+  const PRAISE = ['Верно!', 'Молодец!', 'Хорошо!', 'Так держать!', 'Отлично!'];
+  function setFb(t, k) { fb.textContent = t || ''; fb.className = 'fb' + (k ? ' ' + k : ''); }
+  function start() { tasks = m.make(); i = 0; show(); }
+  function show() {
+    leave();
+    if (i >= tasks.length) return finish();
+    stage.innerHTML = ''; nextbar.innerHTML = ''; setFb('');
+    cnt.textContent = 'Задание ' + (i + 1) + ' из ' + tasks.length;
+    dots.innerHTML = ''; tasks.forEach((_, k) => dots.append(el('span', { class: k < i ? 'd' : k === i ? 'c' : '' })));
+    src.innerHTML = ''; src.append(el('b', { text: 'Откуда материал: ' }), 'data.json → ' + tasks[i].src.join(', '));
+    let finished = false;
+    const h = {
+      ok(target, msg) { addLeaf(); drop(); setFb(msg || PRAISE[rand(PRAISE.length)], 'good'); },
+      bad(target, msg) { setFb(msg || 'Попробуй ещё', 'try'); },
+      show(msg) { setFb(msg, 'show'); },
+      say(msg) { setFb(msg, ''); },
+      done() {
+        if (finished) return; finished = true;
+        const b = el('button', { class: 'btn', type: 'button', text: i + 1 < tasks.length ? 'Дальше' : 'Готово', onclick() { i++; show(); window.scrollTo(0, 0); } });
+        nextbar.append(b); setTimeout(() => { try { b.focus({ preventScroll: true }); } catch (e) {} }, 60);
+      },
+      requeue(t) { tasks.push(Object.assign({}, t, { again: true })); cnt.textContent = 'Задание ' + (i + 1) + ' из ' + tasks.length; dots.append(el('span')); },
+      onLeave(f) { leaveFns.push(f); }
+    };
+    m.render(tasks[i], stage, h);
+  }
+  function finish() {
+    stage.innerHTML = ''; nextbar.innerHTML = ''; setFb('');
+    cnt.textContent = 'Готово'; dots.querySelectorAll('span').forEach(s => s.className = 'd');
+    src.innerHTML = ''; src.append(el('b', { text: 'Откуда материал: ' }), 'data.json (см. задания выше)');
+    stage.append(el('div', { class: 'fin' },
+      el('div', { html: '<svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="80" r="62" fill="#E2F0DA"/><path d="M44 118h62l-6 22H50z" fill="#C9A35A"/><rect x="38" y="112" width="74" height="9" rx="4" fill="#B88F45"/><path d="M75 114V44" stroke="#3C7A4E" stroke-width="5" stroke-linecap="round"/><path d="M75 96c-8-2-24-2-32-16 16-3 26 3 32 16z M75 80c8-2 24-2 32-16-16-3-26 3-32 16z M75 62c-6-2-18-3-24-14 12-2 20 3 24 14z M75 48c5-2 15-3 20-13-10-2-17 3-20 13z" fill="#78B465"/><circle cx="75" cy="40" r="7" fill="#F6D27A"/></svg>' }),
+      el('h2', { text: 'Молодец!' }), el('p', { text: 'Задания пройдены. Листков в саду: ' + leaves }),
+      el('button', { class: 'btn', type: 'button', text: 'Ещё раз', onclick: start }),
+      el('a', { class: 'btn sec', href: '#', style: 'display:grid;place-items:center;text-decoration:none;margin-top:12px', text: 'К списку' })));
+  }
+  start();
+}
+
+function route() {
+  const mm = /m=([\w-]+)/.exec(location.hash);
+  const mech = mm && MECH.find(x => x.key === mm[1]);
+  if (!ov.hidden) closeSheet();
+  if (mech) openGame(mech); else openList();
+}
+addEventListener('hashchange', route);
+route();
+</script>
+</body></html>

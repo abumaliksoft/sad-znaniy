@@ -1,0 +1,821 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><style>*,*::before,*::after{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Сад знаний</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Comfortaa:wght@700&family=Amiri&display=swap&subset=cyrillic,arabic');
+:root{
+  --paper:#fbf6ea; --paper2:#f4ecd8; --ink:#33402f; --muted:#6c7764; --line:#e3d8bf;
+  --leaf:#5f9a4f; --leaf-d:#3e7440; --leaf-l:#cfe3b8; --sky:#d6ebf3; --sun:#f6d77a;
+  --clay:#b9835a; --rose:#e48aa0; --water:#5aaed3; --water-l:#d5edf7; --gold:#f0c247;
+  --head:'Comfortaa','Nunito',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --body:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --ar:'Amiri','Geeza Pro','Noto Naskh Arabic','Times New Roman',serif;
+  --r:22px 26px 24px 28px;
+  --noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42  0 0 0 0 .36  0 0 0 0 .22  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#e9efdc;background-image:var(--noise),radial-gradient(120% 80% at 20% 0%,#f7f1df 0%,#e4ecd2 55%,#d6e4c4 100%);color:var(--ink);font-family:var(--body);font-weight:700;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #2f7fb0;outline-offset:3px;border-radius:14px}
+.saw{font-family:var(--ar);font-size:1.1em;line-height:1;font-weight:400}
+.ar{font-family:var(--ar);font-size:1.18em;line-height:1.7;font-weight:400;unicode-bidi:isolate}
+
+#app{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;margin:0 auto;background:var(--paper);background-image:var(--noise),radial-gradient(90% 60% at 80% 0%,#fffaf0 0%,rgba(255,250,240,0) 70%),radial-gradient(80% 50% at 0% 100%,#f1e7cf 0%,rgba(241,231,207,0) 70%)}
+@media (min-width:560px){
+  body{display:flex;align-items:center;justify-content:center;min-height:100vh}
+  #app{width:400px;height:min(860px,calc(100vh - 32px));border-radius:40px;box-shadow:0 0 0 10px #fdfaf2,0 0 0 11px #d9cfb6,0 24px 60px rgba(60,70,40,.25)}
+}
+.badge{position:absolute;top:calc(6px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:60;font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.75);color:#7b6f55;border:1px solid #e3d7bb;border-radius:10px;padding:2px 8px;pointer-events:none}
+
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.2;font-weight:700}
+h1{font-size:28px}
+h2{font-size:20px}
+p{margin:0}
+.muted{color:var(--muted);font-weight:600}
+
+/* buttons */
+.btn{min-height:52px;border:0;border-radius:var(--r);padding:12px 20px;font-weight:800;font-size:18px;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:transform .12s ease,box-shadow .12s ease}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(180deg,#76b25f,#4f8c45);color:#fff;box-shadow:0 4px 0 #3c6f37,0 10px 18px rgba(63,116,64,.25)}
+.btn.soft{background:#fff;border:2px solid var(--line);color:var(--ink);box-shadow:0 3px 0 #e5dac1}
+.btn.water{background:linear-gradient(180deg,#7cc3e2,#4a9cc4);color:#fff;box-shadow:0 4px 0 #3a7fa2}
+.btn[disabled]{opacity:.45;cursor:default;box-shadow:none}
+.btn.wide{width:100%}
+.icon-btn{width:48px;height:48px;border-radius:16px;border:2px solid var(--line);background:rgba(255,255,255,.85);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.icon-btn svg{width:24px;height:24px}
+.spk{width:48px;height:48px;border-radius:50%;border:2px solid #cfe3ee;background:var(--water-l);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;color:#2f7fb0}
+.spk svg{width:24px;height:24px}
+.spk.sm{width:44px;height:44px}
+.noVoice .spk{display:none}
+
+/* onboarding */
+.ob-hero{position:relative;height:190px;flex:0 0 auto;overflow:hidden}
+.ob-hero svg{position:absolute;inset:0;width:100%;height:100%}
+.ob-body{display:flex;flex-direction:column;gap:14px;padding-top:10px;padding-bottom:max(20px,env(safe-area-inset-bottom,0px))}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.choice-grid.two{grid-template-columns:1fr 1fr}
+.choice{min-height:96px;border-radius:var(--r);border:2px solid var(--line);background:#fffdf7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 6px;font-weight:800;font-size:20px;box-shadow:0 3px 0 #ebe1c9}
+.choice small{font-size:13px;color:var(--muted);font-weight:700}
+.choice svg{width:44px;height:50px}
+.choice[aria-pressed="true"]{border-color:var(--leaf);background:#eef6e3;box-shadow:0 3px 0 #9cc585}
+.qlabel{font-size:17px;font-weight:800}
+
+/* garden */
+.g-top{display:flex;align-items:center;gap:8px;padding-top:calc(26px + env(safe-area-inset-top,0px));padding-bottom:6px;position:relative;z-index:3}
+.g-top .ttl{flex:1;min-width:0}
+.g-top h1{font-size:24px}
+.g-top p{font-size:14px;color:var(--muted)}
+.scene{position:relative;flex:1 1 auto;min-height:400px;margin-top:-64px}
+.scene>svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.pl{position:absolute;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;transform:translateX(-50%)}
+.pl svg.plant{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 3px rgba(70,90,40,.18))}
+.pl .lbl{margin-top:-6px;background:rgba(255,253,246,.92);border:1.5px solid #e2d6b8;border-radius:12px;padding:3px 8px;font-size:12px;line-height:1.2;text-align:center;max-width:120px;min-height:28px;display:flex;align-items:center}
+.pl .dots{display:flex;gap:3px;justify-content:center;margin-top:3px}
+.pl .dots i{width:7px;height:7px;border-radius:50%;background:#d8ccb0}
+.pl .dots i.on{background:var(--leaf)}
+.pl.today .lbl{border-color:var(--water);background:#f2fafd}
+.pl:active svg.plant{transform:scale(.97)}
+.g-bottom{position:relative;z-index:3;padding-bottom:max(16px,env(safe-area-inset-bottom,0px));padding-top:12px;background:linear-gradient(180deg,rgba(251,246,234,0),var(--paper) 22%)}
+.today-btn{width:100%;min-height:84px;border:0;border-radius:28px 32px 26px 30px;background:linear-gradient(180deg,#7dbb64,#4c8a44);color:#fff;display:flex;align-items:center;gap:14px;padding:12px 18px;text-align:left;box-shadow:0 5px 0 #3a6c35,0 14px 24px rgba(63,116,64,.3)}
+.today-btn .t1{font-family:var(--head);font-size:24px}
+.today-btn .t2{font-size:14px;opacity:.95;font-weight:700}
+.today-btn .ic{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.today-btn .ic svg{width:34px;height:34px}
+.g-note{text-align:center;font-size:13px;color:var(--muted);margin-top:8px}
+
+/* lesson */
+.ls-top{display:flex;align-items:center;gap:10px;padding-top:calc(28px + env(safe-area-inset-top,0px));padding-bottom:8px}
+.prog{flex:1;display:flex;gap:6px}
+.prog i{flex:1;height:12px;border-radius:8px;background:#ebe2cc;position:relative;overflow:hidden}
+.prog i.on{background:linear-gradient(90deg,#6fb8d9,#4f9fc7)}
+.prog i.cur{background:#ebe2cc}
+.prog i.cur::after{content:"";position:absolute;inset:0;width:35%;background:#9fd0e6;border-radius:8px}
+.ls-body{flex:1;display:flex;flex-direction:column;gap:14px;padding-top:6px;padding-bottom:max(24px,env(safe-area-inset-bottom,0px))}
+.kicker{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#7f8c6a;font-weight:900}
+.card{background:#fffdf7;border:2px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:0 3px 0 #ece2ca}
+.qcard{display:flex;gap:12px;align-items:flex-start}
+.qcard .q{flex:1;font-size:20px;line-height:1.35;font-weight:800;white-space:pre-line}
+.hint-parent{background:#fff6dc;border:1.5px dashed #e7cf8a;border-radius:16px;padding:8px 12px;font-size:14px;color:#6d5a20}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt-row{display:flex;gap:8px;align-items:stretch}
+.opt{flex:1;min-height:58px;text-align:left;border-radius:var(--r);border:2px solid var(--line);background:#fff;padding:12px 14px;font-size:17px;line-height:1.35;font-weight:700;white-space:pre-line;box-shadow:0 3px 0 #e8dec6;transition:background .2s,border-color .2s,opacity .2s}
+.opt.ok{background:#e7f4dc;border-color:#7fb866;box-shadow:0 3px 0 #a9d18f}
+.opt.no{opacity:.45;border-style:dashed}
+.opt-row .spk{align-self:center}
+.shake{animation:shake .35s ease}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.tf-cand{font-size:18px;line-height:1.4;white-space:pre-line}
+.tf-cand b{display:block;font-size:13px;color:#7f8c6a;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.tf-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tf-btns .btn{min-height:72px;font-size:20px}
+.btn.yes{background:#e7f4dc;border:2px solid #9cc985;color:#2f5e2a;box-shadow:0 4px 0 #a9d18f}
+.btn.nope{background:#fdeee6;border:2px solid #efc2ad;color:#7a3f25;box-shadow:0 4px 0 #ecc7b5}
+.slots{min-height:70px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;padding:12px;border-radius:var(--r);border:2px dashed #cdbf9d;background:rgba(255,255,255,.55)}
+.slots .ph{color:#b5a986;font-size:15px;align-self:center}
+.tok{min-height:52px;border-radius:16px 18px 15px 19px;border:2px solid #d9cba6;background:#fff;padding:8px 14px;font-size:18px;font-weight:800;box-shadow:0 3px 0 #e1d4b3}
+.tok.placed{background:#e7f4dc;border-color:#9cc985;box-shadow:none;animation:pop .25s ease}
+.tok.used{visibility:hidden}
+.tok.glow{border-color:var(--water);box-shadow:0 0 0 4px rgba(90,174,211,.3)}
+.toks{display:flex;flex-wrap:wrap;gap:10px}
+@keyframes pop{from{transform:scale(.85)}to{transform:none}}
+.wsteps{display:flex;flex-direction:column;gap:8px}
+.wsteps{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.wslot{display:flex;align-items:center;gap:8px;min-height:44px;border-radius:14px;border:2px dashed #cdbf9d;padding:4px 8px;background:rgba(255,255,255,.5);font-size:14px;line-height:1.2}
+.wslot .n{width:26px;height:26px;border-radius:50%;background:#efe6d0;display:flex;align-items:center;justify-content:center;font-size:15px;flex:0 0 auto;color:#8a7d5c}
+.wslot.f{border-style:solid;border-color:#a9d0e3;background:#eef8fc;animation:pop .25s ease}
+.wslot.f .n{background:var(--water);color:#fff}
+.wslot.g{background:#f6f1e3;border-color:#e3d8bf;animation:none;color:#7a705a}
+.wslot.g .n{background:#cfc3a3}
+.wslot.nx{border-color:var(--water);color:#2f7fb0}
+.wtiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wtile{min-height:58px;border-radius:var(--r);border:2px solid #cfe3ee;background:#fff;display:flex;align-items:center;gap:8px;padding:8px 10px;font-size:16px;font-weight:800;text-align:left;box-shadow:0 3px 0 #d7e8f0}
+.wtile svg{width:20px;height:24px;flex:0 0 auto}
+.wtile.used{visibility:hidden}
+.wtile.glow{border-color:var(--water);box-shadow:0 0 0 4px rgba(90,174,211,.35)}
+
+.fb{position:absolute;left:0;right:0;bottom:0;z-index:20;background:#fffdf6;border-top:2px solid var(--line);border-radius:28px 28px 0 0;box-shadow:0 -10px 30px rgba(60,70,40,.18);padding-top:16px;padding-bottom:max(18px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;max-height:78%;animation:up .3s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.fb h2{font-size:22px}
+.fb.good h2{color:var(--leaf-d)}
+.fb.soft h2{color:#2f7fb0}
+.ans{white-space:pre-line;font-size:16px;line-height:1.5;font-weight:600;overflow:auto;max-height:36vh;background:#f7f1e2;border-radius:16px;padding:10px 12px}
+.ans b{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#8a7d5c;margin-bottom:2px}
+.src{font-size:12px;color:var(--muted);font-weight:600}
+
+.ls-foot{margin-top:auto;position:relative;height:120px;flex:0 0 auto;margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));margin-bottom:calc(-1*max(24px,env(safe-area-inset-bottom,0px)));pointer-events:none;overflow:hidden}
+.ls-foot .hl{position:absolute;left:-20%;right:-20%;bottom:-40px;height:90px;border-radius:50% 50% 0 0;background:radial-gradient(60% 90% at 50% 0%,#cfe3b8,#b5d69c)}
+.ls-foot .pp{position:absolute;left:50%;bottom:22px;width:84px;transform:translateX(-50%)}
+.ls-foot span{position:absolute;right:16px;bottom:14px;font-size:12px;color:#5c7a4c}
+/* result */
+.rs{align-items:center;text-align:center;background-image:linear-gradient(180deg,#d6ebf3 0%,#eef6f1 45%,rgba(251,246,234,0) 70%)}
+.rs-stage{position:relative;width:270px;height:340px;margin-top:calc(34px + env(safe-area-inset-top,0px));flex:0 0 auto}
+.rs-stage .hill{position:absolute;left:-120px;right:-120px;bottom:-30px;height:100px;border-radius:50% 50% 0 0;background:radial-gradient(60% 90% at 50% 0%,#a6cd8b,#8dbe74);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+.rs-list{width:100%;text-align:left;margin-top:14px}
+.rs-stage .pwrap{position:absolute;left:0;right:0;bottom:4px}
+.rs-stage svg.plant{width:100%;height:auto;display:block}
+.grow{animation:grow 1s cubic-bezier(.3,1.4,.5,1)}
+@keyframes grow{from{transform:scale(.8);opacity:.3;transform-origin:50% 92%}to{transform:none;opacity:1}}
+.cloud{position:absolute;left:50%;top:0;width:150px;transform:translateX(-50%);transition:opacity .6s}
+.drop{position:absolute;top:44px;width:12px;height:12px;background:var(--water);border-radius:0 50% 50% 50%;transform:rotate(45deg);opacity:0;animation:fall 1s ease-in infinite}
+@keyframes fall{0%{opacity:0;transform:translateY(0) rotate(45deg)}15%{opacity:.9}100%{opacity:0;transform:translateY(170px) rotate(45deg)}}
+.stars{display:flex;gap:12px;justify-content:center;margin:6px 0}
+.stars svg{width:46px;height:46px;opacity:0;transform:scale(.4)}
+.stars.show svg{animation:star .5s cubic-bezier(.3,1.6,.5,1) forwards}
+.stars.show svg:nth-child(2){animation-delay:.15s}
+.stars.show svg:nth-child(3){animation-delay:.3s}
+@keyframes star{to{opacity:1;transform:none}}
+.rs-txt{display:flex;flex-direction:column;gap:6px;align-items:center}
+.rs-btns{display:grid;grid-template-columns:1fr 1.3fr;gap:12px;width:100%;margin-top:auto;padding-bottom:max(20px,env(safe-area-inset-bottom,0px));padding-top:16px}
+
+/* sheet */
+.veil{position:absolute;inset:0;z-index:40;background:rgba(51,64,47,.35);display:flex;align-items:flex-end;animation:fadeonly .25s ease}
+@keyframes fadeonly{from{opacity:0}to{opacity:1}}
+.sheet{width:100%;background:var(--paper);background-image:var(--noise);border-radius:30px 30px 0 0;padding-top:18px;padding-bottom:max(20px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;max-height:88%;overflow:auto;animation:up .3s ease}
+.sheet .grip{width:44px;height:5px;border-radius:3px;background:#d8ccb0;margin:0 auto 4px}
+.sheet .plantbox{width:130px;flex:0 0 auto}
+.meter{height:12px;border-radius:8px;background:#ebe2cc;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#8cc472,#5f9a4f);border-radius:8px}
+.qlist{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.qlist div{display:flex;gap:8px;align-items:flex-start}
+.qlist .ck{width:20px;height:20px;border-radius:50%;flex:0 0 auto;margin-top:1px;background:#ebe2cc}
+.qlist .ck.on{background:var(--leaf) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M5 10.5l3 3 7-7' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/16px no-repeat}
+.info p{font-size:15px;line-height:1.5;font-weight:600}
+
+/* parent */
+.pr{background:#f6f1e4;background-image:var(--noise)}
+.pr .sec{display:flex;flex-direction:column;gap:10px}
+.pr h2{font-size:18px}
+.gate{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;text-align:center}
+.gate .ex{font-size:44px;font-family:var(--head)}
+.gate-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gate-opts .btn{min-height:64px;font-size:22px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:130px;padding:6px 2px 0}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.bar i{display:block;width:100%;max-width:30px;border-radius:9px 9px 4px 4px;background:linear-gradient(180deg,#8cc472,#5f9a4f);min-height:4px}
+.bar.zero i{background:#e3d9c1}
+.bar.today i{background:linear-gradient(180deg,#7cc3e2,#4a9cc4)}
+.bar span{font-size:12px;color:var(--muted)}
+.bar em{font-style:normal;font-size:12px;font-weight:800}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat div{background:#fffdf7;border:2px solid var(--line);border-radius:18px;padding:10px 12px}
+.stat b{display:block;font-size:24px;font-family:var(--head)}
+.stat span{font-size:13px;color:var(--muted)}
+.ask{display:flex;flex-direction:column;gap:8px}
+.ask .q{font-size:17px;font-weight:800;line-height:1.35;white-space:pre-line}
+.seg{display:flex;gap:6px;background:#efe7d3;border-radius:16px;padding:4px}
+.seg button{flex:1;min-height:48px;border:0;border-radius:12px;background:transparent;font-weight:800;font-size:16px}
+.seg button[aria-pressed="true"]{background:#fff;box-shadow:0 2px 0 #ddd0b2;color:var(--leaf-d)}
+.set-row{display:flex;flex-direction:column;gap:6px}
+.set-row label,.set-row .lab{font-size:14px;color:var(--muted)}
+.btn.danger{background:#fff;border:2px solid #e8b9a6;color:#9a3f1d}
+.btn.danger.arm{background:#9a3f1d;color:#fff;border-color:#9a3f1d}
+
+/* age variants */
+.age-s .qcard .q{font-size:24px}
+.age-s .opt{min-height:76px;font-size:21px}
+.age-s .tok{min-height:64px;font-size:22px;padding:10px 18px}
+.age-s .wtile{min-height:72px;font-size:19px}
+.age-s .btn{min-height:62px;font-size:20px}
+.age-s .choice{min-height:110px;font-size:24px}
+.age-s .today-btn{min-height:100px}
+.age-s .today-btn .t1{font-size:28px}
+.age-s .pl .lbl{font-size:13px}
+.age-s .spk{width:56px;height:56px}
+.age-s .less{display:none}
+.age-l .qcard .q{font-size:19px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition:none!important}
+  .drop{display:none}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="wc" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="wcs" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="8" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="12" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="0.8"/>
+    </filter>
+  </defs>
+</svg>
+
+<div id="app" aria-live="polite"><div class="badge">прототип</div><div id="root"></div></div>
+
+<script>
+const D={"qa":[{"id":"001","s":0,"q":"Кто твой Господь?","a":"Мой Господь — Аллах, Свят Он и Возвышен.","t":"Мой Господь — Аллах, Свят Он и Возвышен.","ar":0},{"id":"002","s":0,"q":"Где Аллах?","a":"Аллах над небесами.","t":"Аллах над небесами.","ar":0},{"id":"003","s":0,"q":"В чем право Аллаха над Его рабами?","a":"Право Аллаха над Его рабами — чтобы они поклонялись только Ему одному и не придавали Ему в сотоварищи никого.","t":"Право Аллаха над Его рабами — чтобы они поклонялись только Ему одному и не придавали Ему в сотоварищи никого.","ar":0},{"id":"006","s":0,"q":"Какая самая великая обязанность на нас?","a":"Это единобожие, то есть уединение Аллаха, Свят Он и Возвышен, в том, что присуще только Ему.","t":"Это единобожие, то есть уединение Аллаха, Свят Он и Возвышен, в том, что присуще только Ему.","ar":0},{"id":"008","s":0,"q":"Что является свидетельством единобожия и что оно означает?","a":"Свидетельство единобожия это — «Ля иляха илля-Ллах», а его смысл: «Нет истинного божества достойного поклонения, кроме Аллаха».","t":"Свидетельство единобожия это — «Ля иляха илля-Ллах», а его смысл: «Нет истинного божества достойного поклонения, кроме Аллаха».","ar":0},{"id":"010","s":0,"q":"Какой грех самый великий?","a":"Придавание Аллаху, Свят Он и Возвышен, сотоварищей (многобожие /ширк/).","t":"Придавание Аллаху, Свят Он и Возвышен, сотоварищей (многобожие /ширк/).","ar":0},{"id":"011","s":0,"q":"Что такое многобожие /ширк/?","a":"Это поклонение кому или чему-либо помимо Аллаха, Свят Он и Возвышен, или наряду с Ним.","t":"Это поклонение кому или чему-либо помимо Аллаха, Свят Он и Возвышен, или наряду с Ним.","ar":0},{"id":"016","s":1,"q":"Кто твой Пророк, да благословит его Аллах и приветствует?","a":"Посланник Аллаха Мухаммад, да благословит его Аллах и приветствует.","t":"Посланник Аллаха Мухаммад, да благословит его Аллах и приветствует.","ar":0},{"id":"018","s":1,"q":"Как зовут нашего Пророка, да благословит его Аллах и приветствует, его отца и его деда?","a":"Его зовут Мухаммад ибн Абдуллах ибн Абдуль-Мутталиб, да благословит его Аллах и приветствует.","t":"Его зовут Мухаммад ибн Абдуллах ибн Абдуль-Мутталиб, да благословит его Аллах и приветствует.","ar":0},{"id":"020","s":1,"q":"Когда и в каком городе родился Пророк (да благословит его Аллах и приветствует)?","a":"Пророк, да благословит его Аллах и приветствует, родился в год Слона в Мекке.","t":"Пророк, да благословит его Аллах и приветствует, родился в год Слона в Мекке.","ar":0},{"id":"021","s":1,"q":"Сколько лет было Пророку, да благословит и приветствует его Аллах, когда Всевышний Аллах послал его пророком?","a":"Пророку, да благословит его Аллах и приветствует, было сорок лет.","t":"Пророку, да благословит его Аллах и приветствует, было сорок лет.","ar":0},{"id":"022","s":1,"q":"Сколько лет прожил Посланник Аллаха, да благословит и приветствует его Аллах, в Мекке после начала пророчества и до переселения В Медину?","a":"Тринадцать лет.","t":"Тринадцать лет.","ar":0},{"id":"023","s":1,"q":"В какой город совершил переселение Пророк, да благословит его Аллах и приветствует?","a":"В Пророческую Медину.","t":"В Пророческую Медину.","ar":0},{"id":"024","s":1,"q":"Сколько лет прожил Пророк, да благословит его Аллах и приветствует, в Медине после переселения?","a":"Десять лет.","t":"Десять лет.","ar":0},{"id":"025","s":1,"q":"Кого мусульмане называют матерями правоверных?","a":"Жен Пророка Мухаммада, да благословит его Аллах и приветствует.","t":"Жен Пророка Мухаммада, да благословит его Аллах и приветствует.","ar":0},{"id":"026","s":1,"q":"Когда и где умер Пророк, да благословит его Аллах и приветствует, и в каком возрасте?","a":"Пророк, да благословит и приветствует его Аллах, умер в Медине в 10-ом году после хиджры, когда ему было 63 года.","t":"Пророк, да благословит и приветствует его Аллах, умер в Медине в 10-ом году после хиджры, когда ему было 63 года.","ar":0},{"id":"028","s":2,"q":"Какая у тебя религия?","a":"Моя религия – Ислам.","t":"Моя религия – Ислам.","ar":0},{"id":"029","s":2,"q":"Что означает Ислам?","a":"Покорность Аллаху посредством единобожия (таухида), подчинение Ему через повиновение, и непричастность к многобожию и многобожникам.","t":"Покорность Аллаху посредством единобожия (таухида), подчинение Ему через повиновение, и непричастность к многобожию и многобожникам.","ar":0},{"id":"031","s":2,"q":"Что является опорой Ислама?","a":"Молитва.","t":"Молитва.","ar":0},{"id":"039","s":3,"q":"Чтение какой суры в молитве является обязательным?","a":"Чтение суры «аль-Фатиха».\n\nبِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ (١)\nالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ (٢)\nالرَّحْمَنِ الرَّحِيمِ (٣)\nمَالِكِ يَوْمِ الدِّينِ (٤)\nإِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ (٥)\nاهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ (٦)\nصِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلا الضَّالِّينَ (٧)\n\nС именем Аллаха Милостивого, Милосердного\nХвала Аллаху, Господу миров,\nМилостивому, Милосердному,\nВластелину Дня воздаяния!\nТебе одному мы поклоняемся и Тебя одного молим о помощи.\nВеди нас прямым путем,\nпутем тех, кого Ты облагодетельствовал, не тех, на кого пал гнев, и не заблудших. Сура «аль-Фатиха», аят 1-7.","t":"Чтение суры «аль-Фатиха».","ar":0},{"id":"040","s":3,"q":"Что говорит молящийся в поясном поклоне (рукуъ)?","a":"سبحان ربي العظيم\nСубхана Роббия-ль-Ъазым (Пречист мой Великий Господь).","t":"سبحان ربي العظيم\nСубхана Роббия-ль-Ъазым (Пречист мой Великий Господь).","ar":1},{"id":"041","s":3,"q":"Что говорит молящийся в земном поклоне?","a":"سبحان ربي الأعلى\nСубхана Роббия-ль-Аъля (Пречист мой Высочайший Господь).","t":"سبحان ربي الأعلى\nСубхана Роббия-ль-Аъля (Пречист мой Высочайший Господь).","ar":1},{"id":"042","s":3,"q":"Что произносит молящийся в сидении между двумя суджудами?","a":"رَبِّ اغْفِرْ لِي\nРобби-гъфир ли, Робби-гъфир ли (Господь мой, прости меня. Господь мой, прости меня).","t":"رَبِّ اغْفِرْ لِي\nРобби-гъфир ли, Робби-гъфир ли (Господь мой, прости меня. Господь мой, прости меня).","ar":1},{"id":"054","s":4,"q":"Назови имена трех самых высших ангелов:","a":"Джибриль, Микаиль, Исрафиль, мир им.","t":"Джибриль, Микаиль, Исрафиль, мир им.","ar":0},{"id":"056","s":4,"q":"Кто из посланников Аллаха, называются обладателями величия?","a":"1) Нух, мир ему;\n2) Ибрахим, мир ему;\n3) Муса, мир ему;\n4) Иса, мир ему;\n5) Мухаммад, мир ему и благословение Аллаха.","t":"1) Нух, мир ему;\n2) Ибрахим, мир ему;\n3) Муса, мир ему;\n4) Иса, мир ему;\n5) Мухаммад, мир ему и благословение Аллаха.","ar":0},{"id":"058","s":4,"q":"Когда настанет Судный час, и каков довод на это?","a":"Знание об этом принадлежит только Всевышнему Аллаху, и никто, кроме Него, не ведает об этом. Доказательством этому служат слова Всевышнего:\n\n«Воистину, только Аллах обладает знанием о Часе…» Сура «Лукман», аят 34.","t":"Знание об этом принадлежит только Всевышнему Аллаху, и никто, кроме Него, не ведает об этом.","ar":0},{"id":"059","s":4,"q":"Что называется Обителью Щедрот и сколько в ней ворот?","a":"Обитель Щедрот — это Рай (аль-Джанна), и у нее восемь врат.","t":"Обитель Щедрот — это Рай (аль-Джанна), и у нее восемь врат.","ar":0},{"id":"060","s":4,"q":"Какая самая великая милость в Раю?","a":"Лицезрение Всевышнего Аллаха.","t":"Лицезрение Всевышнего Аллаха.","ar":0},{"id":"061","s":4,"q":"Обладатели каких нравственных качеств будут большинством обитателей Рая?","a":"Обладатели богобоязненности и благонравия.","t":"Обладатели богобоязненности и благонравия.","ar":0},{"id":"062","s":4,"q":"Что называется Обителью Мук и Унижений и сколько у нее ворот?","a":"Это – Ад. Ворот у него – семь.","t":"Это – Ад. Ворот у него – семь.","ar":0},{"id":"063","s":4,"q":"Что такое ихсан?","a":"Это поклоняться Аллаху так, будто ты видишь Его, а если ты Его не видишь, то, не забывая о том, что Он, поистине, видит тебя.","t":"Это поклоняться Аллаху так, будто ты видишь Его, а если ты Его не видишь, то, не забывая о том, что Он, поистине, видит тебя.","ar":0},{"id":"068","s":5,"q":"Как называется твоя Великая Книга, и сколько в ней джузов?","a":"Это Священный Коран, и в ней 30 джузов.","t":"Это Священный Коран, и в ней 30 джузов.","ar":0},{"id":"073","s":5,"q":"Какая самая лучшая сура в Коране? Прочитай ее наизусть.","a":"Это сура «аль-Фатиха» /«Открывающая (Книгу)»/.\nبِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ (١)\nالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ (٢)\nالرَّحْمَنِ الرَّحِيمِ (٣)\nمَالِكِ يَوْمِ الدِّينِ (٤)\nإِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ (٥)\nاهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ (٦)\nصِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلا الضَّالِّينَ (٧)\nС именем Аллаха Милостивого, Милосердного\nХвала Аллаху, Господу миров,\nМилостивому, Милосердному,\nВластелину Дня воздаяния!\nТебе одному мы поклоняемся и Тебя одного молим о помощи.\nВеди нас прямым путем,\nпутем тех, кого Ты облагодетельствовал, не тех, на кого пал гнев, и не заблудших.","t":"Это сура «аль-Фатиха» /«Открывающая (Книгу)»/.","ar":0},{"id":"074","s":5,"q":"Какая самая длинная сура в Коране?","a":"Это сура «аль-Бакъара».","t":"Это сура «аль-Бакъара».","ar":0},{"id":"075","s":5,"q":"Какая самая короткая сура в Коране? Прочитай ее наизусть.","a":"Это сура «аль-Каусар».\nإِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ\nفَصَلِّ لِرَبِّكَ وَانْحَرْ\nإِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ\nМы даровали тебе Изобилие (реку в Раю, которая называется аль-Каусар).\nПосему совершай намаз ради своего Господа и закалывай жертву.\nВоистину, твой ненавистник сам окажется бездетным.","t":"Это сура «аль-Каусар».","ar":0},{"id":"078","s":5,"q":"Какое нравственное качество является самым лучшим, и какое из них является самым худшим?","a":"Самое лучшее нравственное качество в человеке — правдивость (честность), а самое худшее — это лживость.","t":"Самое лучшее нравственное качество в человеке — правдивость (честность), а самое худшее — это лживость.","ar":0},{"id":"049","s":-1,"q":"Дай определение поста (ас-сыям)?","a":"Это поклонение Аллаху посредством намеренного воздержания от принятия пищи от рассвета до заката.","t":"Это поклонение Аллаху посредством намеренного воздержания от принятия пищи от рассвета до заката.","ar":0},{"id":"064","s":-1,"q":"Кто из людей более других достоин проявления к ним благочестия и почтения с твоей стороны?","a":"Это – родители.","t":"Это – родители.","ar":0},{"id":"066","s":-1,"q":"Какое дело наиболее любимо Аллахом?","a":"Молитва, совершенная в ее время, затем благодеяние к родителям, а затем усердие (джихад) на пути Аллаха.","t":"Молитва, совершенная в ее время, затем благодеяние к родителям, а затем усердие (джихад) на пути Аллаха.","ar":0},{"id":"080","s":-1,"q":"Кто твой самый первый враг?","a":"Проклятый Шайтан.","t":"Проклятый Шайтан.","ar":0},{"id":"082","s":-1,"q":"Какая самая опасная болезнь сердца?","a":"Это лицемерие (ан-нифакъ).","t":"Это лицемерие (ан-нифакъ).","ar":0},{"id":"083","s":-1,"q":"Какие из групповых обязательных молитв являются самыми тяжелыми для лицемеров (мунафиков)?","a":"Рассветная и ночная молитвы.","t":"Рассветная и ночная молитвы.","ar":0},{"id":"085","s":-1,"q":"Что в человеке является самым опасным для него самого и для других?","a":"Это язык.","t":"Это язык.","ar":0},{"id":"094","s":-1,"q":"Какой рукой обязан есть и пить мусульманин?","a":"Мусульманин ест и пьет правой рукой.","t":"Мусульманин ест и пьет правой рукой.","ar":0},{"id":"097","s":-1,"q":"Что нужно сказать тому, кто чихнул и восхвалил Аллаха?","a":"Нужно сказать ему: «Ярхамука-Ллах» /да помилует тебя Аллах/. Женщине говорится: «Ярхамуки-Ллях».","t":"Нужно сказать ему: «Ярхамука-Ллах» /да помилует тебя Аллах/.","ar":0},{"id":"099","s":-1,"q":"Какие места являются самыми любимыми для Аллаха, и какие места – самыми нелюбимыми?","a":"Самыми любимыми местами для Аллаха являются мечети, а самыми нелюбимыми – рынки.","t":"Самыми любимыми местами для Аллаха являются мечети, а самыми нелюбимыми – рынки.","ar":0},{"id":"100","s":-1,"q":"Какой день является лучшим днем недели, какой – лучшим днем в году?","a":"Лучшим днем недели является пятница, а лучшим днем года – день Арафа.","t":"Лучшим днем недели является пятница, а лучшим днем года – день Арафа.","ar":0},{"id":"101","s":-1,"q":"Какая ночь является лучшей в году? Какой месяц является лучшим в году?","a":"Лучшая ночь в году – это ночь Предопределения (Ляйляту-ль- Къадр), а лучший месяц года – это Рамадан.","t":"Лучшая ночь в году – это ночь Предопределения (Ляйляту-ль- Къадр), а лучший месяц года – это Рамадан.","ar":0},{"id":"088","s":-1,"q":"Какие слова являются сокровищем Рая?","a":"لا حول ولاقوة إلا بالله\n/Ля хауля уа ля къууата илля би-Лляхи/\nНет силы и мощи кроме как у Аллаха.","t":"لا حول ولاقوة إلا بالله\n/Ля хауля уа ля къууата илля би-Лляхи/\nНет силы и мощи кроме как у Аллаха.","ar":1},{"id":"091","s":-1,"q":"Какую мольбу нужно произносить перед сном?","a":"بسمك اللهم أموت وأحيا\n/Бисмика Аллахумма амуту уа ахья/\nС именем твоим, о Аллах, я умираю и оживаю.","t":"بسمك اللهم أموت وأحيا\n/Бисмика Аллахумма амуту уа ахья/\nС именем твоим, о Аллах, я умираю и оживаю.","ar":1}],"wudu":["Иметь намерение в душе на совершение омовения.","Упомянуть имя Аллаха, сказав: «бисми Ллях».","Помыть кисти рук.","Прополоскать рот и нос, один раз (как в случае с большим омовением).","Омыть лицо и протереть бороду (тому, у кого она есть), один раз.","Омыть руки от кончиков пальцев и до локтей включительно, начиная с правой руки, протирая между их пальцами, один раз.","Протереть голову влажными руками с передней стороны назад и обратно, затем протереть ушные раковины, внутри и снаружи, один раз.","И в конце омыть ноги снизу по щиколотки включительно, начиная с правой ноги, протирая между их пальцами, один раз."],"wuduShort":["Намерение","«Бисми Ллях»","Кисти рук","Рот и нос","Лицо","Руки до локтей","Голова и уши","Ноги до щиколоток"],"wuduSrc":"Пособие «Для начинающих», «Малое омовение»"};
+
+/* ---------- темы и растения ---------- */
+const TOPICS=[
+  {title:'Кто наш Господь?',plant:'olive',name:'Олива',g:'f'},
+  {title:'Кто наш Пророк ﷺ?',plant:'palm',name:'Финиковая пальма',g:'f'},
+  {title:'Какова наша религия?',plant:'pomegranate',name:'Гранат',g:'m'},
+  {title:'Молитва',plant:'rose',name:'Роза',g:'f',wudu:true},
+  {title:'Иман и Ихсан',plant:'fig',name:'Инжир',g:'m'},
+  {title:'Священный Коран',plant:'lemon',name:'Лимон',g:'m'}
+];
+const STAGES={tree:['росток','куст','дерево','дерево с плодами'],rose:['росток','кустик','куст с бутонами','цветущий куст']};
+const stageName=(t,s)=>(TOPICS[t].plant==='rose'?STAGES.rose:STAGES.tree)[s];
+const QA={};D.qa.forEach(x=>QA[x.id]=x);
+const poolOf=t=>D.qa.filter(x=>x.s===t);
+const totalOf=t=>poolOf(t).length+(TOPICS[t].wudu?1:0);
+
+/* ---------- состояние ---------- */
+const KEY='sad-znaniy-proto-v1';
+const fresh=()=>({age:null,who:'solo',stages:[0,0,0,0,0,0],learned:{},days:{},voice:true,sound:false,minutes:10,last:-1,recent:[]});
+let S=fresh();
+function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S=Object.assign(fresh(),o);}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function wipe(){try{localStorage.removeItem(KEY);}catch(e){}S=fresh();}
+const dkey=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const learnedIn=t=>poolOf(t).filter(x=>S.learned[x.id]).length+(TOPICS[t].wudu&&S.learned.wudu?1:0);
+
+/* ---------- утилиты ---------- */
+const $=s=>document.querySelector(s);
+const root=()=>document.getElementById('root');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AR_RUN=/([؀-ۿݐ-ݿﭐ-ﷹﹰ-﻿][؀-ۿݐ-ݿﭐ-ﷹﹰ-﻿\sً-ٟ().,!؟،]*[؀-ۿݐ-ݿﭐ-ﷹﹰ-﻿)!])/g;
+const fmt=s=>esc(s).replace(AR_RUN,'<span class="ar" dir="rtl" lang="ar">$1</span>').replace(/ﷺ/g,'<span class="saw">ﷺ</span>');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const reduced=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
+
+/* озвучка: только по нажатию, ru-RU, без ошибок, если голосов нет */
+let SAY=[];
+function sayBtn(text,cls){SAY.push(text);return `<button class="spk ${cls||''}" data-act="say" data-say="${SAY.length-1}" aria-label="Послушать">${IC.spk}</button>`;}
+function speak(text){
+  try{
+    if(!S.voice)return;
+    const ss=window.speechSynthesis;
+    if(!ss||typeof SpeechSynthesisUtterance==='undefined')return;
+    let t=String(text).replace(/ﷺ/g,', да благословит его Аллах и приветствует,').replace(/[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿ً-ٟ]+/g,' ').replace(/[\/«»]/g,' ').replace(/\s+/g,' ').trim();
+    if(!t)return;
+    ss.cancel();
+    const u=new SpeechSynthesisUtterance(t);u.lang='ru-RU';
+    const v=(ss.getVoices()||[]).find(v=>/^ru/i.test(v.lang));if(v)u.voice=v;
+    u.rate=S.age==='s'?0.9:1;
+    ss.speak(u);
+  }catch(e){}
+}
+function hush(){try{window.speechSynthesis&&window.speechSynthesis.cancel();}catch(e){}}
+/* звук капли: один короткий тон WebAudio, без мелодии, по умолчанию выключен */
+let AC=null;
+function drip(){
+  if(!S.sound)return;
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();
+    o.type='sine';o.frequency.setValueAtTime(950,t);o.frequency.exponentialRampToValueAtTime(380,t+.14);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.045,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.2);
+    o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.22);
+  }catch(e){}
+}
+
+/* ---------- иконки ---------- */
+const IC={
+  spk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
+  close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="3" fill="currentColor" fill-opacity=".12"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>',
+  info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg>',
+  drop:'<svg viewBox="0 0 20 24"><path d="M10 1.5C10 1.5 2.5 10 2.5 15a7.5 7.5 0 0 0 15 0C17.5 10 10 1.5 10 1.5z" fill="#5aaed3"/><path d="M6.5 15.5a3.5 3.5 0 0 0 3 3.3" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/></svg>',
+  can:'<svg viewBox="0 0 40 40" fill="none"><path d="M20 4C20 4 9 16 9 23a11 11 0 0 0 22 0C31 16 20 4 20 4z" fill="#fff" opacity=".95"/><path d="M15 24a5 5 0 0 0 4.5 5" stroke="#5aaed3" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  star:'<svg viewBox="0 0 48 48"><path d="M24 4l5.9 12.6 13.6 1.7-10 9.4 2.6 13.5L24 34.6 11.9 41.2l2.6-13.5-10-9.4 13.6-1.7z" fill="#f2c94c" stroke="#d9a72a" stroke-width="2" stroke-linejoin="round"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  cross:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>'
+};
+IC.check=IC.check.replace('<svg','<svg width="24" height="24"');IC.cross=IC.cross.replace('<svg','<svg width="24" height="24"');
+
+/* ---------- растения (SVG, только растения) ---------- */
+const C=(x,y,r,f,o)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${o!=null?` opacity="${o}"`:''}/>`;
+function treeBody(kind,stage){
+  const fruit=stage>=3, buds=stage===2;
+  let s='';
+  if(kind==='olive'){
+    s+=`<path d="M60 129C57 117 63 108 58 97C55 89 60 82 58 74" stroke="#8b7259" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M59 100C66 94 71 88 78 83M58 92C51 86 47 82 40 78" stroke="#8b7259" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+    s+=`<g filter="url(#wc)">${C(38,72,17,'#93ac7c',.92)}${C(60,58,23,'#9fb688',.92)}${C(83,70,18,'#8ea777',.92)}${C(49,84,13,'#87a06f',.9)}${C(74,84,13,'#93ab7b',.9)}<ellipse cx="52" cy="46" rx="13" ry="5" transform="rotate(-22 52 46)" fill="#c4d2a8" opacity=".6"/></g>`;
+    if(fruit)[[40,78],[52,66],[66,74],[80,64],[72,86],[47,88],[60,52],[86,76]].forEach(([x,y])=>s+=`<ellipse cx="${x}" cy="${y}" rx="2.4" ry="3.4" transform="rotate(25 ${x} ${y})" fill="#5d6b34"/>`);
+  }else if(kind==='palm'){
+    s+=`<path d="M60 129C59 108 63 80 63 48" stroke="#a5805a" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M60 129C59 108 63 80 63 48" stroke="#7d5c3d" stroke-width="8" fill="none" stroke-dasharray="2 5"/>`;
+    const fr=[[16,66,30,40],[26,34,40,30],[50,18,52,26],[82,18,74,26],[100,34,88,30],[108,64,96,42],[36,60,40,46],[90,60,84,46]];
+    s+='<g filter="url(#wc)">';
+    fr.forEach(([ex,ey,mx,my],i)=>{const c=i%2?'#6aa456':'#4f8c45';const dx=(ey-48)*.18,dy=(63-ex)*.18;
+      s+=`<path d="M63 48Q${mx+dx} ${my+dy} ${ex} ${ey}Q${mx-dx} ${my-dy} 63 48Z" fill="${c}"/>`;});
+    s+='</g>';
+    if(fruit)[[55,56],[58,60],[61,57],[67,57],[70,61],[73,57],[57,64],[71,65]].forEach(([x,y],i)=>s+=C(x,y,3.2,i%2?'#c27430':'#a85a24'));
+    else if(buds)s+=`<path d="M57 54l-2 8M69 54l2 8" stroke="#c9a15b" stroke-width="2" stroke-linecap="round"/>`;
+  }else if(kind==='pomegranate'){
+    s+=`<path d="M60 129C60 112 58 101 60 86M60 102C66 96 71 91 75 86M60 106C54 100 50 95 46 90" stroke="#7b5a40" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+    s+=`<g filter="url(#wc)">${C(60,64,26,'#5f9651',.95)}${C(38,76,16,'#679e57',.92)}${C(82,76,16,'#5a8f4d',.92)}${C(46,54,14,'#6fa65d',.9)}${C(74,52,14,'#629a53',.9)}<ellipse cx="52" cy="46" rx="13" ry="5" transform="rotate(-22 52 46)" fill="#93c47a" opacity=".55"/></g>`;
+    if(fruit)[[42,78],[68,60],[82,82],[56,86],[58,46],[34,64]].forEach(([x,y])=>s+=`${C(x,y,5.6,'#d2473b')}<path d="M${x-2} ${y-5}l1 -2.6 1 1.6 1-1.6 1 2.6z" fill="#a8322a"/>${C(x-1.8,y-1.6,1.4,'#f08a7d',.8)}`);
+    else if(buds)[[44,74],[70,58],[80,80]].forEach(([x,y])=>s+=`<path d="M${x} ${y+3}l-3-6 3 2 3-2z" fill="#e0653f"/>`);
+  }else if(kind==='rose'){
+    [[60,129,40,88],[60,129,58,74],[60,129,82,90],[60,129,48,100],[60,129,72,100]].forEach(([a,b,c,d])=>s+=`<path d="M${a} ${b}Q${(a+c)/2+(c>a?-6:6)} ${(b+d)/2} ${c} ${d}" stroke="#4f7d3d" stroke-width="2.6" fill="none" stroke-linecap="round"/>`);
+    s+='<g filter="url(#wc)">';
+    [[42,96,-30],[50,84,20],[56,104,-20],[66,86,30],[76,98,-25],[80,84,15],[62,72,-10],[38,86,25],[70,108,10],[46,112,-15],[84,106,20],[58,92,0]].forEach(([x,y,r],i)=>s+=`<ellipse cx="${x}" cy="${y}" rx="8" ry="4.6" transform="rotate(${r} ${x} ${y})" fill="${i%2?'#6e9c58':'#5a8a49'}"/>`);
+    s+='</g>';
+    if(fruit)[[40,86],[58,72],[82,88],[50,100],[72,98]].forEach(([x,y])=>{for(let k=0;k<5;k++){const a=k*1.2566-1.57;s+=C((x+Math.cos(a)*4.2).toFixed(1),(y+Math.sin(a)*4.2).toFixed(1),4.2,k%2?'#f2a7b9':'#ec93aa');}s+=`${C(x,y,3.6,'#de6f8b')}${C(x,y,1.8,'#f7c34f')}`;});
+    else if(buds)[[40,86],[58,72],[82,88]].forEach(([x,y])=>s+=`<ellipse cx="${x}" cy="${y}" rx="3.6" ry="5" fill="#e2718b"/><path d="M${x-3.5} ${y+2}q3.5 5 7 0" fill="#5a8a49"/>`);
+  }else if(kind==='fig'){
+    s+=`<path d="M60 129C61 114 57 104 60 90M60 104C67 98 73 93 79 88M59 108C52 101 47 96 41 92" stroke="#8f7f6d" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+    s+='<g filter="url(#wc)">';
+    [[40,74,16,'#6aa35a'],[60,60,20,'#5e9a52'],[82,72,16,'#73ab60'],[50,86,12,'#63a055'],[72,86,12,'#5a944e'],[60,78,14,'#6fa95d']].forEach(([x,y,r,c])=>{
+      s+=`<path d="M${x} ${y-r}C${x+r*.6} ${y-r*.9} ${x+r*.4} ${y-r*.3} ${x+r} ${y-r*.2}C${x+r*.9} ${y+r*.5} ${x+r*.3} ${y+r*.4} ${x} ${y+r}C${x-r*.3} ${y+r*.4} ${x-r*.9} ${y+r*.5} ${x-r} ${y-r*.2}C${x-r*.4} ${y-r*.3} ${x-r*.6} ${y-r*.9} ${x} ${y-r}Z" fill="${c}" opacity=".93"/>`;});
+    s+=`<ellipse cx="54" cy="48" rx="13" ry="5" transform="rotate(-22 54 48)" fill="#a7d08e" opacity=".5"/></g>`;
+    s+=`<path d="M60 44V76M40 62V84M82 60V82" stroke="#4d8443" stroke-width="1.2" opacity=".5"/>`;
+    if(fruit)[[44,80],[66,70],[80,80],[54,94],[70,94],[36,68]].forEach(([x,y])=>s+=`<path d="M${x} ${y-6}C${x+5} ${y-2} ${x+5} ${y+5} ${x} ${y+5}C${x-5} ${y+5} ${x-5} ${y-2} ${x} ${y-6}Z" fill="#7d4f80"/>${C(x-1.5,y+1,1.3,'#b58ab6',.8)}`);
+    else if(buds)[[44,80],[66,70],[80,80]].forEach(([x,y])=>s+=C(x,y,3,'#9bc37a'));
+  }else if(kind==='lemon'){
+    s+=`<path d="M60 129C60 114 59 104 60 92M60 106C66 100 70 96 74 92M60 108C54 102 50 98 46 94" stroke="#7a5a3f" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+    s+=`<g filter="url(#wc)">${C(60,66,27,'#418649',.95)}${C(40,76,16,'#4b9150',.92)}${C(80,76,16,'#3f8048',.92)}${C(48,54,13,'#4f9a55',.9)}${C(72,52,13,'#468c4d',.9)}<ellipse cx="52" cy="48" rx="13" ry="5" transform="rotate(-22 52 48)" fill="#86c07a" opacity=".5"/></g>`;
+    if(fruit)[[42,76],[66,58],[82,80],[56,86],[50,62],[74,72]].forEach(([x,y])=>s+=`<ellipse cx="${x}" cy="${y}" rx="5" ry="4" fill="#f3cf3f" stroke="#d6a92a" stroke-width="1"/>${C(x-1.6,y-1.2,1.2,'#fff3b0',.9)}`);
+    else if(buds)[[42,76],[66,58],[82,80]].forEach(([x,y])=>s+=`${C(x,y,2.6,'#fffaf0')}${C(x,y,1,'#f3cf3f')}`);
+  }
+  return s;
+}
+function sprout(){
+  return `<path d="M60 129C60 118 58 106 60 93" stroke="#5f8f45" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+  <path d="M60 104C46 98 36 101 29 87C46 82 57 90 60 104Z" fill="#7cb562" filter="url(#wc)"/>
+  <path d="M60 97C67 83 80 82 89 71C75 67 62 76 60 97Z" fill="#62a050" filter="url(#wc)"/>
+  <path d="M59 102C50 97 42 95 36 90M61 94C68 86 76 81 84 75" stroke="#4f8a3d" stroke-width="1" fill="none" opacity=".5"/>`;
+}
+function plantSVG(t,stage,cls){
+  const kind=TOPICS[t].plant;
+  let body;
+  if(stage<=0)body=sprout();
+  else if(stage===1)body=`<g transform="translate(60 129) scale(${kind==='rose'?.72:.58}) translate(-60 -129)">${treeBody(kind,1)}</g>`;
+  else body=treeBody(kind,stage);
+  return `<svg class="plant ${cls||''}" viewBox="0 0 120 140" aria-hidden="true" focusable="false">
+    <ellipse cx="60" cy="131" rx="36" ry="7" fill="#a5774f" opacity=".45" filter="url(#wc)"/>
+    <ellipse cx="60" cy="129.5" rx="26" ry="4" fill="#c69a6b" opacity=".55"/>${body}</svg>`;
+}
+
+/* ---------- фоны ---------- */
+function gardenBG(){
+  return `<svg class="bg" viewBox="0 0 390 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6f1"/><stop offset=".55" stop-color="#eaf3ee"/><stop offset="1" stop-color="#f8f2e2"/></linearGradient></defs>
+  <rect width="390" height="640" fill="url(#sky)"/>
+  <circle cx="318" cy="118" r="62" fill="#fbe8b2" opacity=".55" filter="url(#wcs)"/>
+  <circle cx="318" cy="118" r="32" fill="#f6d97f"/>
+  <g fill="#fff" opacity=".85" filter="url(#wcs)"><ellipse cx="78" cy="110" rx="48" ry="16"/><ellipse cx="104" cy="98" rx="28" ry="16"/><ellipse cx="236" cy="168" rx="40" ry="12"/><ellipse cx="256" cy="160" rx="22" ry="12"/></g>
+  <path d="M0 268C60 238 120 232 190 248S320 236 390 222V640H0Z" fill="#c9dfb3" opacity=".9" filter="url(#wcs)"/>
+  <g fill="#e6dcc6" opacity=".95"><path d="M262 240a16 16 0 0 1 32 0z"/><rect x="262" y="239" width="32" height="14"/><rect x="300" y="214" width="5" height="39"/><path d="M299 216l3.5-8 3.5 8z"/><path d="M278 224v-6" stroke="#e6dcc6" stroke-width="1.5"/></g>
+  <path d="M0 330C70 296 150 300 220 316S340 300 390 288V640H0Z" fill="#a9cf8e" filter="url(#wcs)"/>
+  <path d="M-10 420C40 380 120 372 200 392S330 380 400 360" stroke="#d8eef7" stroke-width="14" fill="none" opacity=".9" filter="url(#wc)" stroke-linecap="round"/>
+  <path d="M0 470C80 430 170 432 250 448S350 438 390 426V640H0Z" fill="#91c176" filter="url(#wcs)"/>
+  <path d="M0 580C90 548 200 552 280 566S370 556 390 552V640H0Z" fill="#7db466" filter="url(#wcs)"/>
+  <g stroke="#6aa356" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M30 520l3-9M36 522l-1-10M180 500l2-8M186 502l-2-8M350 510l3-9M356 512l-1-9M110 610l2-9M116 612l-2-8M300 600l3-8"/></g>
+  <g>${[[48,500,'#f3cf5a'],[160,470,'#fff'],[334,488,'#f3a1b4'],[90,598,'#fff'],[250,592,'#f3cf5a'],[370,600,'#fff']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="3.2" fill="${c}"/><circle cx="${x}" cy="${y}" r="1.2" fill="#e8a83a"/>`).join('')}</g>
+  </svg>`;
+}
+function heroBG(){
+  return `<svg viewBox="0 0 390 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6f1"/><stop offset="1" stop-color="#f6f1e0"/></linearGradient></defs>
+  <rect width="390" height="190" fill="url(#sky2)"/>
+  <circle cx="300" cy="64" r="44" fill="#fbe8b2" opacity=".6" filter="url(#wcs)"/><circle cx="300" cy="64" r="24" fill="#f6d97f"/>
+  <g fill="#fff" opacity=".85" filter="url(#wcs)"><ellipse cx="80" cy="56" rx="40" ry="13"/><ellipse cx="100" cy="46" rx="22" ry="12"/></g>
+  <path d="M0 150C80 118 170 120 240 134S350 124 390 116V190H0Z" fill="#a9cf8e" filter="url(#wcs)"/>
+  <path d="M0 176C90 156 220 158 390 168V190H0Z" fill="#8fc076" filter="url(#wcs)"/>
+  <g transform="translate(150 50) scale(.75)">${treeBody('olive',3)}</g>
+  <g transform="translate(76 92) scale(.5)">${treeBody('palm',2)}</g>
+  <g transform="translate(250 96) scale(.48)">${treeBody('rose',3)}</g>
+  </svg>`;
+}
+
+/* ---------- маршрутизация ---------- */
+let VIEW='onboard', L=null, PG=null;
+function applyAge(){
+  const a=document.getElementById('app');
+  a.classList.remove('age-s','age-m','age-l');a.classList.add('age-'+(S.age||'m'));
+  a.classList.toggle('noVoice',!S.voice);
+}
+function go(v,arg){
+  hush();SAY=[];VIEW=v;applyAge();
+  const r=root();
+  if(v==='onboard')r.innerHTML=vOnboard();
+  else if(v==='garden')r.innerHTML=vGarden();
+  else if(v==='lesson')r.innerHTML=vLesson();
+  else if(v==='result')r.innerHTML=vResult(arg);
+  else if(v==='parent')r.innerHTML=vParent(arg);
+  const sc=r.querySelector('.screen');if(sc)sc.scrollTop=0;
+  if(v==='result')runResult(arg);
+  if(v==='lesson'&&arg&&arg.auto)autoSay();
+}
+
+/* ---------- 1. первый запуск ---------- */
+let OB={age:null,who:'solo'};
+function vOnboard(){
+  const ages=[['s','4–6','мне 4–6',0],['m','7–9','мне 7–9',1],['l','10–12','мне 10–12',2]];
+  return `<section class="screen" aria-label="Первый запуск">
+  <div class="ob-hero">${heroBG()}</div>
+  <div class="ob-body pad">
+    <div class="row between"><h1>Ас-саляму алейкум!</h1>${sayBtn('Ас-саляму алейкум! Добро пожаловать в Сад знаний. Сколько тебе лет?')}</div>
+    <p class="muted less">Добро пожаловать в «Сад знаний». Здесь каждое занятие помогает расти твоему саду.</p>
+    <div class="row between"><span class="qlabel">Сколько тебе лет?</span>${sayBtn('Сколько тебе лет? Четыре — шесть, семь — девять или десять — двенадцать.','sm')}</div>
+    <div class="choice-grid" role="group" aria-label="Возраст">
+      ${ages.map(([k,l,al,st])=>`<button class="choice" data-act="ob-age" data-v="${k}" aria-pressed="${OB.age===k}" aria-label="${al}">${plantSVG(5,st+0)}<span>${l}</span></button>`).join('')}
+    </div>
+    <p class="muted" style="font-size:14px">${OB.age==='s'?'Для малышей: крупные кнопки, всё можно послушать, меньше текста.':OB.age==='l'?'Для старших: больше вопросов и полные ответы.':OB.age==='m'?'Короткие игры и ответы с объяснением.':'Выбери, и сад подстроится под тебя.'}</p>
+    <div class="row between"><span class="qlabel">Кто играет?</span>${sayBtn('Кто играет? Ты сам или вместе с родителем?','sm')}</div>
+    <div class="choice-grid two" role="group" aria-label="Кто играет">
+      <button class="choice" data-act="ob-who" data-v="solo" aria-pressed="${OB.who==='solo'}"><span>Я сам</span><small>играю один</small></button>
+      <button class="choice" data-act="ob-who" data-v="parent" aria-pressed="${OB.who==='parent'}"><span>С родителем</span><small>читаем вместе</small></button>
+    </div>
+    <button class="btn primary wide" data-act="ob-start" ${OB.age?'':'disabled'}>Начать</button>
+  </div></section>`;
+}
+
+/* ---------- 2. сад ---------- */
+const POS=[ // left%, bottom%, width%
+  [18,37,31],[50,40,31],[82,37,31],
+  [18,3,37],[50,0,37],[82,3,37]];
+function dayTopic(skip){
+  let best=-1,bk=1e9;
+  for(let i=0;i<6;i++){if(i===skip)continue;const k=S.stages[i]*10+((i-S.last-1+12)%6);if(k<bk){bk=k;best=i;}}
+  return best;
+}
+function vGarden(){
+  const td=dayTopic();
+  const today=S.days[dkey()]||0;
+  const order=[0,1,2,3,4,5];
+  return `<section class="screen" aria-label="Сад">
+  <div class="g-top pad">
+    <div class="ttl"><h1>Твой сад</h1><p class="less">Ас-саляму алейкум! Нажми на растение.</p></div>
+    <button class="icon-btn" data-act="info" aria-label="Что здесь показано">${IC.info}</button>
+    <button class="icon-btn" data-act="parent" aria-label="Для родителей">${IC.lock}</button>
+  </div>
+  <div class="scene">${gardenBG()}
+    ${order.map(i=>{const [l,b,w]=POS[i];return `<button class="pl ${i===td?'today':''}" style="left:${l}%;bottom:${b}%;width:${w}%;z-index:${i<3?1:2}" data-act="plant" data-t="${i}" aria-label="${esc(TOPICS[i].name+': '+TOPICS[i].title+', '+stageName(i,S.stages[i]))}">
+      ${plantSVG(i,S.stages[i])}<span class="lbl">${fmt(TOPICS[i].title)}</span>
+      <span class="dots">${[1,2,3].map(n=>`<i class="${S.stages[i]>=n?'on':''}"></i>`).join('')}</span></button>`;}).join('')}
+  </div>
+  <div class="g-bottom pad">
+    <button class="today-btn" data-act="start" data-t="${td}">
+      <span class="ic">${IC.can}</span>
+      <span><span class="t1">Занятие дня</span><br><span class="t2">${fmt(TOPICS[td].title)} · 3 игры</span></span>
+    </button>
+    <p class="g-note">${today?`Сегодня занятий: ${today}. Сад растёт!`:'Одно занятие — и растение подрастёт.'}</p>
+  </div>
+  ${PG!=null?vPlantSheet(PG):''}
+  </section>`;
+}
+
+/* ---------- 5. растение ---------- */
+function vPlantSheet(t){
+  const n=totalOf(t),k=learnedIn(t),st=S.stages[t];
+  const qs=poolOf(t);
+  return `<div class="veil" data-act="close-sheet"><div class="sheet pad" role="dialog" aria-label="${esc(TOPICS[t].name)}" data-stop="1">
+    <div class="grip"></div>
+    <div class="row" style="align-items:flex-end;gap:14px">
+      <div class="plantbox">${plantSVG(t,st)}</div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+        <span class="kicker">${esc(TOPICS[t].name)} · ${stageName(t,st)}</span>
+        <h2>${fmt(TOPICS[t].title)}</h2>
+        <span class="muted" style="font-size:15px">Выучено: ${k} из ${n}</span>
+        <div class="meter"><i style="width:${Math.round(k/n*100)}%"></i></div>
+      </div>
+      ${sayBtn(TOPICS[t].title+'. Выучено '+k+' из '+n+'.','sm')}
+    </div>
+    <div class="qlist less">${qs.map(x=>`<div><span class="ck ${S.learned[x.id]?'on':''}"></span><span>${fmt(x.q)}</span></div>`).join('')}${TOPICS[t].wudu?`<div><span class="ck ${S.learned.wudu?'on':''}"></span><span>Порядок омовения</span></div>`:''}</div>
+    <button class="btn primary wide" data-act="start" data-t="${t}">${k?'Повторить':'Начать занятие'}</button>
+    <button class="btn soft wide" data-act="close-sheet">В сад</button>
+  </div></div>`;
+}
+
+/* ---------- 3. занятие ---------- */
+const OPT_N={s:2,m:3,l:4};
+const TOK_MAX={s:4,m:7,l:10};
+function tokens(t){const w=t.trim().split(/\s+/),o=[];w.forEach(x=>{if(/^[—–-]$/.test(x)&&o.length)o[o.length-1]+=' '+x;else o.push(x);});return o;}
+function distractors(q,n){
+  let c=D.qa.filter(x=>x.id!==q.id&&x.t!==q.t&&(q.ar?x.ar:(!x.ar&&x.s!==q.s)));
+  if(c.length<n)c=D.qa.filter(x=>x.id!==q.id&&x.t!==q.t&&!x.ar);
+  return shuffle(c).slice(0,n);
+}
+function makeLesson(t){
+  const age=S.age||'m';
+  let pool=poolOf(t);
+  if(age==='s'){const sh=pool.filter(x=>x.t.length<=75);if(sh.length>=2)pool=sh;}
+  const ord=shuffle(pool).sort((a,b)=>(S.learned[a.id]?1:0)-(S.learned[b.id]?1:0));
+  const q1=ord[0],q2=ord[1]||ord[0];
+  const g1={type:'choose',q:q1,opts:shuffle([q1,...distractors(q1,OPT_N[age]-1)]),miss:0};
+  const right=Math.random()<.5;
+  const g2={type:'tf',q:q2,cand:right?q2:distractors(q2,1)[0]};
+  let g3;
+  if(TOPICS[t].wudu){
+    const given=age==='s'?[0,1,3,6]:age==='m'?[0,1]:[];
+    g3={type:'wudu',given,tiles:shuffle([0,1,2,3,4,5,6,7].filter(k=>!given.includes(k))),done:given.slice(),miss:0};
+  }else{
+    const cand=poolOf(t).filter(x=>!x.ar&&!/\n/.test(x.t)&&tokens(x.t).length>=2&&tokens(x.t).length<=TOK_MAX[age]);
+    const pref=cand.filter(x=>x!==q1&&x!==q2);
+    const bq=(pref.length?shuffle(pref).sort((a,b)=>(S.learned[a.id]?1:0)-(S.learned[b.id]?1:0)):cand)[0]||q1;
+    const tk=tokens(bq.t);let order=tk.map((_,i)=>i);
+    for(let k=0;k<8;k++){order=shuffle(order);if(order.some((v,i)=>v!==i))break;}
+    g3={type:'build',q:bq,tk,order,placed:0,miss:0};
+  }
+  return {t,games:[g1,g2,g3],i:0,fb:null,from:S.stages[t]};
+}
+function vLesson(){
+  const g=L.games[L.i];
+  const parentHint=S.who==='parent'&&L.i===0?`<div class="hint-parent">Родителю: прочитайте вопрос вместе с ребёнком, потом обсудите полный ответ.</div>`:'';
+  let body='';
+  if(g.type==='choose'){
+    body=`<span class="kicker">Игра 1 · Выбери ответ</span>
+    <div class="card qcard"><p class="q">${fmt(g.q.q)}</p>${sayBtn(g.q.q)}</div>
+    <div class="opts" role="group" aria-label="Варианты ответа">${g.opts.map((o,i)=>`<div class="opt-row"><button class="opt ${g.done&&o===g.q?'ok':''} ${g.wrong&&g.wrong.includes(i)?'no':''}" data-act="choose" data-i="${i}">${fmt(o.t)}</button>${sayBtn(o.t,'sm')}</div>`).join('')}</div>`;
+  }else if(g.type==='tf'){
+    body=`<span class="kicker">Игра 2 · Верно или нет?</span>
+    <div class="card qcard"><p class="q">${fmt(g.q.q)}</p>${sayBtn(g.q.q)}</div>
+    <div class="card qcard" style="background:#f3f9fc;border-color:#cfe3ee"><p class="tf-cand"><b>Ответ</b>${fmt(g.cand.t)}</p>${sayBtn(g.cand.t,'sm')}</div>
+    <div class="tf-btns"><button class="btn yes" data-act="tf" data-v="1">${IC.check} Верно</button><button class="btn nope" data-act="tf" data-v="0">${IC.cross} Нет</button></div>`;
+  }else if(g.type==='build'){
+    const placed=g.tk.slice(0,g.placed);
+    body=`<span class="kicker">Игра 3 · Собери ответ</span>
+    <div class="card qcard"><p class="q">${fmt(g.q.q)}</p>${sayBtn(g.q.q)}</div>
+    <p class="muted less" style="font-size:15px">Нажимай слова по порядку.</p>
+    <div class="slots" aria-label="Собранный ответ">${placed.length?placed.map(w=>`<span class="tok placed">${esc(w)}</span>`).join(''):'<span class="ph">Сюда встанут слова</span>'}</div>
+    <div class="toks">${g.order.map(i=>`<button class="tok ${i<g.placed?'used':''} ${g.miss>=2&&i===g.placed?'glow':''}" data-act="tok" data-i="${i}" ${i<g.placed?'tabindex="-1" aria-hidden="true"':''}>${esc(g.tk[i])}</button>`).join('')}</div>`;
+  }else if(g.type==='wudu'){
+    const next=wuduNext(g);
+    body=`<span class="kicker">Игра 3 · Порядок омовения</span>
+    <div class="card qcard"><p class="q">${WUDU_Q}</p>${sayBtn(WUDU_Q)}</div>
+    <div class="wsteps">${[0,1,2,3,4,5,6,7].map(k=>{const f=g.done.includes(k),gv=g.given.includes(k);return `<div class="wslot ${f?'f':''} ${gv?'g':''} ${k===next?'nx':''}"><span class="n">${k+1}</span><span>${f?esc(D.wuduShort[k]):k===next?'?':''}</span></div>`;}).join('')}</div>
+    <div class="wtiles">${g.tiles.map(s=>`<button class="wtile ${g.done.includes(s)?'used':''} ${g.miss>=2&&s===next?'glow':''}" data-act="wudu" data-s="${s}" aria-label="${esc(D.wuduShort[s])}">${IC.drop}<span>${esc(D.wuduShort[s])}</span></button>`).join('')}</div>`;
+  }
+  return `<section class="screen" aria-label="Занятие дня">
+    <div class="ls-top pad">
+      <button class="icon-btn" data-act="quit" aria-label="Выйти в сад">${IC.close}</button>
+      <div class="prog" aria-label="Игра ${L.i+1} из 3">${[0,1,2].map(k=>`<i class="${k<L.i||(k===L.i&&L.fb)?'on':k===L.i?'cur':''}"></i>`).join('')}</div>
+      <span style="font-size:13px;color:var(--muted);min-width:34px;text-align:right">${L.i+1}/3</span>
+    </div>
+    <div class="ls-body pad">${parentHint}${body}
+      <div class="ls-foot" aria-hidden="true"><div class="hl"></div><div class="pp">${plantSVG(L.t,S.stages[L.t])}</div><span>${esc(TOPICS[L.t].name)} ждёт полива</span></div>
+    </div>
+    ${L.fb?vFeedback():''}
+  </section>`;
+}
+const WUDU_Q='Какой шаг омовения следующий? Нажимай по порядку.';
+const wuduNext=g=>{for(let k=0;k<8;k++)if(!g.done.includes(k))return k;return -1;};
+function vFeedback(){
+  const f=L.fb,g=L.games[L.i],small=S.age==='s'&&S.who!=='parent';
+  let ans='';
+  if(g.type==='wudu'){
+    ans=`<div class="ans"><b>Омовение по шагам</b>${D.wudu.map((w,i)=>`${i+1}. ${esc(w)}`).join('\n')}</div><p class="src">Источник: ${esc(D.wuduSrc)}</p>`;
+  }else{
+    const q=g.q;
+    ans=small?`<div class="ans"><b>Ответ</b>${fmt(q.t)}</div>`:`<div class="ans"><b>Полный ответ</b>${fmt(q.a)}</div>`;
+  }
+  const sayText=g.type==='wudu'?D.wudu.join(' '):(small?g.q.t:g.q.a);
+  return `<div class="fb pad ${f.good?'good':'soft'}" role="status">
+    <div class="row between"><h2>${esc(f.title)}</h2>${sayBtn(f.title+'. '+sayText)}</div>
+    ${f.sub?`<p class="muted" style="font-size:15px">${esc(f.sub)}</p>`:''}
+    ${ans}
+    <button class="btn primary wide" data-act="next">${L.i<2?'Дальше':'Полить растение'}</button>
+  </div>`;
+}
+function learn(id){S.learned[id]=1;S.recent=[id,...S.recent.filter(x=>x!==id)].slice(0,12);save();}
+function feedback(good,title,sub){L.fb={good,title,sub};drip();rerender();}
+function rerender(){SAY=[];const sc=root().querySelector('.screen');const top=sc?sc.scrollTop:0;root().innerHTML=vLesson();const n=root().querySelector('.screen');if(n){n.style.animation='none';n.scrollTop=top;}}
+function autoSay(){if(S.age==='s'&&S.voice&&L){const g=L.games[L.i];speak(g.type==='wudu'?WUDU_Q:g.q.q);}}
+
+/* ---------- 4. итог ---------- */
+function finishLesson(){
+  const t=L.t,from=S.stages[t],to=Math.min(3,from+1);
+  S.stages[t]=to;S.last=t;const k=dkey();S.days[k]=(S.days[k]||0)+1;save();
+  const qs=L.games.map(g=>g.type==='wudu'?'Порядок омовения':g.q.q).filter((q,i,a)=>a.indexOf(q)===i);
+  const res={t,from,to,qs};L=null;go('result',res);
+}
+function vResult(r){
+  const T=TOPICS[r.t],grew=r.to>r.from;
+  const verb=T.g==='f'?'подросла':'подрос';
+  return `<section class="screen rs pad" aria-label="Итог">
+    <div class="rs-stage">
+      <div class="hill"></div>
+      <svg class="cloud" id="rsCloud" viewBox="0 0 150 60" aria-hidden="true"><g fill="#ffffff" filter="url(#wcs)"><ellipse cx="75" cy="38" rx="62" ry="17"/><ellipse cx="58" cy="28" rx="26" ry="18"/><ellipse cx="92" cy="25" rx="30" ry="20"/></g><g fill="#dcebf3"><ellipse cx="75" cy="46" rx="50" ry="6"/></g></svg>
+      <div id="rsDrops">${[0,1,2,3,4,5,6].map(i=>`<span class="drop" style="left:${62+i*20}px;animation-delay:${(i%3)*.28+i*.07}s"></span>`).join('')}</div>
+      <div class="pwrap" id="rsPlant">${plantSVG(r.t,r.from)}</div>
+    </div>
+    <div class="stars" id="rsStars">${IC.star}${IC.star}${IC.star}</div>
+    <div class="rs-txt">
+      <h1>Молодец!</h1>
+      <p class="muted" style="font-size:17px" id="rsLine">Поливаем растение…</p>
+      <p class="muted less" style="font-size:14px">Тема: ${fmt(T.title)} · выучено ${learnedIn(r.t)} из ${totalOf(r.t)}</p>
+      ${r.qs&&r.qs.length?`<div class="card qlist rs-list less"><span class="kicker">Сегодня в занятии</span>${r.qs.map(q=>`<div><span class="ck on"></span><span>${fmt(q)}</span></div>`).join('')}</div>`:''}
+      ${sayBtn('Молодец! '+(grew?T.name+' '+verb+', теперь это '+stageName(r.t,r.to)+'.':'Твой сад цветёт!'),'sm')}
+    </div>
+    <div class="rs-btns"><button class="btn soft" data-act="more" data-t="${r.t}">Ещё</button><button class="btn primary" data-act="garden">В сад</button></div>
+  </section>`;
+}
+function runResult(r){
+  const T=TOPICS[r.t],verb=T.g==='f'?'подросла':'подрос';
+  const done=()=>{
+    const p=document.getElementById('rsPlant');if(!p)return;
+    p.innerHTML=plantSVG(r.t,r.to,'grow');
+    const d=document.getElementById('rsDrops');if(d)d.innerHTML='';
+    const c=document.getElementById('rsCloud');if(c)c.style.opacity='0';
+    const s=document.getElementById('rsStars');if(s)s.classList.add('show');
+    const l=document.getElementById('rsLine');
+    if(l)l.textContent=r.to>r.from?`${T.name} ${verb}: теперь это ${stageName(r.t,r.to)}.`:`${T.name} уже с плодами. Сад цветёт!`;
+    drip();
+  };
+  drip();
+  setTimeout(done,reduced()?50:1700);
+}
+
+/* ---------- 6. родители ---------- */
+let GATE=null, RESET_ARM=false;
+function newGate(){const a=3+Math.floor(Math.random()*7),b=3+Math.floor(Math.random()*7),r=a*b;const o=new Set([r]);while(o.size<4){const d=r+[-10,-a,-b,a,b,1,-1,10,2][Math.floor(Math.random()*9)];if(d>0)o.add(d);}GATE={a,b,r,opts:shuffle([...o])};}
+function vParent(open){
+  if(!open){
+    if(!GATE)newGate();
+    return `<section class="screen pr" aria-label="Вход для родителей">
+      <div class="ls-top pad"><button class="icon-btn" data-act="garden" aria-label="Назад в сад">${IC.back}</button><h2>Для родителей</h2></div>
+      <div class="gate pad">
+        <p class="muted">Чтобы войти, решите пример</p>
+        <div class="ex">${GATE.a} × ${GATE.b} = ?</div>
+        <div class="gate-opts" id="gateOpts">${GATE.opts.map(v=>`<button class="btn soft" data-act="gate" data-v="${v}">${v}</button>`).join('')}</div>
+      </div></section>`;
+  }
+  // неделя
+  const days=[],names=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+  for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push({n:names[d.getDay()],v:S.days[dkey(d)]||0,today:i===0});}
+  const mx=Math.max(3,...days.map(d=>d.v));
+  const week=days.reduce((a,d)=>a+d.v,0);
+  const learnedN=Object.keys(S.learned).length;
+  // спросите вечером
+  let ids=S.recent.filter(x=>x==='wudu'||QA[x]).slice(0,2);
+  if(ids.length<2){const extra=poolOf(dayTopic()).map(x=>x.id).filter(x=>!ids.includes(x));ids=ids.concat(extra).slice(0,2);}
+  const asks=ids.map(id=>{
+    if(id==='wudu')return `<div class="card ask"><div class="row between"><p class="q">Порядок омовения</p>${sayBtn('Порядок омовения. '+D.wudu.join(' '),'sm')}</div><div class="ans">${D.wudu.map((w,i)=>`${i+1}. ${esc(w)}`).join('\n')}</div><p class="src">${esc(D.wuduSrc)}</p></div>`;
+    const q=QA[id];return `<div class="card ask"><div class="row between" style="align-items:flex-start"><p class="q">${fmt(q.q)}</p>${sayBtn(q.q+' '+q.a,'sm')}</div><div class="ans"><b>Ответ</b>${fmt(q.a)}</div></div>`;}).join('');
+  const seg=(act,cur,list)=>`<div class="seg" role="group">${list.map(([v,l])=>`<button data-act="${act}" data-v="${v}" aria-pressed="${String(cur)===String(v)}">${l}</button>`).join('')}</div>`;
+  return `<section class="screen pr" aria-label="Для родителей">
+    <div class="ls-top pad"><button class="icon-btn" data-act="garden" aria-label="Назад в сад">${IC.back}</button><h2 style="flex:1">Для родителей</h2></div>
+    <div class="pad" style="display:flex;flex-direction:column;gap:22px;padding-bottom:max(28px,env(safe-area-inset-bottom,0px))">
+      <div class="sec"><h2>Неделя</h2>
+        <div class="card"><div class="bars" aria-label="Занятия по дням">${days.map(d=>`<div class="bar ${d.v?'':'zero'} ${d.today?'today':''}"><em>${d.v||''}</em><i style="height:${Math.max(4,Math.round(d.v/mx*92))}px"></i><span>${d.n}</span></div>`).join('')}</div>
+        <p class="muted" style="font-size:13px;margin-top:6px">Столбик — занятия за день, одно занятие ≈ 3–5 минут. Цель: ${S.minutes} минут в день.</p></div>
+        <div class="stat"><div><b>${week}</b><span>занятий за 7 дней</span></div><div><b>${learnedN}</b><span>вопросов выучено</span></div></div>
+      </div>
+      <div class="sec"><h2>Спросите вечером</h2><p class="muted" style="font-size:14px">Вопросы из последних занятий. Полный ответ — для вас.</p>${asks}</div>
+      <div class="sec"><h2>Сад</h2><div class="card qlist">${TOPICS.map((T,i)=>`<div><span class="ck ${S.stages[i]>=3?'on':''}"></span><span>${fmt(T.title)} — ${esc(T.name.toLowerCase())}, ${stageName(i,S.stages[i])}; выучено ${learnedIn(i)} из ${totalOf(i)}</span></div>`).join('')}</div></div>
+      <div class="sec"><h2>Настройки</h2>
+        <div class="set-row"><span class="lab">Возраст</span>${seg('set-age',S.age||'m',[['s','4–6'],['m','7–9'],['l','10–12']])}</div>
+        <div class="set-row"><span class="lab">Кто играет</span>${seg('set-who',S.who,[['solo','Сам'],['parent','С родителем']])}</div>
+        <div class="set-row"><span class="lab">Минут в день</span>${seg('set-min',S.minutes,[[5,'5'],[10,'10'],[15,'15'],[20,'20']])}</div>
+        <div class="set-row"><span class="lab">Голос (кнопки «послушать»)</span>${seg('set-voice',S.voice?1:0,[[1,'Вкл'],[0,'Выкл']])}</div>
+        <div class="set-row"><span class="lab">Тихий звук капли</span>${seg('set-sound',S.sound?1:0,[[1,'Вкл'],[0,'Выкл']])}</div>
+        <button class="btn soft wide" data-act="demo">Показать выросший сад (пример)</button>
+        <button class="btn danger wide ${RESET_ARM?'arm':''}" data-act="reset">${RESET_ARM?'Нажмите ещё раз — всё сотрётся':'Сбросить прототип'}</button>
+      </div>
+    </div></section>`;
+}
+function demoFill(){
+  S.age=S.age||'m';S.stages=[3,2,1,2,0,1];
+  ['001','002','006','016','023','024','028','040','054','060'].forEach(id=>S.learned[id]=1);S.learned.wudu=1;
+  S.recent=['060','040','023','001'];
+  [1,2,0,1,3,1,1].forEach((v,i)=>{const d=new Date();d.setDate(d.getDate()-(6-i));if(v)S.days[dkey(d)]=v;});
+  S.last=0;save();
+}
+
+/* ---------- «Что здесь показано» ---------- */
+function showInfo(){
+  const v=document.createElement('div');v.className='veil';v.dataset.act='close-veil';
+  v.innerHTML=`<div class="sheet pad info" role="dialog" aria-label="Что здесь показано" data-stop="1"><div class="grip"></div>
+    <h2>Что здесь показано</h2>
+    <p>Концепция А «Занятие дня + сад»: каждый день 3 короткие игры по одной теме — выбери ответ, верно или нет, собери ответ (в «Молитве» — порядок омовения).</p>
+    <p>За занятие растение темы подрастает: росток → куст → дерево → плоды. Шесть растений — шесть разделов книги.</p>
+    <p>Вопросы и ответы дословно из «Детям об Исламе» (ат-Тавиль), омовение — из пособия «Для начинающих». Родителю: неделя, «Спросите вечером», настройки.</p>
+    <button class="btn primary wide" data-act="close-veil">Понятно</button></div>`;
+  root().querySelector('.screen').appendChild(v);
+}
+
+/* ---------- действия ---------- */
+const A={
+  say:el=>speak(SAY[+el.dataset.say]),
+  'ob-age':el=>{OB.age=el.dataset.v;S.age=OB.age;go('onboard');},
+  'ob-who':el=>{OB.who=el.dataset.v;go('onboard');},
+  'ob-start':()=>{S.age=OB.age||'m';S.who=OB.who;save();go('garden');},
+  plant:el=>{PG=+el.dataset.t;go('garden');},
+  'close-sheet':()=>{PG=null;go('garden');},
+  'close-veil':el=>{const v=el.closest('.veil');if(v)v.remove();},
+  info:()=>showInfo(),
+  parent:()=>{GATE=null;RESET_ARM=false;go('parent',false);},
+  garden:()=>{PG=null;L=null;go('garden');},
+  start:el=>{PG=null;L=makeLesson(+el.dataset.t);go('lesson',{auto:1});},
+  more:el=>{L=makeLesson(dayTopic(+el.dataset.t));go('lesson',{auto:1});},
+  quit:()=>{L=null;go('garden');},
+  choose:el=>{
+    const g=L.games[0];if(L.fb)return;const i=+el.dataset.i,o=g.opts[i];
+    if(o===g.q){g.done=1;learn(g.q.id);feedback(true,g.miss?'Получилось!':'Верно! Молодец',null);}
+    else{g.miss++;g.wrong=(g.wrong||[]).concat(i);
+      if(g.miss>=Math.min(2,OPT_N[S.age||'m']-1)){g.done=1;feedback(false,'Вот правильный ответ','Ничего страшного — запомним вместе.');}
+      else{rerender();const b=root().querySelectorAll('.opt')[i];if(b)b.classList.add('shake');}}
+  },
+  tf:el=>{
+    const g=L.games[1];if(L.fb)return;const said=el.dataset.v==='1',isRight=g.cand===g.q;
+    if(said===isRight){learn(g.q.id);feedback(true,isRight?'Да, это верно!':'Правильно, это ответ на другой вопрос',isRight?null:'А вот верный ответ:');}
+    else feedback(false,isRight?'Это был верный ответ':'Это ответ на другой вопрос','Посмотри, как правильно:');
+  },
+  tok:el=>{
+    const g=L.games[2];if(L.fb)return;const i=+el.dataset.i;
+    if(i===g.placed){g.placed++;g.miss=0;
+      if(g.placed>=g.tk.length){learn(g.q.id);feedback(true,'Ответ собран!',null);}else rerender();}
+    else{g.miss++;rerender();const b=root().querySelector(`.tok[data-i="${i}"]`);if(b)b.classList.add('shake');}
+  },
+  wudu:el=>{
+    const g=L.games[2];if(L.fb)return;const s=+el.dataset.s,next=wuduNext(g);
+    if(s===next){g.done.push(s);g.miss=0;drip();
+      if(wuduNext(g)<0){learn('wudu');feedback(true,'Омовение по порядку!',S.age==='l'?null:'Вот все шаги полностью:');}else rerender();}
+    else{g.miss++;rerender();const b=root().querySelector(`.wtile[data-s="${s}"]`);if(b)b.classList.add('shake');}
+  },
+  next:()=>{if(L.i<2){L.i++;L.fb=null;go('lesson',{auto:1});}else finishLesson();},
+  gate:el=>{if(+el.dataset.v===GATE.r){go('parent',true);}else{newGate();go('parent',false);const g=document.getElementById('gateOpts');if(g)g.classList.add('shake');}},
+  'set-age':el=>{S.age=el.dataset.v;save();go('parent',true);},
+  'set-who':el=>{S.who=el.dataset.v;save();go('parent',true);},
+  'set-min':el=>{S.minutes=+el.dataset.v;save();go('parent',true);},
+  'set-voice':el=>{S.voice=el.dataset.v==='1';save();go('parent',true);},
+  'set-sound':el=>{S.sound=el.dataset.v==='1';save();go('parent',true);drip();},
+  demo:()=>{demoFill();go('garden');},
+  reset:()=>{if(!RESET_ARM){RESET_ARM=true;go('parent',true);return;}RESET_ARM=false;wipe();OB={age:null,who:'solo'};L=null;PG=null;go('onboard');}
+};
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');if(!el)return;
+  if(el.classList.contains('veil')&&e.target!==el)return; // клики внутри листа не закрывают его
+  const f=A[el.dataset.act];if(f){try{f(el);}catch(err){console.error(err);}}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const v=document.querySelector('.veil');if(v){if(PG!=null){PG=null;go('garden');}else v.remove();}}});
+
+/* ---------- старт и переходы через hash (для проверки) ---------- */
+function fromHash(){
+  const h=new URLSearchParams((location.hash||'').replace(/^#/,''));
+  if(!h.toString())return false;
+  if(h.get('reset')==='1')wipe();
+  if(h.get('demo')==='1')demoFill();
+  if(h.get('age'))S.age=h.get('age');
+  if(h.get('who'))S.who=h.get('who');
+  const sc=h.get('screen');if(!sc)return false;
+  const t=Math.max(0,Math.min(5,+(h.get('t')||0)));
+  if(sc==='onboard'){OB={age:S.age&&h.get('age')?S.age:null,who:S.who};go('onboard');return true;}
+  if(!S.age)S.age='m';
+  if(sc==='garden'){PG=null;go('garden');}
+  else if(sc==='plant'){PG=t;go('garden');}
+  else if(sc==='lesson'){L=makeLesson(t);L.i=Math.max(0,Math.min(2,+(h.get('g')||0)));if(h.get('fb')==='1'){L.fb={good:true,title:'Верно! Молодец'};}go('lesson');}
+  else if(sc==='result'){const from=Math.min(2,S.stages[t]);go('result',{t,from,to:from+1});}
+  else if(sc==='parent'){if(h.get('pass')==='1')go('parent',true);else{GATE=null;go('parent',false);}}
+  else if(sc==='info'){go('garden');showInfo();}
+  else return false;
+  return true;
+}
+load();
+if(!fromHash()){if(S.age)go('garden');else{OB={age:null,who:S.who||'solo'};go('onboard');}}
+window.addEventListener('hashchange',()=>fromHash());
+</script>
+</body></html>

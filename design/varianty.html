@@ -1,0 +1,407 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><style>*,*::before,*::after{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Pro Islam Kids — варианты</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Unbounded:wght@500;700&family=PT+Serif:wght@400;700&family=Rubik:wght@400;500;700&display=swap">
+<style>
+/* Каталог-витрина: шапка «Нужно от вас», затем разделы с карточками-макетами в сетке; каждая карточка — телефон + выбор */
+:root{
+  --bg:#f3f1ea; --panel:#ffffff; --ink:#1d2b2a; --muted:#5f6b67; --line:#dcd8cc;
+  --accent:#0f6e6a; --accent-2:#c98a1b; --yes:#2f7d4a; --maybe:#a87512; --no:#a23b32;
+  --chip:#e9efe9;
+  --f-display:'Unbounded','Rubik',system-ui,sans-serif;
+  --f-body:'Nunito','Rubik',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141a19; --panel:#1d2524; --ink:#e8efe9; --muted:#9db0aa; --line:#2f3b39;
+  --accent:#4fc1b6; --accent-2:#e7b250; --yes:#6cc28a; --maybe:#e0b04a; --no:#ee8a80; --chip:#25302e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141a19; --panel:#1d2524; --ink:#e8efe9; --muted:#9db0aa; --line:#2f3b39;
+  --accent:#4fc1b6; --accent-2:#e7b250; --yes:#6cc28a; --maybe:#e0b04a; --no:#ee8a80; --chip:#25302e; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--f-body)}
+.wrap{max-width:1180px;margin:0 auto;padding-block:20px 120px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:700 clamp(24px,4vw,36px)/1.15 var(--f-display);margin:8px 0 6px;text-wrap:balance}
+h2{font:700 22px/1.2 var(--f-display);margin:0;text-wrap:balance}
+h3{font:800 16px/1.3 var(--f-body);margin:0}
+p{margin:0}
+.lead{color:var(--muted);max-width:70ch}
+.sec{display:grid;gap:14px;margin-top:40px;scroll-margin-top:60px}
+.sec-head{display:grid;gap:6px}
+.sec-head p{color:var(--muted);max-width:75ch}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding-block:10px;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav.toc a{flex:none;font-weight:700;font-size:13px;color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:999px;background:var(--chip)}
+nav.toc a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.need{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px;margin-top:16px}
+.need ol{margin:0;padding-left:20px;display:grid;gap:4px}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.qbox{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px;min-width:0}
+.qbox.done{border-color:var(--accent)}
+.qbox label{display:flex;gap:8px;align-items:flex-start;font-size:14px;cursor:pointer}
+.qbox input[type=radio]{margin-top:4px;accent-color:var(--accent)}
+.qbox textarea{min-height:44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px;align-content:start;min-width:0}
+.card[data-v="yes"]{border-color:var(--yes);box-shadow:0 0 0 2px color-mix(in srgb,var(--yes) 35%,transparent)}
+.card[data-v="maybe"]{border-color:var(--maybe)}
+.card[data-v="no"]{opacity:.62}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--muted)}
+.chip.ok{color:var(--yes)} .chip.part{color:var(--maybe)} .chip.none{color:var(--no)}
+.card .desc{font-size:14px}
+.card .ex{font-size:13px;color:var(--muted);border-left:3px solid var(--accent-2);padding-left:8px}
+.pick{display:flex;gap:6px;flex-wrap:wrap}
+.pick button{flex:1 1 auto;font:700 13px var(--f-body);padding:8px 6px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;min-height:40px}
+.pick button[aria-pressed="true"][data-v="yes"]{background:var(--yes);border-color:var(--yes);color:#fff}
+.pick button[aria-pressed="true"][data-v="maybe"]{background:var(--maybe);border-color:var(--maybe);color:#fff}
+.pick button[aria-pressed="true"][data-v="no"]{background:var(--no);border-color:var(--no);color:#fff}
+textarea{width:100%;box-sizing:border-box;font:14px var(--f-body);border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--ink);resize:vertical}
+.stage{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:10px;border-radius:12px;background:var(--chip)}
+.refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.ref a{color:var(--accent);font-weight:700;word-break:break-word}
+.warn{color:var(--no);font-weight:700}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--panel);border-top:1px solid var(--line);padding-block:10px calc(10px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.bar .count{font-weight:800}
+.bar .st{font-size:13px;color:var(--muted)}
+.bar button{font:800 14px var(--f-body);padding:10px 16px;border-radius:10px;border:0;background:var(--accent);color:#fff;cursor:pointer}
+.small{font-size:13px}
+.legend{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+pre.out{white-space:pre-wrap;font-size:12px;background:var(--chip);padding:10px;border-radius:10px;max-height:240px;overflow:auto}
+
+/* ===== Телефоны-макеты: у каждого стиля свои цвета, поэтому они заданы внутри макета и не зависят от темы страницы ===== */
+.ph{--mbg:#eaf4e4;--mcard:#ffffff;--mink:#24412e;--macc:#3f8f5a;--macc2:#f2c14e;--mrad:14px;--mfont:'Nunito',sans-serif;--msoft:#d7ead0;
+  width:172px;height:344px;border-radius:26px;border:6px solid #1f2522;background:var(--mbg);color:var(--mink);font:600 10px/1.3 var(--mfont);
+  position:relative;overflow:hidden;box-sizing:border-box;flex:none;display:flex;flex-direction:column}
+.ph *{box-sizing:border-box}
+.ph .top{display:flex;justify-content:space-between;align-items:center;padding:8px 10px 4px;font-weight:800;font-size:10px;position:relative;z-index:2}
+.ph .body{flex:1;padding:4px 10px 10px;display:flex;flex-direction:column;gap:6px;position:relative;z-index:2;min-height:0}
+.ph .q{background:var(--mcard);border-radius:var(--mrad);padding:8px;font-weight:800;font-size:11px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.ph .o{background:var(--mcard);border:2px solid var(--msoft);border-radius:var(--mrad);padding:7px 8px;font-weight:700}
+.ph .o.ok{border-color:var(--macc);background:color-mix(in srgb,var(--macc) 16%,var(--mcard))}
+.ph .o.dim{opacity:.5}
+.ph .btn{background:var(--macc);color:#fff;border-radius:var(--mrad);padding:9px;text-align:center;font-weight:800;font-size:11px}
+.ph .btn2{background:var(--macc2);color:#2b2208;border-radius:var(--mrad);padding:8px;text-align:center;font-weight:800}
+.ph .spk{width:44px;height:44px;border-radius:50%;background:var(--macc);display:grid;place-items:center;margin:0 auto;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.ph .spk::before{content:"";width:0;height:0;border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.ph .spk.sm{width:22px;height:22px;margin:0;display:inline-grid;vertical-align:middle}
+.ph .spk.sm::before{border-left-width:7px;border-top-width:5px;border-bottom-width:5px;margin-left:2px}
+.ph .row{display:flex;gap:5px;align-items:center}
+.ph .g2{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.ph .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.ph .tile{background:var(--mcard);border-radius:var(--mrad);padding:6px;text-align:center;font-weight:800;min-height:40px;display:grid;place-items:center;gap:2px}
+.ph .bin{border:2px dashed var(--macc);border-radius:var(--mrad);padding:6px;min-height:70px;display:flex;flex-direction:column;gap:4px;background:color-mix(in srgb,var(--mcard) 70%,transparent)}
+.ph .chipm{background:var(--mcard);border-radius:999px;padding:4px 8px;font-weight:800;display:inline-block;border:1px solid var(--msoft)}
+.ph .num{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--macc);color:#fff;font-size:9px;font-weight:800;flex:none}
+.ph .prog{height:6px;border-radius:9px;background:var(--msoft);overflow:hidden}
+.ph .prog i{display:block;height:100%;background:var(--macc)}
+.ph .small{font-size:9px;opacity:.8}
+.ph .center{text-align:center}
+.ph .grow{flex:1}
+.ph .home{position:absolute;bottom:6px;left:50%;width:50px;height:3px;margin-left:-25px;border-radius:3px;background:rgba(0,0,0,.25);z-index:3}
+/* простые формы: растения, купол, звезда, узор — без живых существ */
+.sprout{width:34px;height:40px;position:relative;margin:0 auto}
+.sprout::before{content:"";position:absolute;left:16px;bottom:0;width:3px;height:26px;background:#3f7d3a;border-radius:2px}
+.sprout::after{content:"";position:absolute;left:4px;top:4px;width:14px;height:10px;background:#6cbf5a;border-radius:10px 0 10px 0;box-shadow:13px -2px 0 0 #7ccb64}
+.tree{width:56px;height:70px;position:relative;margin:0 auto}
+.tree::before{content:"";position:absolute;left:25px;bottom:0;width:7px;height:30px;background:#8a5a33;border-radius:3px}
+.tree::after{content:"";position:absolute;left:4px;top:0;width:48px;height:46px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#8fd27a,#3f8f4a)}
+.dome{width:64px;height:58px;position:relative;margin:0 auto}
+.dome::before{content:"";position:absolute;left:12px;top:0;width:40px;height:30px;border-radius:40px 40px 4px 4px;background:var(--macc)}
+.dome::after{content:"";position:absolute;left:4px;top:28px;width:56px;height:30px;background:var(--mcard);border:2px solid var(--macc);border-radius:3px;box-sizing:border-box}
+.star{width:14px;height:14px;background:var(--macc2);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.oct{width:28px;height:28px;background:var(--macc2);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+.oct.off{background:var(--msoft)}
+.lamp{width:16px;height:24px;border-radius:8px 8px 4px 4px;background:var(--macc2);box-shadow:0 0 12px var(--macc2);margin:0 auto}
+.lamp.off{background:var(--msoft);box-shadow:none}
+.drop{width:14px;height:18px;background:#4aa8d8;border-radius:50% 50% 50% 50%/60% 60% 40% 40%}
+/* декоративные фоны стилей */
+.d-garden{background:radial-gradient(120% 40% at 15% 108%,#a6d892 60%,transparent 61%),radial-gradient(110% 38% at 95% 112%,#86c47c 60%,transparent 61%),var(--mbg)}
+.d-geo{background:repeating-conic-gradient(from 45deg,rgba(255,255,255,.07) 0 25%,transparent 0 50%) 0 0/22px 22px,var(--mbg)}
+.d-night{background:radial-gradient(1.5px 1.5px at 20% 12%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 70% 8%,#fff 99%,transparent),radial-gradient(1px 1px at 45% 22%,#fff 99%,transparent),radial-gradient(1px 1px at 85% 30%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 10% 40%,#fff 99%,transparent),radial-gradient(circle at 82% 14%,#f6e7b4 0 13px,transparent 14px),var(--mbg)}
+.d-dunes{background:radial-gradient(140% 40% at 30% 110%,#e8b977 60%,transparent 61%),radial-gradient(120% 34% at 100% 112%,#d99e5c 60%,transparent 61%),radial-gradient(circle at 80% 12%,#ffd27a 0 16px,transparent 17px),var(--mbg)}
+.d-paper{background:radial-gradient(140% 30% at 50% 112%,#f6c6a8 60%,transparent 61%),radial-gradient(140% 30% at 10% 104%,#ffdfbf 60%,transparent 61%),var(--mbg)}
+.d-paper .q,.d-paper .o,.d-paper .tile{box-shadow:3px 3px 0 rgba(59,47,42,.18)}
+.d-arch{background:radial-gradient(60px 70px at 30% 100%,#efc7d1 98%,transparent),radial-gradient(60px 90px at 75% 100%,#c9e3e6 98%,transparent),var(--mbg)}
+.d-wood{background:repeating-linear-gradient(90deg,rgba(201,139,78,.06) 0 2px,transparent 2px 9px),var(--mbg)}
+.d-flat{background:var(--mbg)}
+.d-flat .o{border-bottom-width:4px}
+.d-clay .q,.d-clay .o,.d-clay .tile,.d-clay .btn{box-shadow:inset -3px -3px 6px rgba(0,0,0,.08),inset 3px 3px 6px rgba(255,255,255,.8),4px 6px 12px rgba(46,58,89,.15);border-color:transparent}
+.d-clay{background:var(--mbg)}
+.d-mosaic{background:conic-gradient(from 0deg at 50% 50%,#c0392b 0 25%,#1e8bc3 0 50%,#e3b23c 0 75%,#2e8b57 0) 0 0/18px 18px,var(--mbg)}
+.d-mosaic .top{background:var(--mbg)}
+.d-parch{background:radial-gradient(circle at 50% 40%,#f6ecd5,#e2d2ad)}
+.d-parch .q,.d-parch .o{border:1px solid #b89a63;box-shadow:none}
+.d-space{background:radial-gradient(circle at 80% 20%,#f0c36d 0 10px,transparent 11px),radial-gradient(circle at 18% 70%,#6fa8dc 0 16px,transparent 17px),radial-gradient(1px 1px at 40% 30%,#fff 99%,transparent),radial-gradient(1px 1px at 60% 60%,#fff 99%,transparent),radial-gradient(1px 1px at 25% 15%,#fff 99%,transparent),var(--mbg)}
+@media (prefers-reduced-motion:no-preference){.ph .spk{transition:transform .2s}.ph .spk:hover{transform:scale(1.06)}}
+@media (max-width:420px){.ph{width:150px;height:300px}}
+</style>
+
+<main class="wrap">
+  <p class="legend">Pro Islam Kids · рабочее название прототипа «Сад знаний» · варианты для выбора, 13 ноября 2026</p>
+  <h1>Как может выглядеть и во что играть</h1>
+  <p class="lead">Здесь собраны варианты игр, прогресса, главного экрана, стилей оформления и примеры чужих приложений. Макеты — наброски, а не готовый дизайн. В примерах только настоящие вопросы и ответы из собранного материала: книга «Детям об Исламе», пособие «Для начинающих», книги @sfkitab №358 и №367. Живых существ нет нигде: только растения, вода, небо, постройки и геометрия.</p>
+
+  <section class="need" id="need" aria-labelledby="need-h">
+    <h2 id="need-h">Нужно от вас</h2>
+    <ol>
+      <li>Под каждым вариантом нажмите <b>Нравится</b>, <b>Может быть</b> или <b>Не надо</b>. Можно добавить комментарий: что взять, что поменять. Отмечать всё не обязательно.</li>
+      <li>Ответьте на вопросы ниже. Они сильнее всего меняют, что строить.</li>
+      <li>Выбор сохраняется сразу, я его прочитаю. Кнопка «Скопировать ответ» внизу — запасной путь, чтобы вставить ответ в чат.</li>
+    </ol>
+    <div class="qgrid" id="questions"></div>
+  </section>
+
+  <nav class="toc" aria-label="Разделы">
+    <a href="#s-day">Как устроено занятие</a><a href="#s-games">Игры</a><a href="#s-progress">Прогресс и награды</a><a href="#s-home">Главный экран</a><a href="#s-screens">Экраны игры, итога, родителя</a><a href="#s-styles">Стили</a><a href="#s-feel">Голос, звук, ошибки</a><a href="#s-refs">Чужие приложения</a>
+  </nav>
+
+  <section class="sec" id="s-day"><div class="sec-head"><h2>Как устроено занятие</h2><p>Каркас приложения: что ребёнок видит, когда открывает приложение, и как он движется по материалу. Можно совместить два-три варианта.</p></div><div class="grid" data-group="day"></div></section>
+  <section class="sec" id="s-games"><div class="sec-head"><h2>Игры</h2><p>Виды заданий. У каждого показано, хватает ли собранного материала. «Есть» — можно делать сразу. «Частично» — материала мало или нужна подготовка. «Нет» — материала пока нет. Все ответы перед выпуском проверяете вы.</p></div><div class="grid" data-group="games"></div></section>
+  <section class="sec" id="s-progress"><div class="sec-head"><h2>Прогресс и награды</h2><p>Что растёт или собирается, когда ребёнок занимается. Обычно выбирают один главный образ.</p></div><div class="grid" data-group="progress"></div></section>
+  <section class="sec" id="s-home"><div class="sec-head"><h2>Главный экран</h2><p>Первый экран после запуска.</p></div><div class="grid" data-group="home"></div></section>
+  <section class="sec" id="s-screens"><div class="sec-head"><h2>Экраны игры, итога и родителя</h2><p>Как расположить вопрос и ответы, как показать итог занятия и что видит родитель.</p></div><div class="grid" data-group="screens"></div></section>
+  <section class="sec" id="s-styles"><div class="sec-head"><h2>Стили оформления</h2><p>Один и тот же главный экран и одна и та же викторина в разных стилях. Цвета, формы и шрифты здесь условные, это направление, а не готовая палитра.</p></div><div class="grid" data-group="styles"></div></section>
+  <section class="sec" id="s-feel"><div class="sec-head"><h2>Голос, звук и ошибки</h2><p>Как приложение звучит и как отвечает на ошибку.</p></div><div class="grid" data-group="feel"></div></section>
+  <section class="sec" id="s-refs"><div class="sec-head"><h2>Чужие приложения для ориентира</h2><p>Что у них можно взять. Картинки чужих приложений сюда не встроены: откройте ссылку. В большинстве детских приложений, в том числе исламских, есть нарисованные дети или животные. От них берём только механику и подачу.</p></div><div class="refs" data-group="refs"></div></section>
+
+  <section class="sec" id="s-out"><div class="sec-head"><h2>Ваш ответ текстом</h2><p>То же, что сохранено. Нужен, только если сохранение не работает.</p></div><pre class="out" id="out">Пока ничего не отмечено.</pre></section>
+</main>
+
+<div class="bar" role="region" aria-label="Итог">
+  <div><span class="count" id="count">Отмечено 0</span> <span class="st" id="st">Подключаюсь к сохранению…</span></div>
+  <button type="button" id="copy">Скопировать ответ</button>
+</div>
+
+<script>
+/* ---------- макеты ---------- */
+const S={
+ garden:{n:'Сад',v:{mbg:'#eaf4e4',mcard:'#ffffff',mink:'#24412e',macc:'#3f8f5a',macc2:'#f2c14e',msoft:'#d7ead0',mrad:'14px',mfont:"'Nunito',sans-serif"},d:'d-garden'},
+ geo:{n:'Геометрия',v:{mbg:'#0f3b57',mcard:'#f7f1e3',mink:'#0f3b57',macc:'#1f8a9e',macc2:'#d9a441',msoft:'#cfe2e4',mrad:'4px',mfont:"'Rubik',sans-serif"},d:'d-geo',topInk:'#f7f1e3'},
+ night:{n:'Ночь',v:{mbg:'#141b3d',mcard:'#232c5c',mink:'#f6e7b4',macc:'#e9a93a',macc2:'#f2c96b',msoft:'#3a4580',mrad:'12px',mfont:"'Nunito',sans-serif"},d:'d-night'},
+ oasis:{n:'Оазис',v:{mbg:'#f6e3c3',mcard:'#fff7ea',mink:'#5a3a1e',macc:'#2a9d8f',macc2:'#e07a3f',msoft:'#ead2ae',mrad:'16px',mfont:"'Nunito',sans-serif"},d:'d-dunes'},
+ paper:{n:'Бумага',v:{mbg:'#fdf6ec',mcard:'#ffffff',mink:'#3b2f2a',macc:'#e4572e',macc2:'#29a0b1',msoft:'#f1dccb',mrad:'6px',mfont:"'Rubik',sans-serif"},d:'d-paper'},
+ arch:{n:'Арки',v:{mbg:'#f6eef4',mcard:'#ffffff',mink:'#4a3b5c',macc:'#c8687c',macc2:'#6fb0b8',msoft:'#ead9e4',mrad:'22px 22px 6px 6px',mfont:"'Nunito',sans-serif"},d:'d-arch'},
+ wood:{n:'Монтессори',v:{mbg:'#f4efe6',mcard:'#fffdf8',mink:'#3d3a33',macc:'#b9783d',macc2:'#7a9a6b',msoft:'#e6dccb',mrad:'10px',mfont:"'Nunito',sans-serif"},d:'d-wood'},
+ flat:{n:'Яркий',v:{mbg:'#ffffff',mcard:'#f1f5ff',mink:'#1b1f3b',macc:'#2f6bff',macc2:'#ffb020',msoft:'#d6e0ff',mrad:'14px',mfont:"'Rubik',sans-serif"},d:'d-flat'},
+ clay:{n:'Мягкий 3D',v:{mbg:'#e8eefc',mcard:'#f4f7ff',mink:'#2e3a59',macc:'#6c8cff',macc2:'#ff9f7a',msoft:'#dbe3fb',mrad:'18px',mfont:"'Nunito',sans-serif"},d:'d-clay'},
+ mosaic:{n:'Мозаика',v:{mbg:'#1c2a33',mcard:'#f9f4ea',mink:'#1c2a33',macc:'#b8322a',macc2:'#e3b23c',msoft:'#d9cfbd',mrad:'3px',mfont:"'Rubik',sans-serif"},d:'d-mosaic',topInk:'#f9f4ea'},
+ parch:{n:'Рукопись',v:{mbg:'#efe4cc',mcard:'#f8f0dc',mink:'#3a2a17',macc:'#8a2e1f',macc2:'#2d5a4a',msoft:'#dccaa2',mrad:'2px',mfont:"'PT Serif',serif"},d:'d-parch'},
+ space:{n:'Небо и планеты',v:{mbg:'#1b1640',mcard:'#2b2563',mink:'#eef0ff',macc:'#7c6cf2',macc2:'#f0c36d',msoft:'#3d3680',mrad:'16px',mfont:"'Rubik',sans-serif"},d:'d-space'}
+};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function phone(inner,style='garden',top){
+  const st=S[style]; const vars=Object.entries(st.v).map(([k,v])=>`--${k}:${v}`).join(';');
+  const tInk=st.topInk?`color:${st.topInk}`:'';
+  return `<div class="ph ${st.d}" style="${vars}" aria-hidden="true"><div class="top" style="${tInk}">${top||'<span>‹</span><span>9:41</span><span>⋯</span>'}</div><div class="body">${inner}</div><div class="home"></div></div>`;
+}
+const q=(t,sp=true)=>`<div class="q">${sp?'<span class="spk sm"></span> ':''}${t}</div>`;
+const o=(t,c='')=>`<div class="o ${c}">${t}</div>`;
+const prog=p=>`<div class="prog"><i style="width:${p}%"></i></div>`;
+
+/* быстрый викторинный экран и главный экран — для раздела стилей */
+const quizInner=()=>prog(40)+q('Кто твой Господь?')+o('Мой Господь — Аллах, Свят Он и Возвышен.','ok')+o('Моя религия – Ислам.')+o('Это Священный Коран, и в ней 30 джузов.')+'<div class="grow"></div><div class="btn">Дальше</div>';
+const homeInner=st=>`<div style="font:800 13px var(--mfont)">Ас-саляму алейкум!</div><div class="small">Сегодня: 1 занятие · 5 минут</div><div class="btn" style="margin-top:4px">Начать занятие</div><div class="g2" style="margin-top:4px"><div class="tile">Аллах</div><div class="tile">Пророк ﷺ</div><div class="tile">Ислам</div><div class="tile">Иман</div></div><div class="grow"></div>${st==='night'?'<div class="row" style="justify-content:center;gap:10px"><div class="lamp"></div><div class="lamp"></div><div class="lamp off"></div></div>':'<div class="sprout"></div>'}`;
+
+const DATA={
+day:[
+ {id:'day-daily',t:'Занятие дня, 5–10 минут',d:'Одна кнопка «Начать». Приложение само собирает занятие: 2–3 коротких игры по одной теме и одно повторение старого. В конце — итог и награда.',ex:'Как ежедневный урок в Duolingo, но без счёта дней подряд и без штрафов.',m:()=>phone('<div class="small center">Понедельник</div><div class="center" style="font:800 14px var(--mfont)">Занятие дня</div><div class="tree"></div><div class="small center">Тема: «Мой Господь — Аллах»</div><div class="o">1. Послушай</div><div class="o">2. Выбери ответ</div><div class="o">3. Повтори вчерашнее</div><div class="grow"></div><div class="btn">Начать</div>')},
+ {id:'day-path',t:'Путь по урокам учебника',d:'Материал идёт по порядку учебника «Детям об Исламе. Единобожие»: год 1 → год 6. Урок открывается, когда пройден предыдущий. Хорошо ложится на 113 уроков и 54 карточки-схемы.',ex:'Год 1: «Что обязан знать каждый человек», «Мой Господь — Аллах», «Знание о Господе»…',m:()=>phone('<div class="small">Год 1 · урок 3 из 14</div>'+prog(22)+['Что обязан знать каждый','Мой Господь — Аллах','Знание о Господе','Аллах — Создатель'].map((x,i)=>`<div class="row"><span class="num" style="${i>2?'background:#b9c7b4':''}">${i+1}</span><div class="o ${i===2?'ok':''} ${i>2?'dim':''}" style="flex:1">${x}</div></div>`).join('')+'<div class="grow"></div><div class="btn">Продолжить</div>')},
+ {id:'day-free',t:'Свободный выбор по темам',d:'Темы плитками: Аллах, Пророк ﷺ, Ислам, Иман, Коран, Молитва. Ребёнок сам выбирает тему и игру. Подходит детям постарше и для повторения.',ex:'Внутри темы — все игры, для которых есть материал.',m:()=>phone('<div style="font:800 13px var(--mfont)">Выбери тему</div><div class="g2">'+['Аллах','Пророк ﷺ','Ислам','Иман','Коран','Молитва'].map(x=>`<div class="tile" style="min-height:58px">${x}<span class="small">3 игры</span></div>`).join('')+'</div>')},
+ {id:'day-parent',t:'Вместе с родителем',d:'Родитель держит телефон и читает или включает вопрос, ребёнок отвечает вслух, родитель отмечает «сказал верно». Для 4–6 лет и детей, которые не читают.',ex:'«Как ты познал своего Господа?» — «По Его творениям и знамениям…»',m:()=>phone('<div class="small">Режим «с родителем»</div>'+q('Как ты познал своего Господа?')+'<div class="o small">Ответ для родителя: «По Его творениям и знамениям: смена дня и ночи, земля и небо».</div><div class="grow"></div><div class="g2"><div class="btn">Сказал верно</div><div class="btn2">Ещё раз</div></div>')},
+ {id:'day-question',t:'Вопрос дня',d:'Каждый день один вопрос с ответом: послушать, повторить, вечером рассказать родителю. Самый лёгкий вход, работает и как виджет на экране телефона.',ex:'«Где родился и вырос наш Пророк ﷺ?» — «В городе Мекка».',m:()=>phone('<div class="center small">Вопрос дня · 13 ноября</div><div class="star" style="margin:6px auto"></div>'+q('Где родился и вырос наш Пророк ﷺ?')+'<div class="spk"></div><div class="o ok center">В городе Мекка</div><div class="grow"></div><div class="btn2">Расскажу вечером</div>')},
+ {id:'day-journey',t:'Путешествие по местам',d:'Карта без героев: колодец, сад, библиотека, мечеть, звёздная башня. Каждое место — тема. Путь подсвечивается по мере прохождения.',ex:'Колодец — «Чистота и омовение», Библиотека — «Коран», Мечеть — «Молитва».',m:()=>phone('<div style="font:800 12px var(--mfont)">Карта</div><div style="position:relative;flex:1;border-radius:12px;background:color-mix(in srgb,var(--mcard) 55%,transparent)"><svg viewBox="0 0 140 220" width="100%" height="100%" style="position:absolute;inset:0"><path d="M20 200 C 90 180, 30 140, 100 120 S 40 60, 110 30" fill="none" stroke="#3f8f5a" stroke-width="4" stroke-dasharray="6 6"/></svg><div class="chipm" style="position:absolute;left:4px;bottom:8px">Колодец</div><div class="chipm" style="position:absolute;right:4px;top:44%">Библиотека</div><div class="chipm" style="position:absolute;right:6px;top:6px">Мечеть</div></div>')},
+],
+games:[
+ {id:'g-quiz',t:'Выбери ответ',d:'Вопрос звучит голосом, три варианта. Правильный вариант — из источника, неправильные короткие и явно другие.',ex:'«Кто твой Господь?» — «Мой Господь — Аллах, Свят Он и Возвышен.»',age:'5+',mat:'ok',m:()=>phone(quizInner())},
+ {id:'g-truefalse',t:'Верно или нет',d:'Звучит утверждение, две большие кнопки. Хорошо для самых маленьких: читать не нужно.',ex:'«У Ислама 5 столпов» — верно.',age:'4+',mat:'ok',m:()=>phone(prog(30)+'<div class="spk" style="margin-top:20px"></div>'+q('У Ислама 5 столпов.',false)+'<div class="grow"></div><div class="g2"><div class="btn" style="padding:16px 4px">Верно</div><div class="btn2" style="padding:16px 4px">Неверно</div></div>')},
+ {id:'g-sort',t:'Разложи по корзинам',d:'Перетащить плитки в одну из двух групп. Учит различать понятия.',ex:'Столпы ислама: молитва, пост. Столпы имана: вера в ангелов, вера в предопределение.',age:'7+',mat:'ok',m:()=>phone('<div class="q">Разложи</div><div class="row" style="flex-wrap:wrap;gap:4px"><span class="chipm">Молитва</span><span class="chipm">Вера в ангелов</span><span class="chipm">Пост</span></div><div class="g2 grow"><div class="bin"><b>Столпы ислама</b><span class="chipm">Хадж</span></div><div class="bin"><b>Столпы имана</b><span class="chipm">Вера в предопределение</span></div></div>')},
+ {id:'g-order',t:'Расставь по порядку',d:'Шаги действия по порядку. Можно для омовения, молитвы, столпов по счёту.',ex:'Малое омовение: намерение → «бисми Ллях» → кисти рук → рот и нос → лицо… (пособие «Для начинающих»).',age:'6+',mat:'ok',m:()=>phone(q('Порядок омовения')+['Намерение','«Бисми Ллях»','Кисти рук','Рот и нос','Лицо'].map((x,i)=>`<div class="row"><span class="num">${i+1}</span><div class="o ${i<3?'ok':''}" style="flex:1">${x}</div></div>`).join(''))},
+ {id:'g-key',t:'Собери ключ',d:'Как в прототипе: у ключа к двери зубцы, каждый зубец — условие свидетельства. Собраны все — дверь открывается.',ex:'Хадис о ключах к Раю и условия «Ля иляха илля Ллах» (@sfkitab №61/62 в новой подборке).',age:'9+',mat:'part',m:()=>phone(q('Собери ключ')+'<svg viewBox="0 0 140 70" width="100%"><circle cx="24" cy="35" r="18" fill="none" stroke="#3f8f5a" stroke-width="6"/><rect x="40" y="31" width="90" height="8" rx="3" fill="#3f8f5a"/><rect x="60" y="39" width="8" height="14" fill="#3f8f5a"/><rect x="76" y="39" width="8" height="10" fill="#3f8f5a"/><rect x="92" y="39" width="8" height="16" fill="#cbd8c6"/><rect x="108" y="39" width="8" height="12" fill="#cbd8c6"/></svg><div class="g2"><div class="o ok">Знание</div><div class="o ok">Убеждённость</div><div class="o">Принятие</div><div class="o">Покорность</div></div>')},
+ {id:'g-memory',t:'Найди пару',d:'Карточки рубашкой вверх: понятие и его значение. Открыть две — если пара, остаются открытыми.',ex:'Ислам ↔ покорность Всевышнему Аллаху; Иман ↔ признание сердцем и подтверждение делами (книга №367).',age:'6+',mat:'ok',m:()=>phone('<div class="q">Найди пары</div><div class="g3">'+['Ислам','','','покорность Аллаху','','Ихсан','','',''].map(x=>`<div class="tile" style="${x?'':'background:var(--macc);'}min-height:52px">${x}</div>`).join('')+'</div>')},
+ {id:'g-phrase',t:'Собери фразу',d:'Слова-плитки, из них собрать ответ. Помогает запомнить ответ дословно.',ex:'«Мой Господь — Аллах».',age:'6+',mat:'ok',m:()=>phone(q('Кто твой Господь?')+'<div class="o" style="min-height:40px">Мой · Господь · …</div><div class="row" style="flex-wrap:wrap;gap:4px"><span class="chipm">Аллах</span><span class="chipm">солнце</span><span class="chipm">—</span></div><div class="grow"></div><div class="btn">Проверить</div>')},
+ {id:'g-cloze',t:'Вставь пропущенное',d:'В тексте пропуск, выбрать слово. В учебниках «Таухид детям» уже есть такие задания, их можно взять как есть.',ex:'«Ля иляха илля …» → «Аллах».',age:'7+',mat:'ok',m:()=>phone(q('«Ля иляха илля ____»')+o('Аллах','ok')+o('Мухаммад')+o('Ислам')+'<div class="grow"></div><div class="btn">Дальше</div>')},
+ {id:'g-mindmap',t:'Дострой схему',d:'Карточки-схемы из книги №358 с пустыми ветвями. Перетащить подписи на места.',ex:'Карточка «Ступени религии»: ислам, иман, ихсан.',age:'8+',mat:'ok',m:()=>phone('<div class="q center">СТУПЕНИ РЕЛИГИИ</div><svg viewBox="0 0 140 70" width="100%"><path d="M70 0 V20 M20 20 H120 M20 20 V40 M70 20 V40 M120 20 V40" stroke="#3f8f5a" stroke-width="3" fill="none"/></svg><div class="g3"><div class="o ok center">Ислам</div><div class="o center">?</div><div class="o center">?</div></div><div class="row" style="gap:4px;justify-content:center"><span class="chipm">Ихсан</span><span class="chipm">Иман</span></div>')},
+ {id:'g-count',t:'Посчитай',d:'Вопрос «сколько». Ребёнок нажимает нужное число камешков или цифру. Для младших — связь числа с понятием.',ex:'«Сколько столпов у имана?» — 6.',age:'4+',mat:'ok',m:()=>phone(q('Сколько столпов у имана?')+'<div class="g3" style="margin-top:6px">'+[1,2,3,4,5,6].map(i=>`<div class="oct ${i>4?'off':''}" style="margin:4px auto"></div>`).join('')+'</div><div class="center" style="font:800 22px var(--mfont)">4</div><div class="grow"></div><div class="btn">Готово</div>')},
+ {id:'g-odd',t:'Найди лишнее',d:'Четыре плитки, одна не из этой группы. Потом звучит объяснение, почему.',ex:'Молитва, пост, хадж, вера в ангелов → лишнее «вера в ангелов» (столп имана, а не ислама).',age:'7+',mat:'ok',m:()=>phone(q('Что лишнее?')+'<div class="g2"><div class="tile">Молитва</div><div class="tile">Пост</div><div class="tile">Хадж</div><div class="tile" style="outline:3px solid var(--macc2)">Вера в ангелов</div></div><div class="grow"></div><div class="o small">Это столп имана, остальные — столпы ислама.</div>')},
+ {id:'g-lines',t:'Соедини линиями',d:'Слева вопросы, справа ответы. Провести линию пальцем.',ex:'«Где родился Пророк ﷺ?» → Мекка; «Куда он переселился?» → Медина (книга №367).',age:'7+',mat:'ok',m:()=>phone('<div class="q">Соедини</div><div style="position:relative" class="grow"><svg viewBox="0 0 140 160" width="100%" height="160" style="position:absolute;inset:0"><path d="M62 20 C 80 20, 70 92, 88 92" stroke="#3f8f5a" stroke-width="3" fill="none"/></svg><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;position:relative"><div class="o small">Где родился?</div><div class="o small">Медина</div><div class="o small">Куда переселился?</div><div class="o small">63 года</div><div class="o small">Сколько лет прожил?</div><div class="o small">Мекка</div></div></div>')},
+ {id:'g-flash',t:'Карточки на повторение',d:'Вопрос на лицевой стороне, ответ на обороте. Что знает — уходит на потом, что не знает — возвращается завтра.',ex:'Подходят все 140 вопросов с ответами.',age:'8+',mat:'ok',m:()=>phone('<div class="small center">Повторение · 7 карточек</div><div class="q center" style="min-height:150px;display:grid;place-items:center;font-size:13px">Что такое ихсан?</div><div class="small center">Нажми, чтобы перевернуть</div><div class="grow"></div><div class="g2"><div class="btn2">Ещё учу</div><div class="btn">Знаю</div></div>')},
+ {id:'g-listen',t:'Послушай урок',d:'Короткий аудиоурок, затем 2–3 вопроса по нему. Аудио уже есть: 229 детских уроков «Детям об Исламе».',ex:'После урока: «Для чего нас создал Аллах?»',age:'6+',mat:'part',m:()=>phone('<div class="small">Аудиоурок · 4:12</div><div class="dome" style="margin:10px auto"></div><div class="spk"></div>'+prog(60)+'<div class="small center">Потом 3 вопроса</div><div class="grow"></div><div class="btn">К вопросам</div>')},
+ {id:'g-treasure',t:'Найди ответ в лекции',d:'Вопрос из «Сокровищницы», ответ нужно услышать в отрывке лекции с нужной минуты. Ребёнок отмечает, что услышал. 204 вопроса, ответы только в аудио.',ex:'Подходит детям 9+ вместе с родителем.',age:'9+',mat:'part',m:()=>phone(q('Вопрос 37 из «Сокровищницы»')+'<div class="o small">Слушай с 12:40</div><div class="spk"></div>'+prog(25)+'<div class="grow"></div><div class="btn">Я услышал ответ</div>')},
+ {id:'g-timeline',t:'Лента времени',d:'События жизни Пророка ﷺ на ленте по порядку.',ex:'Родился в год слона (571) → 40 лет: начало откровения → переселение в Медину → умер в 63 года (книга №367).',age:'8+',mat:'ok',m:()=>phone(q('Расставь по порядку')+'<div style="position:relative;padding-left:14px;display:grid;gap:6px"><div style="position:absolute;left:5px;top:4px;bottom:4px;width:3px;background:var(--macc)"></div>'+['571 · год слона','40 лет · первые аяты','Переселение в Медину','63 года'].map((x,i)=>`<div class="o ${i<2?'ok':''}">${x}</div>`).join('')+'</div>')},
+ {id:'g-sura',t:'Сура по аятам',d:'Аяты короткой суры перемешаны, собрать по порядку. Сейчас есть только перевод Кулиева. Арабского текста и чтения в материале нет, их надо добавить, иначе игра учит только смысл.',ex:'Сура «аль-Ихлас», 4 аята.',age:'7+',mat:'part',m:()=>phone(q('Сура «аль-Ихлас»')+['Скажи: «Он — Аллах Единый,','Аллах Самодостаточный.','Он не родил и не был рожден,','и нет никого, равного Ему».'].map((x,i)=>`<div class="row"><span class="num">${i+1}</span><div class="o small" style="flex:1">${x}</div></div>`).join(''))},
+ {id:'g-words',t:'Найди слова',d:'Сетка букв, найти спрятанные слова. Для тех, кто уже читает.',ex:'ТАУХИД, ИМАН, ИХСАН, ХАДЖ.',age:'8+',mat:'ok',m:()=>phone('<div class="q">Найди 4 слова</div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px">'+'ТАУХИДКИМАНЗЛРЕХАДЖСПИХСАНОБЛТМЕККА'.slice(0,49).padEnd(49,'А').split('').map((c,i)=>`<div class="tile" style="min-height:18px;padding:0;font-size:9px;${i<6?'background:var(--macc2)':''}">${c}</div>`).join('')+'</div><div class="small">Найдено: ТАУХИД</div>')},
+ {id:'g-cross',t:'Кроссворд',d:'Мини-кроссворд на 5–6 слов, подсказки — вопросы из источника. Для 10+.',ex:'«Город, где родился Пророк ﷺ» — МЕККА.',age:'10+',mat:'ok',m:()=>phone('<div class="q">Кроссворд</div><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:2px">'+Array.from({length:36},(_,i)=>{const on=[2,8,12,13,14,15,16,20,26,32].includes(i);return `<div class="tile" style="min-height:20px;padding:0;${on?'':'background:transparent'}">${i===12?'М':i===13?'Е':''}</div>`}).join('')+'</div><div class="o small">1. Город, где родился Пророк ﷺ</div>')},
+ {id:'g-fork',t:'Тропинка с развилками',d:'Путь по саду. На каждой развилке два ответа: правильный ведёт дальше, неправильный — в тупик с подсказкой.',ex:'«Что такое Единобожие?» — «Поклонение только одному Аллаху».',age:'5+',mat:'ok',m:()=>phone(q('Что такое Единобожие?')+'<svg viewBox="0 0 140 110" width="100%"><path d="M70 110 V60 L25 20 M70 60 L115 20" stroke="#c9a46a" stroke-width="12" fill="none" stroke-linecap="round"/></svg><div class="g2"><div class="o small ok">Поклонение только одному Аллаху</div><div class="o small">Моя религия – Ислам.</div></div>')},
+ {id:'g-board',t:'Настольная игра с кубиком',d:'Поле из клеток, бросить кубик, на клетке вопрос. Играют ребёнок и родитель или двое детей на одном телефоне.',ex:'Клетки разного цвета — разные темы.',age:'6+',mat:'ok',m:()=>phone('<div class="q">Ход: первый игрок</div><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:3px">'+Array.from({length:20},(_,i)=>`<div class="tile" style="min-height:24px;padding:0;background:${['#ffffff','#f2c14e','#cfe8c6','#bfe0ef'][i%4]};${i===7?'outline:3px solid var(--macc)':''}">${i+1}</div>`).join('')+'</div><div class="row" style="justify-content:center"><div class="tile" style="width:40px;font-size:16px">4</div></div><div class="btn">Бросить кубик</div>')},
+ {id:'g-hints',t:'Угадай по подсказкам',d:'Подсказки открываются по одной. Чем раньше угадал, тем больше звёзд.',ex:'«Город» → «туда переселился Пророк ﷺ» → «начинается на М»… → Медина.',age:'8+',mat:'ok',m:()=>phone(q('Что это?')+'<div class="o">1. Это город</div><div class="o">2. Туда переселился Пророк ﷺ</div><div class="o dim">3. Ещё подсказка</div><div class="grow"></div><div class="g2"><div class="o ok center">Медина</div><div class="o center">Мекка</div></div>')},
+ {id:'g-tell',t:'Расскажи вслух',d:'Ребёнок отвечает голосом, ответ записывается. Родитель потом слушает и отмечает. Приложение само речь не оценивает.',ex:'«Что такое ислам?»',age:'5+',mat:'ok',m:()=>phone(q('Что такое ислам?')+'<div class="center" style="margin-top:20px"><div style="width:62px;height:62px;border-radius:50%;margin:0 auto;background:var(--macc2);display:grid;place-items:center;font-weight:800">●</div></div><div class="small center">Нажми и говори</div><div class="grow"></div><div class="btn">Отправить родителю</div>')},
+ {id:'g-day',t:'Мой день с дуа',d:'Утро, выход из дома, еда, сон: поставить нужное дуа к моменту дня. В собранном материале дуа почти нет, книгу «Ключи к поминанию Аллаха» ещё не разбирали.',ex:'Нужна подборка дуа с арабским текстом и озвучкой.',age:'5+',mat:'none',m:()=>phone('<div class="q">Мой день</div>'+['Проснулся','Выхожу из дома','Перед едой','Ложусь спать'].map(x=>`<div class="row"><div class="o" style="flex:1">${x}</div><span class="chipm">?</span></div>`).join(''))},
+],
+progress:[
+ {id:'p-garden',t:'Сад растёт',d:'Как в прототипе: каждая тема — растение. Звёзды за занятие поливают его, растение проходит стадии от ростка до дерева с плодами.',m:()=>phone('<div style="font:800 12px var(--mfont)">Мой сад</div><div class="g3 grow" style="align-items:end"><div class="sprout"></div><div class="tree" style="transform:scale(.8)"></div><div class="sprout"></div></div><div class="row small" style="justify-content:space-between"><span>Аллах</span><span>Пророк ﷺ</span><span>Иман</span></div>'+prog(70)+'<div class="btn2">Полить: 3 звезды</div>')},
+ {id:'p-mosque',t:'Строим мечеть',d:'Каждое занятие добавляет часть: фундамент, стены, арки, купол, минарет. Вся мечеть — пройденный год учебника.',m:()=>phone('<div style="font:800 12px var(--mfont)">Мечеть года 1</div><div class="grow" style="display:grid;place-items:center"><div class="dome" style="transform:scale(1.6)"></div></div><div class="small">Готово: стены, купол. Дальше: минарет</div>'+prog(60))},
+ {id:'p-pattern',t:'Собираем узор',d:'Каждый выученный вопрос — плитка восьмиугольного узора. Тема заполнена — узор складывается в звезду гириха.',m:()=>phone('<div style="font:800 12px var(--mfont)">Узор темы «Иман»</div><div class="g3 grow" style="align-content:center">'+[1,1,1,1,1,0,1,0,0].map(x=>`<div class="oct ${x?'':'off'}" style="width:40px;height:40px;margin:auto"></div>`).join('')+'</div><div class="small center">6 из 9 плиток</div>')},
+ {id:'p-sky',t:'Звёздное небо',d:'Каждый выученный ответ зажигает звезду. Звёзды одной темы складываются в узор на небе.',m:()=>phone('<div style="font:800 12px var(--mfont)">Моё небо</div><div class="grow" style="position:relative">'+[[20,20],[60,40],[100,15],[40,80],[90,90],[120,60],[70,130]].map(([x,y],i)=>`<div class="star" style="position:absolute;left:${x}px;top:${y}px;${i>4?'opacity:.25':''}"></div>`).join('')+'</div><div class="small center">Зажжено 5 звёзд</div>','night')},
+ {id:'p-lamps',t:'Фонари на улице',d:'Улица вечером. Каждое занятие зажигает фонарь. Неделя занятий — вся улица в свете.',m:()=>phone('<div style="font:800 12px var(--mfont)">Неделя</div><div class="grow" style="display:flex;align-items:center;justify-content:space-around">'+[1,1,1,0,0].map(x=>`<div class="lamp ${x?'':'off'}"></div>`).join('')+'</div><div class="small center">Пн · Вт · Ср · Чт · Пт</div>','night')},
+ {id:'p-oasis',t:'Оазис',d:'Колодец наполняется водой, вокруг вырастают пальмы. Вода — правильные ответы.',m:()=>phone('<div style="font:800 12px var(--mfont)">Оазис</div><div class="grow" style="display:grid;place-items:center"><div class="row" style="gap:6px">'+[1,1,1,0].map(x=>`<div class="drop" style="${x?'':'opacity:.25'}"></div>`).join('')+'</div></div><div class="small center">Колодец полон на 75%</div>'+prog(75),'oasis')},
+ {id:'p-scroll',t:'Свиток с печатями',d:'Свиток знаний: за каждую пройденную тему — печать. Спокойный вариант для 9+.',m:()=>phone('<div class="q center">Мой свиток</div>'+['Мой Господь — Аллах','Моя религия — Ислам','Мой Пророк — Мухаммад ﷺ'].map((x,i)=>`<div class="row"><div class="o" style="flex:1">${x}</div><div class="oct ${i<2?'':'off'}" style="width:20px;height:20px;background:${i<2?'#8a2e1f':''}"></div></div>`).join(''),'parch')},
+ {id:'p-none',t:'Без наград',d:'Только «Готово» и короткий итог: что ребёнок узнал. Родитель видит прогресс у себя. Меньше азарта, больше спокойствия.',m:()=>phone('<div class="grow" style="display:grid;place-items:center;text-align:center;gap:8px"><div style="font:800 15px var(--mfont)">Готово</div><div class="small">Сегодня ты узнал:</div><div class="o small">Что такое ихсан</div><div class="o small">Сколько столпов у имана</div></div><div class="btn">Закрыть</div>','wood')},
+],
+home:[
+ {id:'h-path',t:'Путь-змейка',d:'Уроки кружками вдоль дорожки сверху вниз. Текущий урок крупнее. Привычно по Duolingo и Khan Academy Kids.',m:()=>phone('<div class="small">Год 1</div><div class="grow" style="position:relative">'+[[60,10,1],[100,60,1],[50,110,2],[95,165,0],[55,215,0]].map(([x,y,s])=>`<div style="position:absolute;left:${x-18}px;top:${y}px;width:${s===2?48:36}px;height:${s===2?48:36}px;border-radius:50%;background:${s?'var(--macc)':'var(--msoft)'};box-shadow:0 4px 0 rgba(0,0,0,.15)"></div>`).join('')+'</div>')},
+ {id:'h-tiles',t:'Плитки тем',d:'Сетка крупных плиток с геометрическими значками и полосой прогресса. Сразу видно все темы.',m:()=>phone('<div style="font:800 12px var(--mfont)">Темы</div><div class="g2">'+['Аллах','Пророк ﷺ','Ислам','Иман','Коран','Молитва'].map((x,i)=>`<div class="tile" style="min-height:62px"><div class="oct ${i>3?'off':''}" style="width:18px;height:18px"></div>${x}<div class="prog" style="width:80%"><i style="width:${[80,50,30,60,0,0][i]}%"></i></div></div>`).join('')+'</div>')},
+ {id:'h-garden',t:'Сад — это меню',d:'Главный экран — сам сад. Нажал на растение — открылась тема. Прогресс виден без цифр.',m:()=>phone('<div style="font:800 12px var(--mfont)">Мой сад</div><div class="grow" style="display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:6px"><div class="center"><div class="tree" style="transform:scale(.75)"></div><span class="chipm">Аллах</span></div><div class="center"><div class="sprout"></div><span class="chipm">Пророк ﷺ</span></div><div class="center"><div class="sprout"></div><span class="chipm">Иман</span></div><div class="center"><div class="tree" style="transform:scale(.55)"></div><span class="chipm">Ислам</span></div></div>')},
+ {id:'h-one',t:'Одна большая кнопка',d:'Ничего лишнего: приветствие, одна кнопка «Начать занятие», внизу маленький сад. Для 4–6 лет.',m:()=>phone('<div class="grow" style="display:grid;place-items:center;gap:10px;text-align:center"><div style="font:800 14px var(--mfont)">Ас-саляму алейкум!</div><div class="spk" style="width:90px;height:90px"></div><div class="small">Начать занятие</div></div><div class="row" style="justify-content:center"><div class="sprout"></div><div class="sprout"></div></div>')},
+ {id:'h-shelf',t:'Полка учебников',d:'Шесть книг-лет на полке, внутри уроки. Ближе к школе, подходит 7–12 лет.',m:()=>phone('<div style="font:800 12px var(--mfont)">Мои книги</div><div class="g3">'+[1,2,3,4,5,6].map(i=>`<div class="tile" style="min-height:70px;background:${['#3f8f5a','#2a9d8f','#d9a441','#c8687c','#6c8cff','#8a2e1f'][i-1]};color:#fff">Год ${i}</div>`).join('')+'</div><div class="o small">Продолжить: год 1, урок 3</div>')},
+ {id:'h-list',t:'Список с кольцами',d:'Уроки списком, у каждого кольцо прогресса. Спокойно и понятно, удобно 10+.',m:()=>phone('<div style="font:800 12px var(--mfont)">Уроки</div>'+['Что обязан знать каждый','Мой Господь — Аллах','Знание о Господе','Аллах — Создатель','Я поклоняюсь Аллаху'].map((x,i)=>`<div class="row"><div style="width:20px;height:20px;border-radius:50%;flex:none;background:conic-gradient(var(--macc) ${[100,100,60,0,0][i]}%,var(--msoft) 0)"></div><div class="o small" style="flex:1">${x}</div></div>`).join(''))},
+ {id:'h-town',t:'Квартал-места',d:'Небольшой квартал: мечеть, библиотека, колодец, сад, обсерватория. Каждое здание — раздел.',m:()=>phone('<div style="font:800 12px var(--mfont)">Квартал</div><div class="g2 grow" style="align-content:center"><div class="tile"><div class="dome" style="transform:scale(.6)"></div>Мечеть</div><div class="tile"><div style="width:30px;height:24px;background:var(--macc2);border-radius:3px"></div>Библиотека</div><div class="tile"><div class="drop"></div>Колодец</div><div class="tile"><div class="sprout" style="transform:scale(.7)"></div>Сад</div></div>','oasis')},
+],
+screens:[
+ {id:'l-top',t:'Игра: вопрос сверху, ответы плитками',d:'Классика: вопрос вверху, 2–4 крупных ответа, кнопка «Дальше». Удобно держать одной рукой.',m:()=>phone(quizInner())},
+ {id:'l-voice',t:'Игра: голос прежде всего',d:'В центре большая кнопка «послушать», текст мелкий. Ответы озвучиваются по нажатию. Для детей, которые не читают.',m:()=>phone('<div class="grow" style="display:grid;place-items:center"><div class="spk" style="width:80px;height:80px"></div></div><div class="g2">'+['A','Б'].map((x,i)=>`<div class="tile" style="min-height:60px"><span class="spk sm"></span><span class="small">${i?'Ислам':'Аллах'}</span></div>`).join('')+'</div>')},
+ {id:'l-swipe',t:'Игра: карточка и свайп',d:'Одна карточка в центре. Вправо — «верно», влево — «неверно». Быстрый темп.',m:()=>phone('<div class="grow" style="display:grid;place-items:center"><div class="q center" style="transform:rotate(-4deg);min-height:150px;display:grid;place-items:center;width:120px">Ихсан - это искреннее поклонение Аллаху, как если бы ты видел Его перед собой.</div></div><div class="row" style="justify-content:space-between"><span class="chipm">← Неверно</span><span class="chipm">Верно →</span></div>')},
+ {id:'r-stars',t:'Итог: звёзды и растение',d:'Три звезды, растение выросло на одну стадию, кнопка «Ещё».',m:()=>phone('<div class="grow" style="display:grid;place-items:center;text-align:center"><div style="font:800 15px var(--mfont)">Ма ша Аллах!</div><div class="row" style="gap:6px;justify-content:center"><div class="star" style="width:26px;height:26px"></div><div class="star" style="width:26px;height:26px"></div><div class="star" style="width:26px;height:26px;opacity:.3"></div></div><div class="tree"></div><div class="small">Твой росток вырос</div></div><div class="btn">Ещё занятие</div>')},
+ {id:'r-learned',t:'Итог: что узнал',d:'Без наград: список того, что ребёнок сегодня узнал, с кнопкой послушать ещё раз.',m:()=>phone('<div style="font:800 13px var(--mfont)">Сегодня ты узнал</div>'+['Что такое ислам','3 ступени религии','5 столпов ислама'].map(x=>`<div class="row"><span class="spk sm"></span><div class="o small" style="flex:1">${x}</div></div>`).join('')+'<div class="grow"></div><div class="btn">Готово</div>','wood')},
+ {id:'p-week',t:'Родитель: неделя',d:'Сколько занятий, какие темы пройдены, где ошибался. Ответы показаны полностью, чтобы обсудить дома.',m:()=>phone('<div style="font:800 12px var(--mfont)">Для родителя</div><div class="row small" style="justify-content:space-between">'+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map((d,i)=>`<div class="center"><div style="width:14px;height:${[30,20,40,0,25,0,10][i]}px;background:var(--macc);border-radius:3px;margin:0 auto"></div>${d}</div>`).join('')+'</div><div class="o small">Пройдено: «Мой Господь — Аллах»</div><div class="o small">Повторить: «Что такое ихсан?»</div>','flat')},
+ {id:'p-settings',t:'Родитель: настройки',d:'Возраст, время в день, голос, темы. Вход по простому вопросу, чтобы ребёнок не заходил сам.',m:()=>phone('<div style="font:800 12px var(--mfont)">Настройки</div>'+[['Возраст','7–9'],['В день','10 минут'],['Голос','Мужской'],['Темы','все']].map(([a,b])=>`<div class="row"><div class="grow">${a}</div><span class="chipm">${b}</span></div>`).join('')+'<div class="grow"></div><div class="o small">Вход для родителя: 7 × 8 = ?</div>','flat')},
+ {id:'p-talk',t:'Родитель: о чём поговорить',d:'Вечером приложение предлагает родителю 1–2 вопроса для разговора по пройденной теме, с готовым ответом из книги.',m:()=>phone('<div style="font:800 12px var(--mfont)">Спросите вечером</div>'+q('Как ты познал своего Господа?',false)+'<div class="o small">Ответ: «По Его творениям и знамениям: смена дня и ночи, земля и небо».</div><div class="grow"></div><div class="btn2">Поговорили</div>','flat')},
+],
+styles:Object.keys(S).map(k=>({id:'s-'+k,style:k})),
+feel:[
+ {id:'f-voice-rec',t:'Голос: записанный чтец',d:'Все вопросы и ответы читает живой человек. Лучшее качество, но надо записать каждую фразу и перезаписывать при правке.'},
+ {id:'f-voice-tts',t:'Голос: синтез речи',d:'Голос телефона или облачный синтез. Сразу для всего материала, легко обновлять. Хуже звучит, может ошибаться в словах вроде «ихсан» и «таухид».'},
+ {id:'f-voice-mix',t:'Голос: запись + синтез',d:'Ключевые фразы и короткие ответы записаны, длинные тексты и новые вопросы читает синтез.'},
+ {id:'f-sound-none',t:'Звук: только голос',d:'Никаких звуков, кроме голоса. Тихо и строго.'},
+ {id:'f-sound-nature',t:'Звук: голос и звуки природы',d:'Короткий звук воды или ветра на правильный ответ. Без музыки и без инструментов.'},
+ {id:'f-err-soft',t:'Ошибка: «попробуй ещё»',d:'Неверный ответ мягко покачивается, звучит «Попробуй ещё раз». Со второй попытки показывается верный ответ. Звёзды не отнимаются.'},
+ {id:'f-err-show',t:'Ошибка: сразу показать верное',d:'После любого ответа сразу звучит правильный ответ из книги. Ребёнок не застревает.'},
+ {id:'f-err-later',t:'Ошибка: вернуть вопрос позже',d:'Вопрос, на котором ошибся, повторяется в конце занятия и на следующий день.'},
+ {id:'f-time',t:'Ограничение времени в день',d:'Родитель задаёт лимит: например, 15 минут. Потом сад «засыпает» до завтра.'},
+ {id:'f-arabic',t:'Арабские слова крупно',d:'Ключевые слова пишутся и по-арабски: الله، إسلام، إيمان. Ребёнок привыкает к буквам. Нужна проверка написания.'},
+],
+refs:[
+ {id:'r-khankids',n:'Khan Academy Kids',u:'https://www.khanacademy.org/kids',w:'Путь занятий, библиотека книг, раздел для родителя, всё бесплатно и без рекламы.',l:true},
+ {id:'r-duo',n:'Duolingo и Duolingo ABC',u:'https://www.duolingo.com',w:'Короткие уроки, путь-змейка, мгновенная обратная связь, повторение ошибок.',l:true},
+ {id:'r-pokpok',n:'Pok Pok',u:'https://playpokpok.com',w:'Спокойный тон: нет проигрыша, нет таймеров, тактильные предметы, мягкие цвета.',l:false},
+ {id:'r-edoki',n:'Montessori Preschool / Busy Shapes (Edoki)',u:'https://edokiacademy.com',w:'Монтессори-подход: дерево, крупные фигуры, почти без текста. Busy Shapes — абстрактные формы.',l:false},
+ {id:'r-originator',n:'Endless Alphabet (Originator)',u:'https://www.originatorkids.com',w:'Слова собираются из букв, каждое слово озвучено и показано действием.',l:true},
+ {id:'r-lingokids',n:'Lingokids',u:'https://lingokids.com',w:'Короткие игры разных видов по одной теме, отчёты родителю.',l:true},
+ {id:'r-forest',n:'Forest',u:'https://www.forestapp.cc',w:'Дерево растёт, пока занимаешься, — прямой ориентир для образа сада.',l:false},
+ {id:'r-monument',n:'Monument Valley (ustwo)',u:'https://www.monumentvalleygame.com',w:'Стиль: пастельная архитектура, арки, геометрия. Персонаж в игре есть, берём только архитектуру.',l:true},
+ {id:'r-dots',n:'Two Dots',u:'https://www.dots.co',w:'Чистая геометрия, круги и линии, без персонажей. Ориентир для лаконичных игр.',l:false},
+ {id:'r-capwords',n:'CapWords',u:'https://developer.apple.com/articles/capwords',w:'Лауреат Apple Design Awards 2025 в категории «Delight and Fun»: предметы превращаются в наклейки со словами. Ориентир по лёгкости и радости.',l:false},
+ {id:'r-kahf',n:'Kahf Kids',u:'https://kahfkids.com',w:'Исламское приложение «всё в одном» для 3–12 лет: видео, родительский контроль.',l:true},
+ {id:'r-salah',n:'Salah Islamic Prayer Game (IslamiCity)',u:'https://apps.apple.com/us/app/-/id1417082203',w:'Игра про молитву, каждая иллюстрация озвучена.',l:true},
+ {id:'r-marbel',n:'Marbel Muslim Kids',u:'https://apps.apple.com/us/app/-/id961569044',w:'Набор мини-игр по основам: омовение, молитва, буквы.',l:true},
+ {id:'r-miraj',n:'Miraj Muslim Kids',u:'https://www.google.com/search?q=Miraj+Muslim+Kids+app',w:'Викторины, заучивание сур, симуляция молитвы.',l:true},
+ {id:'r-alifbee',n:'AlifBee Kids',u:'https://www.google.com/search?q=AlifBee+Kids+app',w:'Арабские буквы, работает без интернета.',l:true},
+ {id:'r-kabi',n:'Kabi Muslim Kids',u:'https://www.google.com/search?q=Kabi+Muslim+Kids+app',w:'Основы ислама для 4–8 лет.',l:true},
+]};
+
+/* ---------- вопросы к владельцу ---------- */
+const QUESTIONS=[
+ {id:'q-age',t:'Для какого возраста первая версия?',o:['7–9 лет: читают сами, но всё озвучено','4–6 лет: всё голосом, почти без текста','10–12 лет','Все три возраста сразу, с выбором в настройках']},
+ {id:'q-who',t:'Кто держит телефон?',o:['Ребёнок сам, родитель смотрит итоги','Ребёнок вместе с родителем','Оба режима']},
+ {id:'q-len',t:'Сколько длится обычное занятие?',o:['5 минут','10 минут','15–20 минут','Без ограничения']},
+ {id:'q-core',t:'Что ребёнок должен вынести в первую очередь?',o:['Ответы на главные вопросы веры (Господь, религия, Пророк ﷺ)','Практика: омовение, молитва, дуа','Коран: короткие суры','Всё понемногу']},
+ {id:'q-poses',t:'Позы молитвы можно показывать схемой из геометрических фигур, без лица и рук?',o:['Только текст и голос, без схем','Да, условная схема из фигур допустима','Спрошу у знающих людей']},
+ {id:'q-music',t:'Звуки',o:['Только голос','Голос и звуки природы (вода, ветер)','Спрошу у знающих людей']},
+];
+
+/* ---------- состояние и сохранение ---------- */
+const picks={};          // id -> {v,c}
+let db=null, col=null;
+const LS='pik-variants-v1';
+function lsLoad(){try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return {}}}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify(picks))}catch(e){}}
+Object.assign(picks,lsLoad());
+const titles={};
+
+function pickBox(id){
+  const p=picks[id]||{};
+  return `<div class="pick" role="group" aria-label="Ваш выбор">
+    <button type="button" data-id="${id}" data-v="yes" aria-pressed="${p.v==='yes'}">Нравится</button>
+    <button type="button" data-id="${id}" data-v="maybe" aria-pressed="${p.v==='maybe'}">Может быть</button>
+    <button type="button" data-id="${id}" data-v="no" aria-pressed="${p.v==='no'}">Не надо</button></div>
+    <textarea id="c-${id}" data-cid="${id}" rows="2" placeholder="Комментарий: что взять или поменять">${esc(p.c||'')}</textarea>`;
+}
+const matChip={ok:['ok','Материал есть'],part:['part','Материал частично'],none:['none','Материала нет']};
+function render(){
+  for(const [g,list] of Object.entries(DATA)){
+    const box=document.querySelector(`[data-group="${g}"]`); if(!box) continue;
+    box.innerHTML=list.map(it=>{
+      if(g==='styles'){const s=S[it.style];titles[it.id]='Стиль: '+s.n;
+        const desc={garden:'Мягкая зелень, холмы, растения. Тёплый и спокойный. Продолжает идею «Сада знаний».',geo:'Изразцы и восьмиконечные звёзды, бирюза и золото. Узнаваемо исламская эстетика без изображений.',night:'Тёмное небо, полумесяц, фонари. Красиво вечером, хорошо для занятий перед сном.',oasis:'Песок, вода, пальмы. Тёплая палитра пустыни.',paper:'Слои вырезанной бумаги с тенями. Тактильно и по-детски.',arch:'Пастельные арки и купола, мягкая архитектура в духе Monument Valley.',wood:'Дерево, натуральные цвета, крупные простые формы, минимум отвлечений.',flat:'Чистые яркие цвета, крупные кнопки с «толщиной». Энергично, как Duolingo.',clay:'Объёмные «пластилиновые» кнопки, мягкие тени. Современно и мило.',mosaic:'Яркая мозаика и витраж на тёмном фоне. Нарядно, лучше для 7+.',parch:'Пергамент, тушь, засечки. Серьёзно, для 10–12 лет.',space:'Ночное небо, планеты, звёзды. Сотворённое Аллахом небо как тема.'}[it.style];
+        return `<article class="card" data-card="${it.id}"><div class="stage">${phone(homeInner(it.style),it.style)}${phone(quizInner(),it.style)}</div><h3>${s.n}</h3><p class="desc">${desc}</p>${pickBox(it.id)}</article>`;}
+      if(g==='refs'){titles[it.id]='Приложение: '+it.n;
+        return `<article class="card ref" data-card="${it.id}"><h3>${esc(it.n)}</h3><p class="desc">${esc(it.w)}</p>${it.l?'<p class="small warn">Есть нарисованные люди или животные: берём только механику.</p>':''}<a href="${it.u}" target="_blank" rel="noopener">${it.u.replace(/^https?:\/\//,'').slice(0,48)}</a>${pickBox(it.id)}</article>`;}
+      titles[it.id]=it.t;
+      const chips=[it.age?`<span class="chip">${it.age}</span>`:'',it.mat?`<span class="chip ${matChip[it.mat][0]}">${matChip[it.mat][1]}</span>`:''].join('');
+      return `<article class="card" data-card="${it.id}">${it.m?`<div class="stage">${it.m()}</div>`:''}<h3>${esc(it.t)}</h3>${chips?`<div class="meta">${chips}</div>`:''}<p class="desc">${esc(it.d)}</p>${it.ex?`<p class="ex">${esc(it.ex)}</p>`:''}${pickBox(it.id)}</article>`;
+    }).join('');
+  }
+  document.getElementById('questions').innerHTML=QUESTIONS.map(qq=>{titles[qq.id]=qq.t;const p=picks[qq.id]||{};
+    return `<fieldset class="qbox${p.v?' done':''}" data-card="${qq.id}" style="margin:0"><legend><b>${esc(qq.t)}</b></legend>${qq.o.map((x,i)=>`<label><input type="radio" name="${qq.id}" id="${qq.id}-${i}" value="${esc(x)}" ${p.v===x?'checked':''}> <span>${esc(x)}${i===0?' <span class="chip">моё предложение</span>':''}</span></label>`).join('')}<textarea id="c-${qq.id}" data-cid="${qq.id}" rows="1" placeholder="Другое или уточнение">${esc(p.c||'')}</textarea></fieldset>`;}).join('');
+  refresh();
+}
+function refresh(){
+  document.querySelectorAll('[data-card]').forEach(el=>{const p=picks[el.dataset.card]||{};
+    if(el.classList.contains('card')) el.dataset.v=p.v||'';
+    if(el.classList.contains('qbox')) el.classList.toggle('done',!!p.v);
+    el.querySelectorAll('.pick button').forEach(b=>b.setAttribute('aria-pressed',String(p.v===b.dataset.v)));
+    el.querySelectorAll('input[type=radio]').forEach(r=>{r.checked=(p.v===r.value)});
+    const ta=el.querySelector('textarea'); if(ta&&document.activeElement!==ta) ta.value=p.c||'';
+  });
+  const done=Object.values(picks).filter(p=>p&&(p.v||p.c)).length;
+  const total=Object.keys(titles).length;
+  document.getElementById('count').textContent=`Отмечено ${done} из ${total}`;
+  document.getElementById('out').textContent=answerText()||'Пока ничего не отмечено.';
+}
+const VL={yes:'нравится',maybe:'может быть',no:'не надо'};
+function answerText(){
+  const lines=Object.entries(picks).filter(([,p])=>p&&(p.v||p.c)).map(([id,p])=>`${id} | ${titles[id]||''} | ${VL[p.v]||p.v||''} | ${(p.c||'').replace(/\n/g,' ')}`);
+  return lines.length?'варианты-v1\n'+lines.join('\n'):'';
+}
+async function save(id){
+  lsSave(); refresh();
+  if(!col) return;
+  try{const p=picks[id]; if(p&&(p.v||p.c)) await col.doc(id).set({v:p.v||'',c:p.c||'',at:new Date().toISOString()}); else await col.doc(id).delete();
+    st('Сохранено');}catch(e){st('Не сохранилось: '+(e&&e.code||'ошибка')+'. Скопируйте ответ кнопкой.')}
+}
+function st(t){document.getElementById('st').textContent=t}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.pick button'); if(!b) return;
+  const id=b.dataset.id, v=b.dataset.v; const p=picks[id]||(picks[id]={});
+  p.v=(p.v===v)?'':v; save(id);
+});
+document.addEventListener('change',e=>{
+  const r=e.target; if(r.type!=='radio') return;
+  const p=picks[r.name]||(picks[r.name]={}); p.v=r.value; save(r.name);
+});
+const timers={};
+document.addEventListener('input',e=>{
+  const ta=e.target.closest('textarea[data-cid]'); if(!ta) return;
+  const id=ta.dataset.cid; const p=picks[id]||(picks[id]={}); p.c=ta.value; lsSave();
+  clearTimeout(timers[id]); timers[id]=setTimeout(()=>save(id),800);
+});
+document.getElementById('copy').addEventListener('click',()=>{
+  const t=answerText()||'Ничего не отмечено';
+  const done=()=>st('Ответ скопирован');
+  try{navigator.clipboard.writeText(t).then(done,()=>selectOut())}catch(e){selectOut()}
+});
+function selectOut(){const el=document.getElementById('out');el.scrollIntoView({block:'center'});const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);st('Текст выделен: скопируйте его')}
+
+render();
+(async()=>{
+  const timer=setTimeout(()=>{if(!col) st('Сохранение недоступно: выбор хранится только в этом браузере. Нажмите «Скопировать ответ».')},10000);
+  try{
+    db=await (window.claude&&window.claude.use?window.claude.use('db'):null);
+    if(!db){clearTimeout(timer);st('Сохранение недоступно: выбор хранится только в этом браузере. Нажмите «Скопировать ответ».');return;}
+    col=db.collection('picks');
+    col.onSnapshot(snap=>{clearTimeout(timer);
+      snap.docs.forEach(d=>{const x=d.data()||{}; const local=picks[d.id]; if(!local||document.activeElement?.dataset?.cid!==d.id) picks[d.id]={v:x.v||'',c:x.c||''};});
+      lsSave(); refresh(); st('Выбор сохраняется автоматически');
+    },err=>{clearTimeout(timer);st('Не удалось подключить сохранение. Нажмите «Скопировать ответ».')});
+  }catch(e){clearTimeout(timer);st('Сохранение недоступно. Нажмите «Скопировать ответ».')}
+})();
+</script>
+</body></html>

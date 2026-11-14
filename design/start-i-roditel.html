@@ -1,0 +1,828 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><style>*,*::before,*::after{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Старт и родитель</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap');
+:root{
+  --page:#ECEEE8;--ink:#1E2925;--muted:#56635D;--line:#D3D9D0;--card:#FFFFFF;--acc:#2F5D50;--focus:#1D6BB0;
+  --k-bg:#F6EFDF;--k-ink:#24372B;--k-muted:#5E6E62;--k-green:#3C7A4E;--k-green2:#2A5C39;--k-mint:#E2F0DA;--k-edge:#E3D6B5;
+  --k-ok:#2E874A;--k-okbg:#DFF1E1;--k-trybg:#FBE9D8;--k-try:#C98B52;
+  --p-bg:#F4F5F2;--p-ink:#1E2925;--p-muted:#5A6661;--p-line:#D8DDD6;--p-acc:#2F5D50;--p-accbg:#E3EDE8;
+  --fp:'Golos Text',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --fk:'Nunito','Golos Text',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--fp);font-size:16px;line-height:1.45;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.proto{position:fixed;top:6px;right:max(8px,env(safe-area-inset-right,0px));z-index:60;font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--muted);background:rgba(255,255,255,.9);border:1px solid var(--line);padding:2px 8px;border-radius:999px;pointer-events:none}
+header.top{padding-top:30px}
+h1{font-size:28px;line-height:1.15;margin:0 0 8px;letter-spacing:-.01em}
+.lead{margin:0 0 14px;color:var(--muted);max-width:62ch}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.jump a{display:inline-flex;align-items:center;min-height:48px;padding:0 13px;border-radius:999px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:500;font-size:14.5px}
+section.grp{padding-top:30px}
+section.grp>h2{font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
+.gdesc{margin:0;color:var(--muted);max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:20px;margin-top:16px}
+.var{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0;scroll-margin-top:16px}
+.vhead{display:flex;align-items:center;gap:10px}
+.vno{flex:none;min-width:40px;height:30px;padding:0 8px;border-radius:9px;background:var(--p-accbg);color:var(--acc);font-weight:700;display:grid;place-items:center;font-size:15px}
+.vhead h3{margin:0;font-size:17px;line-height:1.25}
+.vdesc{margin:0;color:var(--muted);font-size:14.5px}
+.phone{position:relative;width:100%;max-width:340px;margin:2px auto 0;border-radius:40px;background:#1F2622;padding:9px;box-shadow:0 10px 28px rgba(30,40,35,.18)}
+.notch{position:absolute;top:15px;left:50%;width:84px;height:22px;margin-left:-42px;border-radius:12px;background:#1F2622;z-index:4;pointer-events:none}
+.scr{position:relative;height:610px;border-radius:31px;overflow-y:auto;overflow-x:hidden;background:#fff;overscroll-behavior:contain;scrollbar-width:thin;outline-offset:-3px}
+.ptoast{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);max-width:82%;background:rgba(30,41,37,.92);color:#fff;font-size:14px;line-height:1.3;padding:9px 14px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:5;text-align:center}
+.ptoast.on{opacity:1}
+.vtools{display:flex;justify-content:center}
+.reset{min-height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.rate{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.rate button{min-height:48px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:14px;padding:0 4px;line-height:1.15}
+.rate button[aria-pressed=true][data-r=like]{background:#2F6B4A;border-color:#2F6B4A;color:#fff}
+.rate button[aria-pressed=true][data-r=maybe]{background:#F3E2B3;border-color:#C9A24A;color:#4A3B12}
+.rate button[aria-pressed=true][data-r=no]{background:#E6E3DE;border-color:#9C958B;color:#3B3630}
+#about .pcardx{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;max-width:760px;margin-top:12px}
+#about p{margin:0 0 8px}
+#about p:last-child{margin:0}
+.bar{position:sticky;bottom:0;z-index:40;margin-top:30px;background:rgba(236,238,232,.96);border-top:1px solid var(--line);padding-top:10px;padding-bottom:max(10px,env(safe-area-inset-bottom,0px))}
+.bar .wrap{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.cnt{font-size:14.5px;color:var(--muted)}
+.copy{min-height:50px;padding:0 20px;border-radius:12px;border:0;background:var(--acc);color:#fff;font-weight:600;font-size:16px}
+.cstat{font-size:14px;color:var(--acc);min-height:1em}
+#copyArea{width:100%;min-height:120px;border-radius:10px;border:1px solid var(--line);padding:10px;font-size:13px;background:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- экран ребёнка ---------- */
+.kc{min-height:100%;background:var(--k-bg);color:var(--k-ink);font-family:var(--fk);font-size:18px;line-height:1.35;padding:46px 16px 22px;display:flex;flex-direction:column;gap:14px;position:relative}
+.kc.center{align-items:center;text-align:center;justify-content:center}
+.kc h2{font-size:26px;line-height:1.15;font-weight:900;margin:0}
+.kc p{margin:0}
+.ks{color:var(--k-muted);font-weight:700;font-size:17px}
+.kb{min-height:58px;border:0;border-radius:18px;background:var(--k-green);color:#fff;font-weight:900;font-size:20px;padding:0 22px;box-shadow:0 4px 0 var(--k-green2);width:100%}
+.kb.big{min-height:74px;font-size:27px;border-radius:24px}
+.kb.ghost{background:transparent;color:var(--k-green2);box-shadow:none;border:2px solid #CDBF9C}
+.kb:disabled{opacity:.4;cursor:default}
+.kb:not(:disabled):active{transform:translateY(2px);box-shadow:0 2px 0 var(--k-green2)}
+.kb.ghost:active{transform:none;box-shadow:none}
+.spk{width:52px;height:52px;flex:none;border-radius:50%;border:2px solid #CDBF9C;background:#fff;color:var(--k-green2);display:inline-grid;place-items:center;padding:0}
+.kbar{display:flex;align-items:center;gap:10px}
+.kbar h2{flex:1}
+.kback{width:48px;height:48px;flex:none;border-radius:14px;border:0;background:#EBDFC2;color:var(--k-ink);display:grid;place-items:center;padding:0}
+.kstep{font-size:14px;font-weight:800;color:var(--k-muted)}
+.khead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.knote{background:#fff;border:2px solid var(--k-edge);border-radius:16px;padding:10px 14px;font-weight:700;font-size:16px}
+.gardenbox{border-radius:22px;overflow:hidden;background:linear-gradient(#D7EAEA,#EEF4E4);line-height:0}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{min-height:96px;border-radius:20px;border:2px solid var(--k-edge);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:17px;color:var(--k-green2);padding:8px}
+.tile.main{grid-column:1/-1;background:var(--k-green);color:#fff;border-color:var(--k-green2);min-height:80px;flex-direction:row;font-size:21px;gap:10px;box-shadow:0 4px 0 var(--k-green2)}
+.adult{min-height:48px;padding:0 12px;border-radius:14px;border:1px solid #D4C6A3;background:#FFF9EC;font-family:var(--fp);font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;color:#4F4733}
+.qcard{background:#fff;border-radius:20px;padding:14px;display:flex;gap:10px;align-items:flex-start;border:2px solid var(--k-edge)}
+.qq{margin:0;flex:1;font-weight:800;font-size:19px;line-height:1.3}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{min-height:58px;text-align:left;padding:12px 16px;border-radius:16px;border:2px solid #E0D3B2;background:#fff;font-weight:700;font-size:17px;line-height:1.3}
+.opt:disabled{cursor:default;color:inherit;opacity:1}
+.opt.ok{border-color:var(--k-ok);background:var(--k-okbg)}
+.opt.try{border-color:var(--k-try);background:var(--k-trybg)}
+.fb{border-radius:16px;padding:12px 14px;font-weight:700;font-size:16px;display:flex;gap:10px;align-items:center}
+.fb.ok{background:var(--k-okbg)}
+.fb.try{background:var(--k-trybg)}
+.fb span{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{min-height:54px;padding:0 18px;border-radius:999px;border:2px solid #DCCDA8;background:#fff;font-weight:800;font-size:18px}
+.chip[aria-pressed=true]{background:var(--k-green);border-color:var(--k-green2);color:#fff}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pk{min-height:106px;border-radius:18px;border:3px solid var(--k-edge);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-weight:800;font-size:15px;padding:4px;min-width:0}
+.pk[aria-pressed=true]{border-color:var(--k-green);background:var(--k-mint)}
+.pick.two{grid-template-columns:1fr 1fr}
+.pk svg{display:block}
+.swatch{min-height:66px;border-radius:18px;border:3px solid transparent;display:flex;align-items:flex-end;justify-content:center;padding:0 2px 6px;font-size:13.5px;font-weight:800;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.swatch[aria-pressed=true]{border-color:var(--k-ink);box-shadow:inset 0 0 0 3px #fff}
+.preview{display:flex;justify-content:center;background:#fff;border-radius:22px;border:2px solid var(--k-edge);padding:6px}
+.grow{flex:1}
+.sheetwrap{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(36,55,43,.38)}
+.sheet{background:var(--k-bg);border-radius:26px 26px 0 0;padding:20px 16px 24px;display:flex;flex-direction:column;gap:14px;text-align:center}
+.sheet .kbar{text-align:left}
+.dots{display:flex;gap:8px;justify-content:center;align-items:center}
+.dot{width:48px;height:48px;border:0;background:transparent;display:grid;place-items:center;padding:0}
+.dot i{display:block;width:10px;height:10px;border-radius:5px;background:#D2C3A0;transition:width .2s}
+.dot[aria-current=true] i{background:var(--k-green);width:28px}
+.tour{display:flex;flex-direction:column;gap:14px;touch-action:pan-y}
+.art{border-radius:24px;overflow:hidden;line-height:0}
+.fade{animation:fi .28s ease-out}
+@keyframes fi{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.lvl{border:3px solid var(--k-edge);background:#fff;border-radius:20px;padding:12px 14px;text-align:left;display:flex;gap:12px;align-items:center;min-height:72px;width:100%}
+.lvl[aria-pressed=true]{border-color:var(--k-green);background:var(--k-mint)}
+.lvl b{display:block;font-size:19px;font-weight:900}
+.lvl span{display:block;font-size:14.5px;font-weight:700;color:var(--k-muted);line-height:1.3}
+.lvl svg{flex:none}
+.ansbox{background:#fff;border-radius:16px;border:2px solid var(--k-edge);padding:12px 14px;font-weight:700;font-size:16px;display:flex;gap:10px;align-items:flex-start}
+.ansbox div{flex:1;white-space:pre-wrap;unicode-bidi:plaintext}
+
+/* ---------- экраны родителя ---------- */
+.pc{min-height:100%;background:var(--p-bg);color:var(--p-ink);font-family:var(--fp);font-size:15px;line-height:1.45;padding:46px 16px 22px;display:flex;flex-direction:column;gap:12px}
+.pc h2{font-size:21px;line-height:1.2;font-weight:700;margin:0;letter-spacing:-.01em}
+.pc h3{font-size:15px;margin:4px 0 0;font-weight:600}
+.pc p{margin:0}
+.pm{color:var(--p-muted);font-size:14px}
+.pstep{font-size:12px;color:var(--p-muted);font-weight:600;text-transform:uppercase;letter-spacing:.07em}
+.pico{width:52px;height:52px;border-radius:14px;background:var(--p-accbg);color:var(--p-acc);display:grid;place-items:center}
+fieldset.pf{border:0;padding:0;margin:0;min-width:0}
+.pf legend,.lbl{font-weight:600;font-size:14px;margin:0 0 6px;display:block;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.sg{min-height:48px;padding:0 13px;border-radius:10px;border:1px solid var(--p-line);background:#fff;font-weight:500;font-size:14.5px}
+.sg[aria-pressed=true]{background:var(--p-acc);border-color:var(--p-acc);color:#fff}
+.pin{width:100%;min-height:48px;border-radius:10px;border:1px solid var(--p-line);background:#fff;padding:0 12px;font-size:15px}
+textarea.pin{min-height:76px;padding:10px 12px;resize:vertical;line-height:1.4}
+.pb{min-height:50px;border-radius:12px;border:0;background:var(--p-acc);color:#fff;font-weight:600;font-size:16px;padding:0 16px;width:100%}
+.pb.sec{background:#fff;color:var(--p-acc);border:1px solid var(--p-line)}
+.pb.sm{min-height:48px;font-size:14.5px;width:auto}
+.pb:disabled{opacity:.45;cursor:default}
+.prow{display:flex;gap:8px}
+.prow>*{flex:1}
+.perr{color:#8E3524;font-size:14px;background:#FBECE8;border-radius:10px;padding:8px 10px}
+.pnote{color:var(--p-muted);font-size:13px;background:#fff;border:1px dashed var(--p-line);border-radius:10px;padding:8px 10px}
+.pcard{background:#fff;border:1px solid var(--p-line);border-radius:14px;padding:12px}
+.ptop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:-4px}
+.phk{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:600;color:var(--p-muted)}
+.iconbtn{width:48px;height:48px;flex:none;border-radius:12px;border:1px solid var(--p-line);background:#fff;display:grid;place-items:center;color:var(--p-acc);padding:0}
+.txtbtn{min-height:48px;border:1px solid var(--p-line);background:#fff;border-radius:12px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;color:var(--p-acc);font-weight:600;font-size:14px}
+.kpd{min-height:58px;border-radius:12px;background:#fff;border:1px solid var(--p-line);display:grid;place-items:center;font-size:28px;font-weight:700;letter-spacing:.18em}
+.kpd .ph{color:#B7BEB8}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kp button{min-height:54px;border-radius:12px;border:1px solid var(--p-line);background:#fff;font-size:22px;font-weight:600}
+.kp button:active{background:var(--p-accbg)}
+.kp .okk{background:var(--p-acc);color:#fff;border-color:var(--p-acc);font-size:17px}
+.kp .okk:disabled{opacity:.45}
+.expr{font-size:34px;font-weight:700;text-align:center;letter-spacing:.02em;padding:6px 0}
+.words{font-size:20px;font-weight:600;text-align:center;line-height:1.35;background:#fff;border:1px solid var(--p-line);border-radius:12px;padding:14px}
+.hold{width:176px;height:176px;border-radius:50%;border:0;background:#fff;position:relative;display:grid;place-items:center;margin:10px auto 4px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 1px 0 var(--p-line),0 6px 18px rgba(30,41,37,.10);padding:0}
+.hold svg.ring{position:absolute;inset:0;transform:rotate(-90deg)}
+.hold .hl{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--p-acc);font-weight:600;font-size:14px}
+.hold .hn{font-size:30px;font-weight:700;line-height:1}
+.holdmsg{text-align:center;min-height:1.4em;color:var(--p-muted);font-size:14px}
+.okmark{width:60px;height:60px;border-radius:50%;background:var(--p-accbg);color:var(--p-acc);display:grid;place-items:center}
+.plist{display:flex;flex-direction:column;gap:8px}
+.pli{min-height:56px;border-radius:12px;border:1px solid var(--p-line);background:#fff;display:flex;align-items:center;gap:12px;padding:0 14px;text-align:left;font-weight:500;color:var(--p-ink);width:100%}
+.pli svg{color:var(--p-acc)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{background:#fff;border:1px solid var(--p-line);border-radius:12px;padding:10px}
+.kpi b{display:block;font-size:20px;line-height:1.1}
+.kpi span{font-size:12px;color:var(--p-muted);line-height:1.2;display:block;margin-top:2px}
+.chart{position:relative;height:150px;margin-top:6px}
+.bars{position:absolute;inset:0;display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.bcol{height:100%;border:0;background:transparent;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;padding:0;min-width:0;border-radius:8px}
+.bcol i{display:block;width:62%;max-width:26px;min-height:3px;border-radius:5px 5px 2px 2px;background:#A9C4B9}
+.bcol[aria-pressed=true] i{background:var(--p-acc)}
+.bcol span{font-size:12px;color:var(--p-muted);line-height:18px}
+.bcol[aria-pressed=true] span{color:var(--p-ink);font-weight:600}
+.goal{position:absolute;left:0;right:0;border-top:2px dashed #C9A24A;pointer-events:none}
+.goal span{position:absolute;right:0;top:-19px;font-size:11px;color:#7A6223;background:#fff;padding:0 4px;border-radius:4px}
+.dayinfo{font-size:13.5px;color:var(--p-ink);background:var(--p-bg);border-radius:8px;padding:6px 10px;margin-top:8px}
+.prog{height:8px;background:#E3E7E1;border-radius:4px;overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;background:var(--p-acc);border-radius:4px}
+.trow{padding:8px 0;border-bottom:1px solid var(--p-line)}
+.trow:last-child{border-bottom:0}
+.trow .tl{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.trow .tl span{color:var(--p-muted);flex:none}
+.rrow{padding:10px 0;border-bottom:1px solid var(--p-line);display:flex;flex-direction:column;gap:8px}
+.rrow:last-child{border-bottom:0}
+.rrow p{font-size:14.5px;font-weight:500}
+.atext{white-space:pre-wrap;unicode-bidi:plaintext;overflow-wrap:anywhere;font-size:14px;background:var(--p-bg);border-radius:10px;padding:10px 12px;line-height:1.5}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap}
+.btnrow .sg{font-size:13.5px}
+.chipt{display:inline-block;font-size:12px;font-weight:600;color:var(--p-acc);background:var(--p-accbg);border-radius:999px;padding:3px 10px}
+.askcard{background:#fff;border:1px solid var(--p-line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.askq{font-size:19px;font-weight:600;line-height:1.3}
+.asklbl{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--p-muted);font-weight:600}
+.srow{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;border:0;background:transparent;border-bottom:1px solid var(--p-line);text-align:left;padding:4px 0;font-size:14.5px}
+.srow:last-child{border-bottom:0}
+.srow small{display:block;color:var(--p-muted);font-size:12.5px}
+.swt{width:50px;height:30px;border-radius:15px;background:#C5CCC5;position:relative;flex:none;transition:background .15s}
+.swt::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.srow[aria-checked=true] .swt{background:var(--p-acc)}
+.srow[aria-checked=true] .swt::after{left:23px}
+.saved{font-size:12.5px;color:var(--p-acc);min-height:1.2em}
+.qrow{background:#fff;border:1px solid var(--p-line);border-radius:12px;padding:8px 12px 10px;display:flex;flex-direction:column;gap:6px}
+.qt{border:0;background:transparent;text-align:left;font-weight:600;padding:6px 0;min-height:48px;display:flex;gap:8px;align-items:flex-start;width:100%;font-size:14.5px;line-height:1.35}
+.qt .n{color:var(--p-muted);flex:none;min-width:22px}
+.qt .t{flex:1}
+.qt .chev{flex:none;color:var(--p-muted);transition:transform .15s}
+.qt[aria-expanded=true] .chev{transform:rotate(90deg)}
+.qmarks{display:flex;gap:6px;flex-wrap:wrap;padding-left:30px}
+.mk{font-size:11.5px;border-radius:999px;padding:2px 8px;background:var(--p-bg);color:var(--p-muted)}
+.mk.on{background:var(--p-accbg);color:var(--p-acc);font-weight:600}
+.mk.fix{background:#FBEFD9;color:#7A5418;font-weight:600}
+.qchk{display:flex;flex-wrap:wrap;gap:0 16px}
+.qchk label{display:flex;align-items:center;gap:8px;min-height:48px;font-size:14px;cursor:pointer}
+.qchk input{width:22px;height:22px;accent-color:var(--p-acc);margin:0}
+.own{border:1px dashed #C9A24A;border-radius:10px;padding:10px;background:#FFFBF0;display:flex;flex-direction:column;gap:8px}
+.ownh{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#7A6223;font-weight:600}
+.sumline{font-size:13.5px;color:var(--p-muted)}
+@media (min-width:900px){h1{font-size:34px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+
+<div class="proto" aria-hidden="true">прототип</div>
+
+<header class="top pad"><div class="wrap">
+  <h1>Старт и родитель</h1>
+  <p class="lead">Варианты двух частей приложения: первый запуск и раздел для взрослого. Каждый телефон можно прокликать. Отметьте, что нравится, — внизу кнопка «Скопировать выбор».</p>
+  <ul class="jump">
+    <li><a href="#A">А. Первый запуск</a></li>
+    <li><a href="#B">Б. Вход для взрослого</a></li>
+    <li><a href="#C">В. Раздел родителя</a></li>
+    <li><a href="#about">Что здесь показано</a></li>
+  </ul>
+</div></header>
+
+<main>
+  <section class="grp pad" id="A" aria-labelledby="hA"><div class="wrap">
+    <h2 id="hA">А. Первый запуск</h2>
+    <p class="gdesc">Что видит семья в первые минуты. Пять разных потоков — от одной кнопки до настройки взрослым.</p>
+    <div class="grid" id="gridA"></div>
+  </div></section>
+
+  <section class="grp pad" id="B" aria-labelledby="hB"><div class="wrap">
+    <h2 id="hB">Б. Вход в раздел родителя</h2>
+    <p class="gdesc">Чем закрыть настройки от ребёнка. На каждом телефоне нажмите «Для взрослых» в углу — защита работает по-настоящему.</p>
+    <div class="grid" id="gridB"></div>
+  </div></section>
+
+  <section class="grp pad" id="C" aria-labelledby="hC"><div class="wrap">
+    <h2 id="hC">В. Раздел родителя</h2>
+    <p class="gdesc">Четыре варианта главного экрана для взрослого. Цифры недели — для примера; вопросы и ответы — дословно из книги.</p>
+    <div class="grid" id="gridC"></div>
+  </div></section>
+
+  <section class="grp pad" id="about" aria-labelledby="hAbout"><div class="wrap">
+    <h2 id="hAbout">Что здесь показано</h2>
+    <div class="pcardx">
+      <p>Витрина вариантов для приложения «Сад знаний»: 5 потоков первого запуска, 4 способа закрыть раздел родителя и 4 варианта самого раздела. Экраны ребёнка — тёплые и крупные, экраны взрослого — спокойные.</p>
+      <p>Механики: выбор возраста и настроек, свой росток с цветом и узором, проверка уровня по трём вопросам, тур из трёх карточек, пример на умножение, удержание кнопки, год рождения, пример словами, сводка недели, карточки для разговора, настройки и проверка ответов.</p>
+      <p>Вопросы и ответы — дословно из книги «Детям об Исламе» (ат-Тавиль), файл data.json. Озвучка — голосом браузера, звуки выключены по умолчанию, музыки нет. Отметки сохраняются только в этом браузере.</p>
+    </div>
+  </div></section>
+</main>
+
+<div class="bar pad" role="region" aria-label="Ваш выбор"><div class="wrap">
+  <span class="cnt" id="cnt">Отмечено 0 из 13</span>
+  <span class="cstat" id="cstat" role="status" aria-live="polite"></span>
+  <button class="copy" id="copyBtn" type="button">Скопировать выбор</button>
+  <textarea id="copyArea" readonly hidden aria-label="Текст выбора"></textarea>
+</div></div>
+
+<script>
+(function(){
+'use strict';
+var D={"sections":[{"n":"1. Кто наш Господь?","c":15},{"n":"2. Кто наш Пророк?","c":12},{"n":"3. Какова наша религия?","c":5},{"n":"4. Молитва","c":14},{"n":"5. Закят","c":5},{"n":"6. Иман и Ихсан","c":11},{"n":"7. Благочестие к людям","c":4},{"n":"8. Священный Коран","c":12},{"n":"9. Шайтан и лицемеры","c":5},{"n":"10. Наш язык","c":2},{"n":"11. Поминания Аллаха","c":11},{"n":"12. Разное","c":5}],"qa":[{"id":"islam_kids-qa-001","sec":0,"q":"Кто твой Господь?","a":"Мой Господь — Аллах, Свят Он и Возвышен.","s":"Мой Господь — Аллах, Свят Он и Возвышен."},{"id":"islam_kids-qa-002","sec":0,"q":"Где Аллах?","a":"Аллах над небесами.","s":"Аллах над небесами."},{"id":"islam_kids-qa-003","sec":0,"q":"В чем право Аллаха над Его рабами?","a":"Право Аллаха над Его рабами — чтобы они поклонялись только Ему одному и не придавали Ему в сотоварищи никого.","s":null},{"id":"islam_kids-qa-004","sec":0,"q":"Заверши хадис: «Посланник Аллаха, да благословит его Аллах и приветствует, сказал: «Кто скажет: «Доволен я Аллахом как Господом, …»…»»","a":"Посланник Аллаха, да благословит его Аллах и приветствует, сказал: «Кто скажет: «Доволен я Аллахом как Господом, Исламом как религией и Мухаммадом как посланником», — Рай для того станет обязательным». Хадис от Абу Саъида аль-Худри (да будет доволен им Аллах) передал Абу Дауд (1529), шейх аль-Альбани назвал хадис достоверным в «Сильсиля ас-сахиха» (334).","s":null},{"id":"islam_kids-qa-005","sec":0,"q":"Для чего нас создал Аллах?","a":"Для поклонения Ему Одному, как сказал Всевышний Аллах:\n\n«Я создал джиннов и людей только для поклонения Мне» Сура «аз-Зарият», аят 56.","s":null},{"id":"islam_kids-qa-006","sec":0,"q":"Какая самая великая обязанность на нас?","a":"Это единобожие, то есть уединение Аллаха, Свят Он и Возвышен, в том, что присуще только Ему.","s":"Это единобожие, то есть уединение Аллаха, Свят Он и Возвышен, в том, что присуще только Ему."},{"id":"islam_kids-qa-007","sec":0,"q":"Назови три вида единобожия:","a":"1) Единобожие в Господстве Аллаха (таухид ар-рубубия);\n2) Единобожие в Божественности (таухид аль-улюхия);\n3) Единобожие в Божественных именах и атрибутах (таухид аль-асмаи уа-с-сыфат);","s":"1) Единобожие в Господстве Аллаха (таухид ар-рубубия);"},{"id":"islam_kids-qa-008","sec":0,"q":"Что является свидетельством единобожия и что оно означает?","a":"Свидетельство единобожия это — «Ля иляха илля-Ллах», а его смысл: «Нет истинного божества достойного поклонения, кроме Аллаха».","s":null},{"id":"islam_kids-qa-009","sec":0,"q":"Заверши хадис: «Посланник Аллаха, да благословит его Аллах и приветствует, сказал: «Кто бы не засвидетельствовал, что нет божества достойного поклонения, кроме Аллаха, и что Мухаммад – посланник Аллаха…»»","a":"Посланник Аллаха, да благословит его Аллах и приветствует, сказал: «Кто бы не засвидетельствовал, что нет божества достойного поклонения, кроме Аллаха, и что Мухаммад – посланник Аллаха, будучи правдивым в сердце, Аллах сделает его запретным для Огня». Хадис от Анаса ибн Малика, да будет доволен им Аллах, передали Бухари (127) и Муслим (32).","s":null},{"id":"islam_kids-qa-010","sec":0,"q":"Какой грех самый великий?","a":"Придавание Аллаху, Свят Он и Возвышен, сотоварищей (многобожие /ширк/).","s":"Придавание Аллаху, Свят Он и Возвышен, сотоварищей (многобожие /ширк/)."},{"id":"islam_kids-qa-011","sec":0,"q":"Что такое многобожие /ширк/?","a":"Это поклонение кому или чему-либо помимо Аллаха, Свят Он и Возвышен, или наряду с Ним.","s":"Это поклонение кому или чему-либо помимо Аллаха, Свят Он и Возвышен, или наряду с Ним."},{"id":"islam_kids-qa-012","sec":0,"q":"Заверши хадис: «Посланник Аллаха, да благословит его Аллах и приветствует, сказал: «Кто поклялся кем или чем-либо кроме Аллаха, …»»","a":"Посланник Аллаха, да благословит его Аллах и приветствует, сказал: «Кто поклялся кем или чем-либо кроме Аллаха, тот совершил неверие или многобожие». Хадис от Абдуллаха Ибн Умара, да будет доволен им Аллах, передал Термизи (1535), шейх аль-Альбани назвал его достоверным в «Сильсиля ас-сахиха» (1042).","s":null},{"id":"islam_kids-qa-013","sec":0,"q":"Знает ли кто-нибудь сокровенное, кроме Аллаха? Какое на это доказательство?","a":"Никто не знает сокровенного, кроме Аллаха, Свят Он и Возвышен, и доказательство этого в Его словах:\n\n«Скажи: «Никто из тех, кто на небесах и на земле, не ведает сокровенное, кроме Аллаха, а они даже не подозревают, когда их воскресят»» Сура «ан-Намль», аят 65.","s":null},{"id":"islam_kids-qa-014","sec":0,"q":"Когда деяния становятся принятыми у Аллаха, Свят Он и Велик?","a":"Если они будут совершены искренне, то есть только ради Всевышнего Аллаха, и в соответствии с Сунной, т.е. только так, как указал на это Посланник Аллаха, да благословит его Аллах и приветствует.","s":null},{"id":"islam_kids-qa-015","sec":0,"q":"Какая сура приравнивается четверти Корана? Прочитай ее наизусть.","a":"Это – сура «аль-Кафирун».\n\n  قُلْ يَا أَيُّهَا الْكَافِرُونَ (١)\n  لا أَعْبُدُ مَا تَعْبُدُونَ (٢)\n  وَلا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ (٣)\n  وَلا أَنَا عَابِدٌ مَا عَبَدْتُمْ (٤)\n  وَلا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ (٥)\n  لَكُمْ دِينُكُمْ وَلِيَ دِينِ (٦)\n\nСкажи: «О неверующие!\nЯ не поклоняюсь тому, чему поклоняетесь вы,\nа вы не поклоняетесь Тому, Кому поклоняюсь я.\nЯ не поклоняюсь так, как поклоняетесь вы (или тому, чему поклоняетесь вы),\nа вы не поклоняетесь так, как поклоняюсь я (или Тому, Кому поклоняюсь я).\nВы исповедуете свою религию, а я исповедую свою!» Сура «аль-Кафирун» 109, аяты 1-6.","s":"Это – сура «аль-Кафирун»."},{"id":"islam_kids-qa-021","sec":1,"q":"Сколько лет было Пророку, да благословит и приветствует его Аллах, когда Всевышний Аллах послал его пророком?","a":"Пророку, да благословит его Аллах и приветствует, было сорок лет.","s":"Пророку, да благословит его Аллах и приветствует, было сорок лет."},{"id":"islam_kids-qa-022","sec":1,"q":"Сколько лет прожил Посланник Аллаха, да благословит и приветствует его Аллах, в Мекке после начала пророчества и до переселения В Медину?","a":"Тринадцать лет.","s":"Тринадцать лет."},{"id":"islam_kids-qa-024","sec":1,"q":"Сколько лет прожил Пророк, да благословит его Аллах и приветствует, в Медине после переселения?","a":"Десять лет.","s":"Десять лет."},{"id":"islam_kids-qa-028","sec":2,"q":"Какая у тебя религия?","a":"Моя религия – Ислам.","s":"Моя религия – Ислам."},{"id":"islam_kids-qa-029","sec":2,"q":"Что означает Ислам?","a":"Покорность Аллаху посредством единобожия (таухида), подчинение Ему через повиновение, и непричастность к многобожию и многобожникам.","s":null},{"id":"islam_kids-qa-030","sec":2,"q":"Сколько столпов в Исламе? Какое доказательство на это?","a":"Столпов Ислама пять, и доказательством этому служит хадис: «Ислам построен на пяти (столпах): свидетельстве «Нет божества достойного поклонения кроме Аллаха и Мухаммад — посланник Аллаха», совершении молитвы, выплате закята, хадже и соблюдении поста в рамадан». Хадис передали Бухари (8) и Муслим (16).","s":null},{"id":"islam_kids-qa-031","sec":2,"q":"Что является опорой Ислама?","a":"Молитва.","s":"Молитва."},{"id":"islam_kids-qa-032","sec":2,"q":"Заверши хадис: «Пророк, да благословит и приветствует его Аллах, сказал: «Обязательством (договором) между нами и ими является…»»","a":"Пророк, да благословит и приветствует его Аллах, сказал: «Обязательством (договором) между нами и ими является молитва, и кто оставил ее – впал в неверие». Хадис от Бурайды передали ат-Тирмизи (2623), Ибн Маджа (1079); шейх аль-Альбани в «Сахих ат-таргъиб уа тархиб» (564) назвал его достоверным.","s":null},{"id":"islam_kids-qa-054","sec":5,"q":"Назови имена трех самых высших ангелов:","a":"Джибриль, Микаиль, Исрафиль, мир им.","s":"Джибриль, Микаиль, Исрафиль, мир им."},{"id":"islam_kids-qa-064","sec":6,"q":"Кто из людей более других достоин проявления к ним благочестия и почтения с твоей стороны?","a":"Это – родители.","s":"Это – родители."},{"id":"islam_kids-qa-066","sec":6,"q":"Какое дело наиболее любимо Аллахом?","a":"Молитва, совершенная в ее время, затем благодеяние к родителям, а затем усердие (джихад) на пути Аллаха.","s":null},{"id":"islam_kids-qa-068","sec":7,"q":"Как называется твоя Великая Книга, и сколько в ней джузов?","a":"Это Священный Коран, и в ней 30 джузов.","s":"Это Священный Коран, и в ней 30 джузов."},{"id":"islam_kids-qa-073","sec":7,"q":"Какая самая лучшая сура в Коране? Прочитай ее наизусть.","a":"Это сура «аль-Фатиха» /«Открывающая (Книгу)»/.\nبِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ (١)\nالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ (٢)\nالرَّحْمَنِ الرَّحِيمِ (٣)\nمَالِكِ يَوْمِ الدِّينِ (٤)\nإِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ (٥)\nاهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ (٦)\nصِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلا الضَّالِّينَ (٧)\nС именем Аллаха Милостивого, Милосердного\nХвала Аллаху, Господу миров,\nМилостивому, Милосердному,\nВластелину Дня воздаяния!\nТебе одному мы поклоняемся и Тебя одного молим о помощи.\nВеди нас прямым путем,\nпутем тех, кого Ты облагодетельствовал, не тех, на кого пал гнев, и не заблудших.","s":"Это сура «аль-Фатиха» /«Открывающая (Книгу)»/."},{"id":"islam_kids-qa-074","sec":7,"q":"Какая самая длинная сура в Коране?","a":"Это сура «аль-Бакъара».","s":"Это сура «аль-Бакъара»."},{"id":"islam_kids-qa-085","sec":9,"q":"Что в человеке является самым опасным для него самого и для других?","a":"Это язык.","s":"Это язык."},{"id":"islam_kids-qa-087","sec":10,"q":"Какие слова самые любимые для Всевышнего Аллаха?","a":"Это слова:\nسبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر\n/Субхана-Ллах, уа-ль-хамду ли-Ллях, уа ля иляха илля-Ллах, уа-Ллаху акбар/\nПречист Аллах, Вся хвала принадлежит Аллаху, нет божества достойного поклонения, кроме Аллаха, Аллах Велик.","s":null},{"id":"islam_kids-qa-088","sec":10,"q":"Какие слова являются сокровищем Рая?","a":"لا حول ولاقوة إلا بالله\n/Ля хауля уа ля къууата илля би-Лляхи/\nНет силы и мощи кроме как у Аллаха.","s":null},{"id":"islam_kids-qa-089","sec":10,"q":"Заверши хадис: «Посланник Аллаха, да благословит его Аллах и приветствует, сказал: «Два слова легки для языка…»».","a":"Посланник Аллаха, да благословит его Аллах и приветствует, сказал: «Два слова легки для языка, но весомы на Весах Судного Дня, и любимы для Милостивого: субхана-Ллахи уа бихамдихи, субхана-Ллахи-ль-Ъазым (Пречист Аллах и вся хвала Ему, Пречист Превеликий Аллах)». Хадис от Абу Хурайры (да будет доволен им Аллах) передали Бухари (8563) и Муслим (2694).","s":null},{"id":"islam_kids-qa-090","sec":10,"q":"Какая мольба называется «Сайиду-ль-истигфар» (Господин мольб о прощении)?","a":"اللَّهُمَّ أَنْتَ رَبِّي لَّا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِر لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ\nАллахумма, анта Робби, ля иляха илля анта, халакътани уа ана ъабдука, уа ана ъаля ъахдика уа уаъдика мастатаъту, аъузу бика мин шарри ма санаъту, абу-у ляка би ниъниъматика ъаляйя уа абу-у бизанбии, фагфирлии, фаиннаху ля ягфиру-з-зунуба илля анта.\n«О Аллах! Ты — Господь мой, и нет бога, кроме Тебя; Ты создал меня, а я — Твой раб, и я буду верен договору, [заключённому] с Тобой, и обещанию, [данному] Тебе, пока у меня хватит сил. Прибегаю к Твоей защите от зла того, что я сделал, признаю милость, оказанную Тобой мне, и признаю грех свой, прости же меня, ибо, поистине, никто не простит грехов, кроме Тебя». Хадис от Шаддада ибн Ауса (да будет доволен им Аллах) передал Бухари (6306).","s":null},{"id":"islam_kids-qa-091","sec":10,"q":"Какую мольбу нужно произносить перед сном?","a":"بسمك اللهم أموت وأحيا\n/Бисмика Аллахумма амуту уа ахья/\nС именем твоим, о Аллах, я умираю и оживаю.","s":null},{"id":"islam_kids-qa-092","sec":10,"q":"Что нужно сказать после пробуждения ото сна?","a":"الحمد لله الذي أحينا بعدما أماتنا وإليه النشور\n/Аль-хамду ли-Лляхи-ллязи ахйана баъдама аматана уа иляйхи-н-нушур/\nХвала Аллаху, который оживил нас после того как умертвил, и к Нему возвращение.","s":null},{"id":"islam_kids-qa-093","sec":10,"q":"Какие слова являются приветствием в Исламе?","a":"السلام عليكم ورحمة الله وبركاته\n/Ассаляму ъаляйкум уа рахмату-Ллахи уа баракатуху/\nМир вам, милость Аллаха и Его благословение.","s":null},{"id":"islam_kids-qa-094","sec":10,"q":"Какой рукой обязан есть и пить мусульманин?","a":"Мусульманин ест и пьет правой рукой.","s":"Мусульманин ест и пьет правой рукой."},{"id":"islam_kids-qa-095","sec":10,"q":"Когда необходимо произносить: «Бисми-Ллях» («С именем Аллаха»)?","a":"1) Перед едой и питьем;\n2) Перед входом в туалет;\n3) Перед входом в мечеть;\n4) При выходе из мечети;\n5) Перед снятием одежды;\n6) При входе в дом.","s":null},{"id":"islam_kids-qa-096","sec":10,"q":"Когда нужно говорить: «Аль-хамду ли-Ллях» («Вся хвала Аллаху»)?","a":"1) После еды и питья;\n2) После чихания;\n3) После каждой милости Аллаха, проявленной тебе.\n4) Во всех случаях.","s":"1) После еды и питья; 2) После чихания; 3) После каждой милости Аллаха, проявленной тебе."},{"id":"islam_kids-qa-097","sec":10,"q":"Что нужно сказать тому, кто чихнул и восхвалил Аллаха?","a":"Нужно сказать ему: «Ярхамука-Ллах» /да помилует тебя Аллах/. Женщине говорится: «Ярхамуки-Ллях».","s":"Нужно сказать ему: «Ярхамука-Ллах» /да помилует тебя Аллах/."}]};
+var QA={};D.qa.forEach(function(x){QA[x.id.slice(-3)]=x;});
+var SEC=D.sections;
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+
+/* ---------- голос и звук ---------- */
+var chosenVoice='';
+function ruVoices(){try{return window.speechSynthesis?speechSynthesis.getVoices().filter(function(v){return /^ru/i.test(v.lang);}):[];}catch(e){return [];}}
+function speak(t){
+  try{
+    if(!('speechSynthesis' in window))return;
+    var all=speechSynthesis.getVoices();if(!all||!all.length)return;
+    var ru=all.filter(function(v){return /^ru/i.test(v.lang);});
+    var u=new SpeechSynthesisUtterance(t);u.lang='ru-RU';
+    var pick=ru.filter(function(v){return v.name===chosenVoice;})[0]||ru[0];
+    if(pick)u.voice=pick;
+    speechSynthesis.cancel();speechSynthesis.speak(u);
+  }catch(e){}
+}
+var actx=null;
+function drop(){
+  try{
+    var C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+    actx=actx||new C();var t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();
+    o.type='sine';o.frequency.setValueAtTime(900,t);o.frequency.exponentialRampToValueAtTime(330,t+.16);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.2);
+    o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+.22);
+  }catch(e){}
+}
+
+/* ---------- значки и рисунки (только растения, небо, постройки) ---------- */
+var I={
+  book:'<path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5C4.7 19 4 18.3 4 17.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5c.8 0 1.5-.7 1.5-1.5z"/>',
+  key:'<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>',
+  house:'<path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+  chart:'<path d="M5 20V11M11 20V5M17 20v-7M3 20h18"/>',
+  chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+  list:'<path d="M10 6h10M10 12h10M10 18h10"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/>',
+  spk:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/>',
+  back:'<path d="M15 5 8 12l7 7"/>',
+  lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  check:'<path d="m5 12 4.5 4.5L19 7"/>',
+  phone:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
+  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  leaf:'<path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14z"/><path d="M5 19 13 11"/>',
+  dome:'<path d="M4 20h16M6 20v-6h12v6M6 14c0-4 3-6 6-7 3 1 6 3 6 7M12 7V4"/><path d="M10 20v-3a2 2 0 0 1 4 0v3"/>',
+  reset:'<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/>',
+  chev:'<path d="m9 6 6 6-6 6"/>'
+};
+function ic(n,s){s=s||22;return '<svg class="ic" viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[n]+'</svg>';}
+function shade(hex,p){var n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;function f(v){return Math.max(0,Math.min(255,Math.round(p<0?v*(1+p/100):v+(255-v)*p/100)));}return '#'+[f(r),f(g),f(b)].map(function(x){return x.toString(16).padStart(2,'0');}).join('');}
+var GREEN='#5FA35A';
+function plant(type,color,attrs){
+  color=color||GREEN;var d=shade(color,-35),l=shade(color,28),gd=shade(GREEN,-35),b='';
+  var ground='<ellipse cx="60" cy="110" rx="36" ry="6" fill="#D8C49A"/>';
+  if(type==='sprout')b='<path d="M60 108V64" stroke="'+d+'" stroke-width="6" stroke-linecap="round"/><path d="M60 74C38 74 24 58 22 38c24 0 38 14 38 36z" fill="'+color+'"/><path d="M60 64c2-22 18-36 40-36 0 24-16 36-40 36z" fill="'+l+'"/>';
+  else if(type==='flower'){b='<path d="M60 108V44" stroke="'+gd+'" stroke-width="5" stroke-linecap="round"/><path d="M60 90c-16 0-26-10-28-24 16 0 28 8 28 24z" fill="'+GREEN+'"/><path d="M60 82c2-14 12-22 26-22-1 14-10 22-26 22z" fill="'+shade(GREEN,15)+'"/>';[0,72,144,216,288].forEach(function(a){b+='<ellipse cx="60" cy="24" rx="9" ry="14" fill="'+color+'" transform="rotate('+a+' 60 38)"/>';});b+='<circle cx="60" cy="38" r="8" fill="#F2C14E"/>';}
+  else if(type==='tulip')b='<path d="M60 108V50" stroke="'+gd+'" stroke-width="5" stroke-linecap="round"/><path d="M60 98c-14-4-22-16-22-32 12 6 20 16 22 32z" fill="'+GREEN+'"/><path d="M60 92c12-4 20-14 22-30-12 4-20 14-22 30z" fill="'+shade(GREEN,15)+'"/><path d="M42 22c0 18 6 30 18 30s18-12 18-30l-9 9-9-14-9 14z" fill="'+color+'"/>';
+  else if(type==='tree')b='<rect x="55" y="66" width="10" height="42" rx="4" fill="#8A6A45"/><circle cx="42" cy="60" r="17" fill="'+shade(color,-12)+'"/><circle cx="78" cy="60" r="17" fill="'+shade(color,-12)+'"/><circle cx="60" cy="46" r="28" fill="'+color+'"/><circle cx="50" cy="36" r="8" fill="'+l+'" opacity=".7"/>';
+  else if(type==='palm')b='<path d="M62 108c-2-22 0-44 6-62" stroke="#8A6A45" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M68 46C54 34 36 34 22 48c16-5 30-3 46-2z" fill="'+color+'"/><path d="M68 46c14-12 32-10 44 4-14-6-28-6-44-4z" fill="'+color+'"/><path d="M68 46C60 30 48 20 32 20c13 8 24 16 36 26z" fill="'+l+'"/><path d="M68 46c8-18 22-26 38-24-13 8-25 14-38 24z" fill="'+l+'"/>';
+  else if(type==='cactus')b='<path d="M52 108V40a8 8 0 0 1 16 0v68z" fill="'+color+'"/><path d="M52 78H41a7 7 0 0 1-7-7V56a5 5 0 0 1 10 0v12h8z" fill="'+shade(color,-10)+'"/><path d="M68 68h9V50a5 5 0 0 1 10 0v17a7 7 0 0 1-7 7H68z" fill="'+shade(color,-10)+'"/><circle cx="60" cy="31" r="5" fill="#F2A65A"/>';
+  return '<svg viewBox="0 0 120 120" '+attrs+'>'+ground+b+'</svg>';
+}
+var PLANTS=[['sprout','Росток'],['flower','Цветок'],['tulip','Тюльпан'],['tree','Деревце'],['palm','Пальма'],['cactus','Кактус']];
+var COLORS=[['#5FA35A','Зелёный'],['#2E9C8F','Бирюзовый'],['#D9A030','Солнечный'],['#DB6E54','Коралловый'],['#3D7CC9','Синий'],['#8E6CC2','Сиреневый']];
+var PATS=[['star','Звёзды'],['rhomb','Ромбы'],['arch','Арки'],['dots','Точки']];
+var uidN=0;function uid(){return 'u'+(++uidN);}
+function pat(id,kind,c){
+  var bg=shade(c,82),s='<pattern id="'+id+'" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="'+bg+'"/>';
+  if(kind==='star')s+='<rect x="7" y="7" width="10" height="10" fill="'+c+'" opacity=".5"/><rect x="7" y="7" width="10" height="10" fill="'+c+'" opacity=".5" transform="rotate(45 12 12)"/>';
+  else if(kind==='rhomb')s+='<path d="M12 2 22 12 12 22 2 12z" fill="none" stroke="'+c+'" stroke-width="2" opacity=".6"/>';
+  else if(kind==='arch')s+='<path d="M2 24V13a10 10 0 0 1 20 0v11" fill="none" stroke="'+c+'" stroke-width="2" opacity=".6"/>';
+  else s+='<circle cx="6" cy="6" r="2.6" fill="'+c+'" opacity=".55"/><circle cx="18" cy="18" r="2.6" fill="'+c+'" opacity=".55"/>';
+  return s+'</pattern>';
+}
+function star5(cx,cy,r){var p=[];for(var i=0;i<10;i++){var a=Math.PI/5*i-Math.PI/2,rr=i%2?r*.45:r;p.push((cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1));}return '<polygon points="'+p.join(' ')+'" fill="#F4D58D"/>';}
+function garden(type,color){
+  return '<svg viewBox="0 0 300 150" width="100%" aria-hidden="true"><circle cx="252" cy="34" r="16" fill="#F2C14E"/>'+
+  '<path d="M0 118Q80 90 150 110T300 102V150H0Z" fill="#B9D59A"/><path d="M0 132Q100 116 200 130T300 126V150H0Z" fill="#9CC47F"/>'+
+  plant('sprout',GREEN,'x="28" y="74" width="48" height="48"')+plant('tulip','#E7A23B','x="214" y="72" width="50" height="50"')+
+  plant(type||'sprout',color||GREEN,'x="104" y="34" width="92" height="92"')+'</svg>';
+}
+function sky(){
+  var s='<svg viewBox="0 0 300 200" width="100%" aria-hidden="true"><rect width="300" height="200" fill="#20385A"/>';
+  [[40,40,7],[92,26,5],[150,52,8],[200,30,5],[62,92,5],[120,96,6],[250,104,7],[180,118,5],[30,138,4]].forEach(function(a){s+=star5(a[0],a[1],a[2]);});
+  return s+'<path d="M246 30a24 24 0 1 0 20 38 20 20 0 1 1-20-38z" fill="#F4D58D"/><path d="M0 172Q90 142 170 164T300 152V200H0Z" fill="#2C5A47"/>'+plant('sprout',GREEN,'x="130" y="126" width="56" height="56"')+'</svg>';
+}
+function mosque(){
+  return '<svg viewBox="0 0 300 200" width="100%" aria-hidden="true"><rect width="300" height="200" fill="#DCEBEA"/><circle cx="56" cy="40" r="14" fill="#F2C14E"/>'+
+  '<rect x="0" y="172" width="300" height="28" fill="#E3D2A8"/>'+
+  '<rect x="62" y="70" width="18" height="104" fill="#F7F0DE" stroke="#C9B48A" stroke-width="2"/><path d="M60 70 71 46 82 70z" fill="#3C7A4E"/>'+
+  '<rect x="220" y="70" width="18" height="104" fill="#F7F0DE" stroke="#C9B48A" stroke-width="2"/><path d="M218 70 229 46 240 70z" fill="#3C7A4E"/>'+
+  '<rect x="90" y="110" width="120" height="64" fill="#FBF6EA" stroke="#C9B48A" stroke-width="2"/>'+
+  '<path d="M104 112c0-34 20-50 46-54 26 4 46 20 46 54z" fill="#3C7A4E"/><path d="M150 58V42" stroke="#C9A24A" stroke-width="3"/>'+
+  '<path d="M154 22a8 8 0 1 0 0 14 6.5 6.5 0 1 1 0-14z" fill="#C9A24A"/>'+
+  '<path d="M138 174v-24a12 12 0 0 1 24 0v24z" fill="#2A5C39"/><path d="M104 160v-14a7 7 0 0 1 14 0v14zM182 160v-14a7 7 0 0 1 14 0v14z" fill="#9CC3A8"/></svg>';
+}
+function spk(t,lbl){return '<button class="spk" type="button" data-say="'+esc(t)+'" aria-label="'+esc(lbl||'Послушать')+'">'+ic('spk',24)+'</button>';}
+function sg(a,val,cur,label){return '<button type="button" class="sg" data-a="'+a+'" data-arg="'+esc(val)+'" aria-pressed="'+(String(cur)===String(val))+'">'+esc(label)+'</button>';}
+function H2(t){return '<h2 tabindex="-1" data-focus>'+t+'</h2>';}
+
+/* ---------- общие экраны ---------- */
+function kidHome(o){
+  o=o||{};
+  return '<div class="kc"><div class="khead">'+H2('Твой сад')+(o.right||spk('Твой сад. Нажми «'+(o.mainLabel||'Новый вопрос')+'».'))+'</div>'+
+  (o.note?'<div class="knote">'+o.note+'</div>':'')+
+  '<div class="gardenbox">'+garden(o.plant,o.color)+'</div>'+
+  '<div class="tiles"><button type="button" class="tile main" data-a="'+(o.mainA||'none')+'">'+ic('leaf',28)+'<span>'+esc(o.mainLabel||'Новый вопрос')+'</span></button>'+
+  '<button type="button" class="tile" data-a="none">'+ic('book',28)+'<span>Коран</span></button>'+
+  '<button type="button" class="tile" data-a="none">'+ic('dome',28)+'<span>Молитва</span></button></div></div>';
+}
+function adultBtn(){return '<button type="button" class="adult" data-a="gate">'+ic('key',18)+'<span>Для взрослых</span></button>';}
+function parentOpen(how){
+  return '<div class="pc"><div class="ptop"><span class="phk">'+ic('key',16)+' Раздел родителя</span><button type="button" class="txtbtn" data-a="kid">'+ic('house',18)+'К ребёнку</button></div>'+
+  '<div class="okmark">'+ic('check',30)+'</div>'+H2('Вход выполнен')+'<p class="pm">Способ входа: '+esc(how)+'. Ниже — разделы; их варианты показаны в блоке В.</p>'+
+  '<div class="plist">'+[['chart','Неделя'],['chat','Спросите вечером'],['gear','Настройки'],['list','Вопросы темы']].map(function(x){return '<button type="button" class="pli" data-a="none">'+ic(x[0],22)+'<span>'+x[1]+'</span></button>';}).join('')+'</div></div>';
+}
+function gateWrap(body){
+  return '<div class="pc"><div class="ptop"><button type="button" class="iconbtn" data-a="kid" aria-label="Назад к ребёнку">'+ic('back')+'</button><span class="phk">'+ic('lock',16)+' Только для взрослых</span></div>'+body+'</div>';
+}
+function keypad(val,ph){
+  return '<div class="kpd" aria-live="polite" aria-label="Введено">'+(val?esc(val):'<span class="ph">'+ph+'</span>')+'</div>'+
+  '<div class="kp">'+[1,2,3,4,5,6,7,8,9].map(function(n){return '<button type="button" data-a="kd" data-arg="'+n+'">'+n+'</button>';}).join('')+
+  '<button type="button" data-a="kb" aria-label="Стереть">⌫</button><button type="button" data-a="kd" data-arg="0">0</button><button type="button" class="okk" data-a="ok"'+(val?'':' disabled')+'>Войти</button></div>';
+}
+function kpAct(st,a,arg,len){if(a==='kd'){if(st.val.length<len)st.val+=arg;st.err='';return true;}if(a==='kb'){st.val=st.val.slice(0,-1);return true;}return false;}
+function quiz(st,id,opts,top){
+  var it=QA[id],ans=st.ans,ok=ans===id;
+  var say=it.q+' Варианты: '+opts.map(function(k){return QA[k].s||QA[k].a;}).join('; ');
+  return '<div class="kc">'+(top||'')+'<div class="qcard"><p class="qq" tabindex="-1" data-focus>'+esc(it.q)+'</p>'+spk(say,'Послушать вопрос и варианты')+'</div>'+
+  '<div class="opts">'+opts.map(function(k){var cls='';if(ans){if(k===id)cls=' ok';else if(k===ans)cls=' try';}return '<button type="button" class="opt'+cls+'" data-a="ans" data-arg="'+k+'"'+(ans?' disabled':'')+'>'+esc(QA[k].s||QA[k].a)+'</button>';}).join('')+'</div>'+
+  (ans?'<div class="fb '+(ok?'ok':'try')+'"><span>'+(ok?'Верно! Новый листок в саду.':'Ничего страшного! Правильный ответ — зелёный.')+'</span>'+spk((ok?'Верно! ':'Правильный ответ: ')+it.a)+'</div><button type="button" class="kb" data-a="next" data-focus-after>Дальше</button>':'')+'</div>';
+}
+
+/* ---------- данные вариантов ---------- */
+var AGES=['4–5','6–7','8–9','10+'];
+var LQ=[{k:'028',o:['085','028','031']},{k:'068',o:['074','073','068']},{k:'021',o:['022','021','024']}];
+var LEVELS=[{id:'r',name:'Росток',d:'Короткие вопросы и плитки. Всё можно послушать.',p:'sprout'},{id:'d',name:'Деревце',d:'Ответы в несколько слов, шаги омовения и молитвы.',p:'tree'},{id:'s',name:'Сад',d:'Полные ответы из книги, хадисы и суры.',p:'palm'}];
+var TOUR=[
+  {art:function(){return garden('flower','#DB6E54');},t:'Отвечай — и сад растёт',d:'За каждый ответ в саду появляется новый листок. Ошибаться не страшно — правильный ответ всегда покажут.'},
+  {art:sky,t:'Звезда за каждый день',d:'Загляни хотя бы ненадолго — и на небе загорится новая звезда.'},
+  {art:mosque,t:'Узнавай главное',d:'Омовение, молитва и Коран — шаг за шагом. Любой текст можно послушать.'}
+];
+var NUMW=['ноль','один','два','три','четыре','пять','шесть','семь','восемь','девять','десять','одиннадцать','двенадцать','тринадцать','четырнадцать','пятнадцать','шестнадцать','семнадцать','восемнадцать','девятнадцать'];
+var WEEK={days:['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],min:[12,15,0,18,10,16,7],ans:[5,6,0,7,4,6,3],goal:15,scale:20};
+var TOPICS=[{sec:0,done:8},{sec:7,done:4},{sec:10,done:3}];
+var REPEAT=['022','054','074'];
+var ASK=['005','029','066','093','095'];
+var C4SECS=[0,2,10];
+var QCHK_KEY='pik_start_roditel_qcheck_v1';
+
+var VARS=[
+/* ===== А ===== */
+{id:'A1',no:'А1',g:'A',title:'Минимальный: одна кнопка',desc:'Только «Начать» — и сразу первый вопрос. Возраст спрашиваем потом, после первой игры; можно пропустить.',
+ init:function(){return {s:'splash',age:null,ans:null,skipped:false,played:false};},
+ view:function(st){
+  if(st.s==='splash')return '<div class="kc center"><div style="width:100%" class="gardenbox">'+garden()+'</div>'+H2('Сад знаний')+'<p class="ks">Узнавай главное — и твой сад будет расти.</p>'+spk('Сад знаний. Узнавай главное — и твой сад будет расти. Нажми «Начать».')+'<button type="button" class="kb big" data-a="go">Начать</button></div>';
+  if(st.s==='q')return quiz(st,'001',['068','001','028'],'<div class="kbar"><button type="button" class="kback" data-a="home" aria-label="Назад">'+ic('back')+'</button><span class="kstep">Первый вопрос</span></div>');
+  var note=st.played?(st.age?'Первый листок вырос! Возраст: '+esc(st.age)+' лет — вопросы подберём по возрасту.':(st.skipped?'Первый листок вырос! Возраст спросим в другой раз.':'')):'';
+  var home=kidHome({mainA:'q',mainLabel:st.played?'Новый вопрос':'Первый вопрос',note:note});
+  if(st.s==='age')return '<div style="position:relative;min-height:100%"><div inert aria-hidden="true">'+home.replace(/ data-focus/g,'')+'</div><div class="sheetwrap"><div class="sheet" role="dialog" aria-modal="true" aria-label="Сколько тебе лет?"><div class="kbar">'+H2('Сколько тебе лет?')+spk('Сколько тебе лет? Выбери.')+'</div><div class="chips">'+AGES.map(function(a){return '<button type="button" class="chip" data-a="age" data-arg="'+a+'" aria-pressed="false">'+a+'</button>';}).join('')+'</div><button type="button" class="kb ghost" data-a="skip">Пропустить</button></div></div></div>';
+  return home;
+ },
+ act:function(st,a,arg){
+  if(a==='go'||a==='home'){st.s='home';}
+  else if(a==='q'){st.s='q';st.ans=null;}
+  else if(a==='ans'){st.ans=arg;}
+  else if(a==='next'){st.played=true;st.s=(st.age||st.skipped)?'home':'age';}
+  else if(a==='age'){st.age=arg;st.s='home';}
+  else if(a==='skip'){st.skipped=true;st.s='home';}
+ }},
+{id:'A2',no:'А2',g:'A',title:'Взрослый настраивает, потом отдаёт телефон',desc:'Два коротких шага для взрослого: возраст, кто играет, минут в день, голос. Затем экран «Передайте телефон ребёнку» и приветствие.',voices:true,
+ init:function(){return {s:'p1',age:null,who:'1',name:'',min:'15',voice:'',err:false};},
+ view:function(st){
+  if(st.s==='p1')return '<div class="pc"><div class="pstep">Шаг 1 из 2 · для взрослого</div><div class="pico">'+ic('key',28)+'</div>'+H2('Настройте приложение')+'<p class="pm">Минута на настройку — потом передайте телефон ребёнку.</p>'+
+   '<fieldset class="pf"><legend>Возраст ребёнка</legend><div class="seg">'+AGES.map(function(a){return sg('age',a,st.age,a+' лет');}).join('')+'</div></fieldset>'+
+   '<fieldset class="pf"><legend>Кто играет</legend><div class="seg">'+sg('who','1',st.who,'Один ребёнок')+sg('who','n',st.who,'Несколько детей')+sg('who','t',st.who,'Вместе со взрослым')+'</div></fieldset>'+
+   '<label class="pf"><span class="lbl">Имя ребёнка (необязательно)</span><input class="pin" type="text" maxlength="20" autocomplete="off" data-k="name" value="'+esc(st.name)+'"></label>'+
+   (st.err?'<p class="perr" role="alert">Выберите возраст — от него зависит сложность вопросов.</p>':'')+
+   '<div class="grow"></div><button type="button" class="pb" data-a="n1">Дальше</button></div>';
+  if(st.s==='p2'){var vs=ruVoices();
+   return '<div class="pc"><div class="pstep">Шаг 2 из 2 · для взрослого</div>'+H2('Время и голос')+
+   '<fieldset class="pf"><legend>Минут в день</legend><div class="seg">'+['10','15','20','30'].map(function(m){return sg('min',m,st.min,m+' мин');}).join('')+sg('min','0',st.min,'Без лимита')+'</div></fieldset>'+
+   '<label class="pf"><span class="lbl">Голос озвучки</span><select class="pin" data-a="voice"><option value="">По умолчанию</option>'+vs.map(function(v){return '<option value="'+esc(v.name)+'"'+(v.name===st.voice?' selected':'')+'>'+esc(v.name)+'</option>';}).join('')+'</select></label>'+
+   (vs.length?'':'<p class="pnote">На этом устройстве не найден русский голос — кнопки озвучки будут молчать.</p>')+
+   '<button type="button" class="txtbtn" data-say="Привет! Так звучит этот голос.">'+ic('spk',18)+'Послушать голос</button>'+
+   '<div class="grow"></div><div class="prow"><button type="button" class="pb sec" data-a="b1">Назад</button><button type="button" class="pb" data-a="n2">Готово</button></div></div>';}
+  if(st.s==='hand')return '<div class="pc" style="justify-content:center;text-align:center;align-items:center"><div style="display:flex;align-items:center;gap:14px;color:var(--p-acc)">'+ic('phone',56)+ic('arrow',32)+ic('house',56)+'</div>'+H2('Передайте телефон ребёнку')+'<p class="pm">Настройки сохранены. Вернуться в раздел для взрослых можно по значку ключа в углу.</p><div style="height:20px"></div><button type="button" class="pb" data-a="kid">Телефон у ребёнка</button></div>';
+  if(st.s==='kid'){var g='Привет'+(st.name?', '+st.name:'')+'! Твой сад ждёт тебя.';
+   return '<div class="kc center"><div style="width:100%" class="gardenbox">'+garden()+'</div>'+H2(esc(g))+spk(g)+'<button type="button" class="kb big" data-a="home">Пойдём!</button></div>';}
+  var who={'1':'один ребёнок','n':'несколько детей','t':'вместе со взрослым'}[st.who];
+  return kidHome({right:adultBtn(),note:esc(st.age)+' лет · '+(st.min==='0'?'без лимита':st.min+' мин в день')+' · '+who});
+ },
+ act:function(st,a,arg,el){
+  if(a==='age'){st.age=arg;st.err=false;}
+  else if(a==='who')st.who=arg;
+  else if(a==='n1'){if(!st.age)st.err=true;else st.s='p2';}
+  else if(a==='min')st.min=arg;
+  else if(a==='voice'){st.voice=el.value;chosenVoice=el.value;}
+  else if(a==='b1')st.s='p1';
+  else if(a==='n2')st.s='hand';
+  else if(a==='kid'){st.s='kid';speak('Привет'+(st.name?', '+st.name:'')+'! Твой сад ждёт тебя.');}
+  else if(a==='home')st.s='home';
+  else if(a==='gate')st.s='p1';
+ }},
+{id:'A3',no:'А3',g:'A',title:'Ребёнок выбирает свой росток',desc:'Три шага: растение, цвет, узор. В конце — своя карточка и голосовое приветствие. Никаких персонажей.',
+ init:function(){return {s:'k1',pl:null,col:null,pat:null};},
+ view:function(st){
+  var col=st.col!=null?COLORS[st.col][0]:GREEN;
+  var bar=function(n,title,say,back){return '<div class="kstep">Шаг '+n+' из 3</div><div class="kbar">'+(back?'<button type="button" class="kback" data-a="b" aria-label="Назад">'+ic('back')+'</button>':'')+H2(title)+spk(say)+'</div>';};
+  if(st.s==='k1')return '<div class="kc">'+bar(1,'Выбери свой росток','Выбери свой росток. Он будет расти в твоём саду.')+'<div class="pick">'+PLANTS.map(function(p){return '<button type="button" class="pk" data-a="pl" data-arg="'+p[0]+'" aria-pressed="'+(st.pl===p[0])+'">'+plant(p[0],GREEN,'width="66" height="66" aria-hidden="true"')+'<span>'+p[1]+'</span></button>';}).join('')+'</div><div class="grow"></div><button type="button" class="kb" data-a="n"'+(st.pl?'':' disabled')+'>Дальше</button></div>';
+  if(st.s==='k2')return '<div class="kc">'+bar(2,'Выбери цвет','Выбери цвет для своего ростка.',1)+'<div class="preview">'+plant(st.pl,col,'width="150" height="150" aria-hidden="true"')+'</div><div class="pick">'+COLORS.map(function(c,i){return '<button type="button" class="swatch" style="background:'+c[0]+'" data-a="col" data-arg="'+i+'" aria-pressed="'+(st.col===i)+'">'+c[1]+'</button>';}).join('')+'</div><div class="grow"></div><button type="button" class="kb" data-a="n"'+(st.col!=null?'':' disabled')+'>Дальше</button></div>';
+  if(st.s==='k3')return '<div class="kc">'+bar(3,'Выбери узор','Выбери узор для своей карточки.',1)+'<div class="pick two">'+PATS.map(function(p){var id=uid();return '<button type="button" class="pk" data-a="pat" data-arg="'+p[0]+'" aria-pressed="'+(st.pat===p[0])+'"><svg viewBox="0 0 120 64" width="120" height="64" aria-hidden="true"><defs>'+pat(id,p[0],col)+'</defs><rect width="120" height="64" rx="12" fill="url(#'+id+')"/></svg><span>'+p[1]+'</span></button>';}).join('')+'</div><div class="grow"></div><button type="button" class="kb" data-a="fin"'+(st.pat?'':' disabled')+'>Готово</button></div>';
+  if(st.s==='k4'){var id=uid(),g='Привет! Твой сад готов. Заходи каждый день — и он будет расти.';
+   return '<div class="kc center">'+H2('Это твой росток!')+'<svg viewBox="0 0 240 210" width="100%" style="max-width:270px" aria-hidden="true"><defs>'+pat(id,st.pat,col)+'</defs><rect width="240" height="210" rx="28" fill="url(#'+id+')"/><circle cx="120" cy="108" r="74" fill="#fff" opacity=".88"/>'+plant(st.pl,col,'x="56" y="44" width="128" height="128"')+'</svg><p class="ks">'+esc(g)+'</p>'+spk(g,'Послушать приветствие')+'<button type="button" class="kb" data-a="home">В мой сад</button><button type="button" class="kb ghost" data-a="redo">Выбрать заново</button></div>';}
+  return kidHome({plant:st.pl,color:col,note:'Это твой сад. Твой росток — в середине.'});
+ },
+ act:function(st,a,arg){
+  if(a==='pl')st.pl=arg;else if(a==='col')st.col=+arg;else if(a==='pat')st.pat=arg;
+  else if(a==='n')st.s=st.s==='k1'?'k2':'k3';
+  else if(a==='b')st.s=st.s==='k3'?'k2':'k1';
+  else if(a==='fin'){st.s='k4';speak('Это твой росток! Привет! Твой сад готов. Заходи каждый день — и он будет расти.');}
+  else if(a==='home')st.s='home';
+  else if(a==='redo')st.s='k1';
+ }},
+{id:'A4',no:'А4',g:'A',title:'Короткая проверка уровня',desc:'Три вопроса из книги, без оценок. По ответам предлагаем уровень, его можно сменить.',
+ init:function(){return {s:'intro',i:0,ans:null,score:0,level:null,sug:null};},
+ view:function(st){
+  if(st.s==='intro')return '<div class="kc center"><div style="width:100%" class="gardenbox">'+garden('tree')+'</div>'+H2('С чего начнём?')+'<p class="ks">Ответь на 3 вопроса — и мы подберём, с чего начать. Ошибаться можно.</p>'+spk('С чего начнём? Ответь на три вопроса — и мы подберём, с чего начать. Ошибаться можно.')+'<button type="button" class="kb" data-a="start">Начать</button><button type="button" class="kb ghost" data-a="skip">Выбрать самому</button></div>';
+  if(st.s==='q'){var L=LQ[st.i];return quiz(st,L.k,L.o,'<div class="kbar"><span class="kstep grow">Вопрос '+(st.i+1)+' из 3</span></div>');}
+  if(st.s==='res'){var sug=st.sug,cur=st.level;
+   var head=sug?'<p class="ks">Верных ответов: '+st.score+' из 3.</p>':'<p class="ks">Выбери, с чего начать.</p>';
+   var nm=LEVELS.filter(function(l){return l.id===cur;})[0];
+   var say=(sug?'Предлагаем начать с уровня '+nm.name+'. ':'')+LEVELS.map(function(l){return l.name+': '+l.d;}).join(' ');
+   return '<div class="kc"><div class="kbar">'+H2(sug?'Начнём с уровня «'+nm.name+'»':'Выбери уровень')+spk(say)+'</div>'+head+
+   LEVELS.map(function(l){return '<button type="button" class="lvl" data-a="lvl" data-arg="'+l.id+'" aria-pressed="'+(cur===l.id)+'">'+plant(l.p,GREEN,'width="54" height="54" aria-hidden="true"')+'<div><b>'+l.name+(sug===l.id?' · советуем':'')+'</b><span>'+l.d+'</span></div></button>';}).join('')+
+   '<div class="grow"></div><button type="button" class="kb" data-a="go"'+(cur?'':' disabled')+'>Начать</button></div>';}
+  var n=LEVELS.filter(function(l){return l.id===st.level;})[0];
+  return kidHome({plant:n.p,note:'Уровень: '+n.name+'. Его можно поменять в разделе для взрослых.'});
+ },
+ act:function(st,a,arg){
+  if(a==='start'){st.s='q';st.i=0;st.score=0;st.ans=null;}
+  else if(a==='skip'){st.s='res';st.sug=null;st.level=null;}
+  else if(a==='ans'){st.ans=arg;if(arg===LQ[st.i].k)st.score++;}
+  else if(a==='next'){st.ans=null;st.i++;if(st.i>=3){st.s='res';st.sug=st.score<=1?'r':(st.score===2?'d':'s');st.level=st.sug;}}
+  else if(a==='lvl')st.level=arg;
+  else if(a==='go')st.s='home';
+ }},
+{id:'A5',no:'А5',g:'A',title:'Тур из трёх карточек',desc:'«Как это работает» крупными картинками: сад растёт, звёзды за дни, мечеть и главное. Листается свайпом или кнопками.',
+ init:function(){return {s:'tour',i:0};},
+ view:function(st){
+  if(st.s==='tour'){var c=TOUR[st.i];
+   return '<div class="kc"><div class="khead"><span class="kstep">'+(st.i+1)+' из 3</span><button type="button" class="kb ghost" style="width:auto;min-height:48px;font-size:16px;padding:0 14px" data-a="skip">Пропустить</button></div>'+
+   '<div class="tour fade" data-swipe><div class="art">'+c.art()+'</div><div class="kbar">'+H2(c.t)+spk(c.t+'. '+c.d)+'</div><p class="ks">'+c.d+'</p></div><div class="grow"></div>'+
+   '<div class="dots" role="group" aria-label="Карточки">'+TOUR.map(function(_,i){return '<button type="button" class="dot" data-a="dot" data-arg="'+i+'" aria-label="Карточка '+(i+1)+'" aria-current="'+(i===st.i)+'"><i></i></button>';}).join('')+'</div>'+
+   '<div class="prow">'+(st.i?'<button type="button" class="kb ghost" data-a="pv">Назад</button>':'')+'<button type="button" class="kb" data-a="nx">'+(st.i<2?'Дальше':'Начать')+'</button></div></div>';}
+  return kidHome({note:'Тур пройден. Первый вопрос уже ждёт.'});
+ },
+ act:function(st,a,arg){
+  if(a==='nx'){if(st.i<2)st.i++;else st.s='home';}
+  else if(a==='pv'){if(st.i>0)st.i--;}
+  else if(a==='dot')st.i=+arg;
+  else if(a==='skip')st.s='home';
+  else if(a==='swipe'){if(arg==='l'&&st.i<2)st.i++;else if(arg==='r'&&st.i>0)st.i--;else return false;}
+ }},
+/* ===== Б ===== */
+{id:'B1',no:'Б1',g:'B',title:'Пример на умножение',desc:'Однозначные множители от 6 до 9. Ошибка — просто новый пример.',
+ init:function(){return {s:'kid',val:'',err:'',a:7,b:8};},
+ view:function(st){
+  if(st.s==='kid')return kidHome({right:adultBtn()});
+  if(st.s==='open')return parentOpen('пример на умножение');
+  return gateWrap(H2('Решите пример')+'<p class="pm">Так ребёнок не попадёт в настройки случайно.</p><div class="expr" aria-label="'+st.a+' умножить на '+st.b+'">'+st.a+' × '+st.b+' = ?</div>'+(st.err?'<p class="perr" role="alert">'+st.err+'</p>':'')+keypad(st.val,'ответ'));
+ },
+ act:function(st,a,arg){
+  if(a==='gate'){st.s='gate';st.val='';st.err='';st.a=rnd(6,9);st.b=rnd(6,9);}
+  else if(a==='kid')st.s='kid';
+  else if(kpAct(st,a,arg,2)){}
+  else if(a==='ok'){if(+st.val===st.a*st.b)st.s='open';else{st.err='Не подошло. Вот новый пример.';st.val='';st.a=rnd(6,9);st.b=rnd(6,9);}}
+ }},
+{id:'B2',no:'Б2',g:'B',title:'Удержание кнопки 3 секунды',desc:'Нажать и держать, пока круг не заполнится. Отпустили раньше — круг сбрасывается. С клавиатуры: держать пробел.',
+ init:function(){return {s:'kid'};},
+ view:function(st){
+  if(st.s==='kid')return kidHome({right:adultBtn()});
+  if(st.s==='open')return parentOpen('удержание кнопки');
+  var C=2*Math.PI*80;
+  return gateWrap(H2('Нажмите и держите')+'<p class="pm">Удерживайте кнопку 3 секунды, пока круг не заполнится.</p>'+
+   '<button type="button" class="hold" data-hold aria-label="Удерживайте 3 секунды"><svg class="ring" viewBox="0 0 176 176" width="176" height="176" aria-hidden="true"><circle cx="88" cy="88" r="80" fill="none" stroke="#E3E7E1" stroke-width="8"/><circle class="rg" cx="88" cy="88" r="80" fill="none" stroke="#2F5D50" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+C.toFixed(1)+'"/></svg><span class="hl">'+ic('key',26)+'<span class="hn">3</span><span>держать</span></span></button>'+
+   '<p class="holdmsg" role="status" aria-live="polite"></p><p class="pnote">Маленьким детям трудно ждать 3 секунды, но старшие легко догадаются.</p>');
+ },
+ act:function(st,a){if(a==='gate')st.s='gate';else if(a==='kid')st.s='kid';else if(a==='held')st.s='open';}},
+{id:'B3',no:'Б3',g:'B',title:'Год рождения взрослого',desc:'Принимается год, при котором человеку от 18 до 100 лет. Год нигде не сохраняется.',
+ init:function(){return {s:'kid',val:'',err:''};},
+ view:function(st){
+  if(st.s==='kid')return kidHome({right:adultBtn()});
+  if(st.s==='open')return parentOpen('год рождения');
+  return gateWrap(H2('Ваш год рождения')+'<p class="pm">Нужен только для входа и нигде не сохраняется.</p>'+(st.err?'<p class="perr" role="alert">'+st.err+'</p>':'')+keypad(st.val,'ГГГГ'));
+ },
+ act:function(st,a,arg){
+  if(a==='gate'){st.s='gate';st.val='';st.err='';}
+  else if(a==='kid')st.s='kid';
+  else if(kpAct(st,a,arg,4)){}
+  else if(a==='ok'){var y=+st.val,now=new Date().getFullYear();if(st.val.length===4&&y>=now-100&&y<=now-18)st.s='open';else{st.err='Этот год не подходит для взрослого. Попробуйте ещё раз.';st.val='';}}
+ }},
+{id:'B4',no:'Б4',g:'B',title:'Пример словами',desc:'«Сколько будет семь умножить на восемь?» — числа написаны словами, ответ цифрами. Ребёнку, который только учится читать, это сложно.',
+ init:function(){return {s:'kid',val:'',err:'',x:7,y:8,op:'m'};},
+ view:function(st){
+  if(st.s==='kid')return kidHome({right:adultBtn()});
+  if(st.s==='open')return parentOpen('пример словами');
+  var w='Сколько будет '+NUMW[st.x]+(st.op==='m'?' умножить на ':' плюс ')+NUMW[st.y]+'?';
+  return gateWrap(H2('Ответьте цифрами')+'<p class="words">'+w+'</p>'+(st.err?'<p class="perr" role="alert">'+st.err+'</p>':'')+keypad(st.val,'ответ'));
+ },
+ act:function(st,a,arg){
+  var gen=function(){st.op=Math.random()<.5?'m':'p';if(st.op==='m'){st.x=rnd(3,9);st.y=rnd(3,9);}else{st.x=rnd(11,19);st.y=rnd(5,9);}};
+  if(a==='gate'){st.s='gate';st.val='';st.err='';gen();}
+  else if(a==='kid')st.s='kid';
+  else if(kpAct(st,a,arg,3)){}
+  else if(a==='ok'){var r=st.op==='m'?st.x*st.y:st.x+st.y;if(+st.val===r)st.s='open';else{st.err='Не подошло. Вот другой вопрос.';st.val='';gen();}}
+ }},
+/* ===== В ===== */
+{id:'C1',no:'В1',g:'C',title:'Сводка недели',desc:'Минуты по дням с целью, пройденные темы и вопросы «повторить» с полным ответом. Цифры — для примера.',
+ init:function(){return {day:6,open:{},plan:{}};},
+ view:function(st){
+  var W=WEEK,tot=W.min.reduce(function(a,b){return a+b;},0),days=W.min.filter(function(m){return m>0;}).length,ans=W.ans.reduce(function(a,b){return a+b;},0);
+  var H=124,LB=22;
+  var bars=W.days.map(function(d,i){var h=Math.round(W.min[i]/W.scale*H);return '<button type="button" class="bcol" data-a="day" data-arg="'+i+'" aria-pressed="'+(st.day===i)+'" aria-label="'+d+': '+W.min[i]+' мин"><i style="height:'+h+'px"></i><span>'+d+'</span></button>';}).join('');
+  var goalB=LB+Math.round(W.goal/W.scale*H);
+  return '<div class="pc"><div class="ptop"><span class="phk">'+ic('key',16)+' Раздел родителя</span><button type="button" class="iconbtn" data-a="none" aria-label="К ребёнку">'+ic('house')+'</button></div>'+
+  H2('Эта неделя')+'<div class="kpis"><div class="kpi"><b>'+tot+' мин</b><span>всего</span></div><div class="kpi"><b>'+days+' из 7</b><span>дней с игрой</span></div><div class="kpi"><b>'+ans+'</b><span>ответов</span></div></div>'+
+  '<div class="pcard"><h3>Минуты по дням</h3><div class="chart"><div class="goal" style="bottom:'+goalB+'px"><span>цель '+W.goal+' мин</span></div><div class="bars">'+bars+'</div></div>'+
+  '<div class="dayinfo" aria-live="polite">'+W.days[st.day]+': '+(W.min[st.day]?W.min[st.day]+' мин, '+W.ans[st.day]+' ответов':'не играл')+'</div></div>'+
+  '<div class="pcard"><h3>Темы недели</h3>'+TOPICS.map(function(t){var s=SEC[t.sec];return '<div class="trow"><div class="tl"><b style="font-weight:500">'+esc(s.n)+'</b><span>'+t.done+' из '+s.c+'</span></div><div class="prog"><i style="width:'+Math.round(t.done/s.c*100)+'%"></i></div></div>';}).join('')+'</div>'+
+  '<div class="pcard"><h3>Повторить</h3><p class="pm">Здесь ребёнок ошибся на этой неделе.</p>'+REPEAT.map(function(k){var x=QA[k];return '<div class="rrow"><p>'+esc(x.q)+'</p>'+(st.open[k]?'<div class="atext">'+esc(x.a)+'</div>':'')+'<div class="btnrow">'+'<button type="button" class="sg" data-a="ans" data-arg="'+k+'" aria-expanded="'+(!!st.open[k])+'">'+(st.open[k]?'Скрыть ответ':'Показать ответ')+'</button><button type="button" class="sg" data-a="rep" data-arg="'+k+'" aria-pressed="'+(!!st.plan[k])+'">'+(st.plan[k]?'Завтра повторим ✓':'Повторить завтра')+'</button></div></div>';}).join('')+'</div>'+
+  '<p class="pnote">Цифры недели и ошибки — для примера. Вопросы и ответы — из книги.</p></div>';
+ },
+ act:function(st,a,arg){if(a==='day')st.day=+arg;else if(a==='ans')st.open[arg]=!st.open[arg];else if(a==='rep')st.plan[arg]=!st.plan[arg];}},
+{id:'C2',no:'В2',g:'C',title:'«Спросите вечером»',desc:'Карточки для разговора: вопрос, который ребёнок проходил, и полный ответ из книги — чтобы взрослый мог свериться.',
+ init:function(){return {i:0,show:false,done:{}};},
+ view:function(st){
+  var k=ASK[st.i],x=QA[k],nd=Object.keys(st.done).filter(function(z){return st.done[z];}).length;
+  return '<div class="pc"><div class="ptop"><span class="phk">'+ic('key',16)+' Раздел родителя</span><button type="button" class="iconbtn" data-a="none" aria-label="К ребёнку">'+ic('house')+'</button></div>'+
+  H2('Спросите вечером')+'<p class="pm">Ребёнок проходил это сегодня. Спросите своими словами, а ответ сверьте с книгой.</p>'+
+  '<div class="sumline">Карточка '+(st.i+1)+' из '+ASK.length+' · обсудили: '+nd+'</div>'+
+  '<div class="askcard fade"><span class="chipt">'+esc(SEC[x.sec].n)+'</span><div class="asklbl">Спросите</div><div class="askq">'+esc(x.q)+'</div>'+
+  (st.show?'<div class="asklbl">Ответ из книги</div><div class="atext">'+esc(x.a)+'</div><button type="button" class="txtbtn" data-say="'+esc(x.a)+'">'+ic('spk',18)+'Прочитать ответ вслух</button>':'<button type="button" class="pb sec" data-a="show">Показать ответ</button>')+
+  '<button type="button" class="pb'+(st.done[k]?' sec':'')+'" data-a="done" aria-pressed="'+(!!st.done[k])+'">'+(st.done[k]?'Поговорили ✓':'Поговорили')+'</button></div>'+
+  '<div class="prow"><button type="button" class="pb sec" data-a="pv"'+(st.i?'':' disabled')+'>Предыдущая</button><button type="button" class="pb sec" data-a="nx"'+(st.i<ASK.length-1?'':' disabled')+'>Следующая</button></div></div>';
+ },
+ act:function(st,a){
+  var k=ASK[st.i];
+  if(a==='show')st.show=true;
+  else if(a==='done')st.done[k]=!st.done[k];
+  else if(a==='nx'&&st.i<ASK.length-1){st.i++;st.show=false;}
+  else if(a==='pv'&&st.i>0){st.i--;st.show=false;}
+ }},
+{id:'C3',no:'В3',g:'C',title:'Настройки',desc:'Возраст, минут в день, голос, темы вкл/выкл, автоозвучка и звуки. Звуки по умолчанию выключены; при включении — тихая «капля».',voices:true,
+ init:function(){var t={};SEC.forEach(function(_,i){t[i]=true;});return {age:'6–7',min:'15',voice:'',auto:true,snd:false,topics:t,saved:''};},
+ view:function(st){
+  var vs=ruVoices(),on=SEC.filter(function(_,i){return st.topics[i];}).length;
+  var sw=function(key,label,val,sub){return '<button type="button" class="srow" role="switch" aria-checked="'+(!!val)+'" data-a="tg" data-arg="'+key+'"><span>'+label+(sub?'<small>'+sub+'</small>':'')+'</span><span class="swt" aria-hidden="true"></span></button>';};
+  return '<div class="pc"><div class="ptop"><span class="phk">'+ic('key',16)+' Раздел родителя</span><button type="button" class="iconbtn" data-a="none" aria-label="К ребёнку">'+ic('house')+'</button></div>'+
+  H2('Настройки')+'<p class="saved" role="status" aria-live="polite">'+esc(st.saved)+'</p>'+
+  '<div class="pcard" style="display:flex;flex-direction:column;gap:14px">'+
+  '<fieldset class="pf"><legend>Возраст ребёнка</legend><div class="seg">'+AGES.map(function(a){return sg('age',a,st.age,a);}).join('')+'</div></fieldset>'+
+  '<fieldset class="pf"><legend>Минут в день</legend><div class="seg">'+['10','15','20','30'].map(function(m){return sg('min',m,st.min,m);}).join('')+sg('min','0',st.min,'Без лимита')+'</div></fieldset>'+
+  '<div><label class="lbl" for="vsel-'+st._u+'">Голос</label><div class="prow" style="align-items:center"><select id="vsel-'+st._u+'" class="pin" data-a="voice"><option value="">По умолчанию</option>'+vs.map(function(v){return '<option value="'+esc(v.name)+'"'+(v.name===st.voice?' selected':'')+'>'+esc(v.name)+'</option>';}).join('')+'</select><button type="button" class="iconbtn" style="flex:none" data-say="Так звучит этот голос." aria-label="Послушать голос">'+ic('spk')+'</button></div>'+(vs.length?'':'<p class="pnote" style="margin-top:6px">Русский голос не найден — озвучка будет молчать.</p>')+'</div></div>'+
+  '<div class="pcard">'+sw('auto','Автоозвучка',st.auto,'Читать вопрос вслух сразу при показе')+sw('snd','Звуки',st.snd,'Тихая капля при ответе, без музыки')+'</div>'+
+  '<div class="pcard"><h3>Темы · включено '+on+' из '+SEC.length+'</h3>'+SEC.map(function(s,i){return sw('t'+i,esc(s.n),st.topics[i],s.c+' вопр.');}).join('')+'</div></div>';
+ },
+ act:function(st,a,arg,el){
+  if(a==='age')st.age=arg;else if(a==='min')st.min=arg;
+  else if(a==='voice'){st.voice=el.value;chosenVoice=el.value;}
+  else if(a==='tg'){if(arg==='auto')st.auto=!st.auto;else if(arg==='snd'){st.snd=!st.snd;if(st.snd)drop();}else{var i=+arg.slice(1);var cnt=SEC.filter(function(_,j){return st.topics[j];}).length;if(st.topics[i]&&cnt<=1){st.saved='Хотя бы одна тема должна остаться включённой.';return;}st.topics[i]=!st.topics[i];}}
+  else return false;
+  st.saved='Сохранено на этом телефоне';
+ }},
+{id:'C4',no:'В4',g:'C',title:'Все вопросы темы с отметками',desc:'Список вопросов темы: «проверено родителем» и «ребёнок знает». В раскрытом вопросе — макет будущей проверки ответа владельцем: «верно» / «поправить» и комментарий.',
+ init:function(){return {sec:0,flt:'all',open:{},chk:lsGet(QCHK_KEY,{})};},
+ view:function(st){
+  var list=D.qa.filter(function(x){return x.sec===st.sec;});
+  var c=function(id){return st.chk[id]||{};};
+  var np=list.filter(function(x){return c(x.id).p;}).length,nk=list.filter(function(x){return c(x.id).k;}).length,nr=list.filter(function(x){return c(x.id).rv;}).length;
+  var shown=list.map(function(x,i){return [x,i];}).filter(function(z){var m=c(z[0].id);return st.flt==='all'||(st.flt==='np'&&!m.p)||(st.flt==='k'&&m.k);});
+  return '<div class="pc"><div class="ptop"><span class="phk">'+ic('key',16)+' Раздел родителя</span><button type="button" class="iconbtn" data-a="none" aria-label="К ребёнку">'+ic('house')+'</button></div>'+
+  H2('Вопросы темы')+
+  '<label><span class="lbl">Тема</span><select class="pin" data-a="sec">'+C4SECS.map(function(i){return '<option value="'+i+'"'+(i===st.sec?' selected':'')+'>'+esc(SEC[i].n)+' ('+SEC[i].c+')</option>';}).join('')+'</select></label>'+
+  '<div class="sumline">Проверено родителем: '+np+' из '+list.length+' · Ребёнок знает: '+nk+' · Сверено владельцем: '+nr+'</div>'+
+  '<div class="seg">'+sg('flt','all',st.flt,'Все')+sg('flt','np',st.flt,'Не проверено')+sg('flt','k',st.flt,'Ребёнок знает')+'</div>'+
+  (shown.length?'':'<p class="pnote">Здесь пока пусто.</p>')+
+  shown.map(function(z){var x=z[0],m=c(x.id),op=!!st.open[x.id];
+   return '<div class="qrow"><button type="button" class="qt" data-a="open" data-arg="'+x.id+'" aria-expanded="'+op+'"><span class="n">'+(z[1]+1)+'.</span><span class="t">'+esc(x.q)+'</span><span class="chev">'+ic('chev',18)+'</span></button>'+
+   (op?'':'<div class="qmarks"><span class="mk'+(m.p?' on':'')+'">'+(m.p?'✓ проверено':'не проверено')+'</span><span class="mk'+(m.k?' on':'')+'">'+(m.k?'✓ знает':'пока не знает')+'</span>'+(m.rv==='ok'?'<span class="mk on">владелец: верно</span>':m.rv==='fix'?'<span class="mk fix">владелец: поправить</span>':'')+'</div>')+
+   (op?'<div class="atext">'+esc(x.a)+'</div>'+
+    '<div class="qchk"><label><input type="checkbox" data-a="cp" data-arg="'+x.id+'"'+(m.p?' checked':'')+'>Проверено родителем</label><label><input type="checkbox" data-a="ck" data-arg="'+x.id+'"'+(m.k?' checked':'')+'>Ребёнок знает</label></div>'+
+    '<div class="own"><div class="ownh">Проверка ответа владельцем · макет</div><div class="btnrow">'+'<button type="button" class="sg" data-a="rv" data-arg="'+x.id+'|ok" aria-pressed="'+(m.rv==='ok')+'">Верно</button><button type="button" class="sg" data-a="rv" data-arg="'+x.id+'|fix" aria-pressed="'+(m.rv==='fix')+'">Поправить</button></div>'+
+    '<label><span class="lbl" style="font-weight:500;font-size:13px">Комментарий</span><textarea class="pin" data-c="'+x.id+'" placeholder="'+(m.rv==='fix'?'Что поправить?':'Необязательно')+'">'+esc(m.c||'')+'</textarea></label></div>':'')+
+   '</div>';}).join('')+
+  '<p class="pnote">Отметки хранятся только в этом браузере. В приложении проверка владельцем будет отдельным режимом.</p></div>';
+ },
+ input:function(st,el){var id=el.dataset.c;st.chk[id]=st.chk[id]||{};st.chk[id].c=el.value;lsSet(QCHK_KEY,st.chk);},
+ act:function(st,a,arg,el){
+  var m=function(id){return st.chk[id]=st.chk[id]||{};};
+  if(a==='sec'){st.sec=+el.value;st.open={};}
+  else if(a==='flt')st.flt=arg;
+  else if(a==='open')st.open[arg]=!st.open[arg];
+  else if(a==='cp'){m(arg).p=el.checked;lsSet(QCHK_KEY,st.chk);}
+  else if(a==='ck'){m(arg).k=el.checked;lsSet(QCHK_KEY,st.chk);}
+  else if(a==='rv'){var p=arg.split('|'),o=m(p[0]);o.rv=o.rv===p[1]?null:p[1];lsSet(QCHK_KEY,st.chk);}
+ }}
+];
+
+/* ---------- движок телефонов ---------- */
+var phones=[];
+function render(p){
+  var ae=document.activeElement,inside=ae&&p.scr.contains(ae),sel=null;
+  if(inside&&ae.dataset){
+    if(ae.dataset.a)sel='[data-a="'+ae.dataset.a+'"]'+(ae.dataset.arg!=null?'[data-arg="'+CSS.escape(ae.dataset.arg)+'"]':'');
+    else if(ae.dataset.say!=null)sel='[data-say="'+CSS.escape(ae.dataset.say)+'"]';
+    else if(ae.dataset.hold!=null)sel='[data-hold]';
+  }
+  var key=p.st.s+'|'+(p.st.i!=null?p.st.i:'');
+  var changed=key!==p.lastKey;p.lastKey=key;
+  p.scr.innerHTML=p.v.view(p.st,p);
+  if(changed)p.scr.scrollTop=0;
+  if(inside){
+    var t=null;
+    if(sel){try{t=p.scr.querySelector(sel);}catch(e){}}
+    if(t&&t.disabled)t=null;
+    if(!t&&changed)t=p.scr.querySelector('[data-focus]');
+    if(!t)t=p.scr.querySelector('[data-focus-after]')||p.scr.querySelector('[data-focus]')||p.scr;
+    try{t.focus({preventScroll:!changed});}catch(e){}
+  }
+}
+function toast(p,msg){p.toastEl.textContent=msg;p.toastEl.classList.add('on');clearTimeout(p.tt);p.tt=setTimeout(function(){p.toastEl.classList.remove('on');},1900);}
+function doAct(p,a,arg,el){
+  if(a==='none'){toast(p,'В прототипе этот раздел — заглушка');return;}
+  var r=p.v.act(p.st,a,arg,el,p);
+  if(r!==false)render(p);
+}
+function wire(p){
+  var s=p.scr;
+  s.addEventListener('click',function(e){
+    var say=e.target.closest('[data-say]');if(say){speak(say.dataset.say);return;}
+    var b=e.target.closest('[data-a]');if(!b||b.disabled)return;
+    if(b.matches('input,select,textarea'))return;
+    doAct(p,b.dataset.a,b.dataset.arg,b);
+  });
+  s.addEventListener('change',function(e){var el=e.target;if(el.dataset&&el.dataset.a)doAct(p,el.dataset.a,el.dataset.arg,el);});
+  s.addEventListener('input',function(e){var el=e.target;if(!el.dataset)return;if(el.dataset.k)p.st[el.dataset.k]=el.value;else if(el.dataset.c!=null&&p.v.input)p.v.input(p.st,el);});
+  /* цифры с клавиатуры для экранов с цифровой клавиатурой */
+  s.addEventListener('keydown',function(e){
+    if(!s.querySelector('.kp')||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
+    if(/^[0-9]$/.test(e.key)){e.preventDefault();doAct(p,'kd',e.key);}
+    else if(e.key==='Backspace'){e.preventDefault();doAct(p,'kb');}
+    else if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){var ok=s.querySelector('[data-a="ok"]');if(ok&&!ok.disabled){e.preventDefault();doAct(p,'ok');}}
+  });
+  /* свайп в туре */
+  var sx=null;
+  s.addEventListener('pointerdown',function(e){if(e.target.closest('[data-swipe]'))sx=e.clientX;else sx=null;});
+  s.addEventListener('pointerup',function(e){if(sx==null)return;var dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50)doAct(p,'swipe',dx<0?'l':'r');});
+  /* удержание кнопки */
+  var hold=null,CIRC=2*Math.PI*80;
+  function hstart(el){
+    if(hold)return;var ring=el.querySelector('.rg'),msg=s.querySelector('.holdmsg'),hn=el.querySelector('.hn'),t0=performance.now();
+    hold={el:el,raf:0,to:0};if(msg)msg.textContent='Держите…';
+    var step=function(now){
+      if(!hold)return;var f=Math.min(1,(now-t0)/3000);
+      ring.style.strokeDashoffset=(CIRC*(1-f)).toFixed(1);hn.textContent=String(Math.max(1,Math.ceil(3-(now-t0)/1000)));
+      if(f<1)hold.raf=requestAnimationFrame(step);
+    };
+    hold.raf=requestAnimationFrame(step);
+    hold.to=setTimeout(function(){if(!hold)return;cancelAnimationFrame(hold.raf);hold=null;doAct(p,'held');},3000);
+  }
+  function hstop(){
+    if(!hold)return;cancelAnimationFrame(hold.raf);clearTimeout(hold.to);var el=hold.el;hold=null;
+    var ring=el.querySelector('.rg');if(ring)ring.style.strokeDashoffset=CIRC.toFixed(1);
+    var hn=el.querySelector('.hn');if(hn)hn.textContent='3';
+    var msg=s.querySelector('.holdmsg');if(msg)msg.textContent='Отпустили раньше — попробуйте ещё раз.';
+  }
+  s.addEventListener('pointerdown',function(e){var h=e.target.closest('[data-hold]');if(!h)return;e.preventDefault();try{h.setPointerCapture(e.pointerId);}catch(_){}h.focus({preventScroll:true});hstart(h);});
+  s.addEventListener('pointerup',hstop);s.addEventListener('pointercancel',hstop);
+  s.addEventListener('keydown',function(e){var h=e.target.closest&&e.target.closest('[data-hold]');if(h&&(e.key===' '||e.key==='Enter')){e.preventDefault();if(!e.repeat)hstart(h);}});
+  s.addEventListener('keyup',function(e){if(e.key===' '||e.key==='Enter')hstop();});
+  s.addEventListener('contextmenu',function(e){if(e.target.closest('[data-hold]'))e.preventDefault();});
+}
+
+/* ---------- оценки ---------- */
+var RKEY='pik_start_roditel_v1';
+var RATE=[['like','Нравится'],['maybe','Может быть'],['no','Не надо']];
+var ratings=lsGet(RKEY,{});if(!ratings||typeof ratings!=='object')ratings={};
+function updCount(){var n=VARS.filter(function(v){return ratings[v.id];}).length;document.getElementById('cnt').textContent='Отмечено '+n+' из '+VARS.length;}
+
+VARS.forEach(function(v){
+  var art=document.createElement('article');art.className='var';art.id='v-'+v.id;art.setAttribute('aria-labelledby','t-'+v.id);
+  art.innerHTML='<div class="vhead"><span class="vno">'+v.no+'</span><h3 id="t-'+v.id+'">'+esc(v.title)+'</h3></div><p class="vdesc">'+esc(v.desc)+'</p>'+
+    '<div class="phone"><div class="notch" aria-hidden="true"></div><div class="scr" tabindex="-1" role="region" aria-label="Телефон: '+esc(v.no+' '+v.title)+'"></div><div class="ptoast" role="status" aria-live="polite"></div></div>'+
+    '<div class="vtools"><button type="button" class="reset">'+ic('reset',18)+'Сначала</button></div>'+
+    '<div class="rate" role="group" aria-label="Оценка '+v.no+'">'+RATE.map(function(r){return '<button type="button" data-r="'+r[0]+'" aria-pressed="'+(ratings[v.id]===r[0])+'">'+r[1]+'</button>';}).join('')+'</div>';
+  document.getElementById('grid'+v.g).appendChild(art);
+  var p={v:v,st:v.init(),scr:art.querySelector('.scr'),toastEl:art.querySelector('.ptoast'),lastKey:null};
+  p.st._u=v.id;
+  phones.push(p);wire(p);render(p);
+  art.querySelector('.reset').addEventListener('click',function(){p.st=v.init();p.st._u=v.id;render(p);p.scr.scrollTop=0;});
+  art.querySelector('.rate').addEventListener('click',function(e){
+    var b=e.target.closest('[data-r]');if(!b)return;var r=b.dataset.r;
+    if(ratings[v.id]===r)delete ratings[v.id];else ratings[v.id]=r;
+    lsSet(RKEY,ratings);
+    art.querySelectorAll('.rate [data-r]').forEach(function(x){x.setAttribute('aria-pressed',String(ratings[v.id]===x.dataset.r));});
+    updCount();
+  });
+});
+updCount();
+
+try{if('speechSynthesis' in window&&speechSynthesis.addEventListener){speechSynthesis.getVoices();speechSynthesis.addEventListener('voiceschanged',function(){phones.forEach(function(p){if(p.v.voices&&!p.scr.contains(document.activeElement))render(p);});});}}catch(e){}
+
+/* ---------- копирование выбора ---------- */
+function choiceText(){
+  var out=['Старт и родитель — мой выбор'];
+  RATE.concat([['','Без отметки']]).forEach(function(r){
+    var list=VARS.filter(function(v){return (ratings[v.id]||'')===r[0];});
+    if(list.length)out.push(r[1]+': '+list.map(function(v){return v.no+' '+v.title;}).join('; '));
+  });
+  return out.join('\n');
+}
+var cstat=document.getElementById('cstat'),area=document.getElementById('copyArea');
+function fallbackCopy(t){
+  area.hidden=false;area.value=t;area.focus();area.select();
+  var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+  cstat.textContent=ok?'Скопировано':'Текст выделен — скопируйте его вручную';
+}
+document.getElementById('copyBtn').addEventListener('click',function(){
+  var t=choiceText();
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){cstat.textContent='Скопировано';area.hidden=true;},function(){fallbackCopy(t);});
+    }else fallbackCopy(t);
+  }catch(e){fallbackCopy(t);}
+});
+
+/* переход к варианту по адресу: #v-A3 */
+try{if(/^#v-[ABC]\d$/.test(location.hash)){var tgt=document.querySelector(location.hash);if(tgt)tgt.scrollIntoView();}}catch(e){}
+})();
+</script>
+</body></html>

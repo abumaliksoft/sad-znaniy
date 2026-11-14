@@ -1,0 +1,692 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><style>*,*::before,*::after{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Звёздный вечер</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Nunito:wght@500;700;800&display=swap');
+:root{
+  --ink:#eef1ff; --muted:#b3bde3; --soft:#8f9bcc;
+  --gold:#ffd88c; --gold2:#f4b955; --amber:#e3913a;
+  --glass:rgba(255,255,255,.07); --glass2:rgba(255,255,255,.12); --line:rgba(255,255,255,.16);
+  --cloud:#e6eaff; --cloudInk:#1a2557;
+  --font:"Nunito","Trebuchet MS","Segoe UI",system-ui,-apple-system,sans-serif;
+  --round:"Comfortaa","Nunito","Trebuchet MS",system-ui,sans-serif;
+  --pl:max(16px,env(safe-area-inset-left,0px)); --pr:max(16px,env(safe-area-inset-right,0px));
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#040817;color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow:hidden;font-size:18px;line-height:1.4}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #ffe7ad;outline-offset:3px}
+svg{display:block}
+[hidden]{display:none!important}
+
+#app{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;
+  background:linear-gradient(180deg,#050b26 0%,#0a1640 38%,#142463 72%,#232d6e 100%)}
+@media (min-width:600px){
+  body{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#121b44,#03060f 70%)}
+  #app{width:400px;height:min(860px,calc(100vh - 40px));border-radius:42px;box-shadow:0 0 0 10px #0c122c,0 0 0 11px #2a3366,0 30px 90px rgba(0,0,0,.7)}
+}
+#bgsky{position:absolute;inset:0;pointer-events:none}
+#bgsky svg{width:100%;height:100%}
+.tw{animation:tw 7s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+#dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity 6s ease;z-index:5}
+.tag{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);right:var(--pr);z-index:20;font-size:11px;letter-spacing:.06em;text-transform:lowercase;
+  color:#cfd6f7;background:rgba(10,16,48,.7);border:1px solid var(--line);border-radius:99px;padding:2px 9px;pointer-events:none}
+
+.screen{position:absolute;inset:0;z-index:2;overflow-y:auto;overflow-x:hidden;display:none;flex-direction:column;
+  padding:calc(env(safe-area-inset-top,0px) + 34px) var(--pr) calc(env(safe-area-inset-bottom,0px) + 20px) var(--pl)}
+.screen.on{display:flex;animation:fadein .7s ease}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+
+/* top bar */
+.bar{display:flex;align-items:center;gap:10px;min-height:56px;margin-bottom:6px}
+.bar h1{flex:1;margin:0;font-family:var(--round);font-weight:700;font-size:22px;letter-spacing:.01em}
+.rb{width:52px;height:52px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--glass);display:grid;place-items:center}
+.rb svg{width:26px;height:26px}
+.rb:active{background:var(--glass2)}
+.spk{color:var(--gold)}
+
+/* home */
+.moon{position:absolute;top:calc(env(safe-area-inset-top,0px) + 38px);right:calc(var(--pr) + 6px);width:96px;height:96px;filter:drop-shadow(0 0 22px rgba(255,220,150,.55))}
+.home-c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding-top:40px}
+.big{position:relative;width:236px;height:236px;border-radius:50%;border:0;padding:0;background:transparent;display:grid;place-items:center}
+.big .halo{position:absolute;inset:-26px;border-radius:50%;background:radial-gradient(circle,rgba(255,206,120,.45) 0%,rgba(255,206,120,.12) 45%,rgba(255,206,120,0) 70%);animation:breathe 5s ease-in-out infinite}
+.big .ring{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,225,160,.55)}
+.big .core{position:absolute;inset:16px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff1c7 0%,#ffd27c 40%,#e9a243 100%);
+  box-shadow:inset 0 -10px 30px rgba(160,80,10,.35),0 10px 40px rgba(255,190,90,.35);display:grid;place-items:center;color:#2a2350}
+.big .core svg{width:96px;height:96px}
+.big:active .core{transform:scale(.97)}
+@keyframes breathe{0%,100%{transform:scale(.94);opacity:.8}50%{transform:scale(1.04);opacity:1}}
+.big-label{display:flex;align-items:center;gap:8px;font-family:var(--round);font-size:20px;font-weight:700;color:#fbecc8;text-align:center}
+.big-label .rb{width:48px;height:48px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.chip{display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:99px;background:var(--glass);border:1px solid var(--line);font-weight:800;font-size:18px;color:var(--gold)}
+.chip svg{width:20px;height:20px}
+.dock{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:18px}
+.dock button{min-height:76px;border-radius:20px;border:1px solid var(--line);background:rgba(8,14,44,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 2px;font-size:12.5px;font-weight:700;color:#dfe5ff;line-height:1.1;text-align:center}
+.dock svg{width:30px;height:30px;color:var(--gold)}
+
+/* question */
+.orb{align-self:center;width:112px;height:112px;border-radius:50%;border:0;margin:4px 0 6px;background:radial-gradient(circle at 40% 35%,#fff1c7,#f2b44e);color:#2a2350;display:grid;place-items:center;
+  box-shadow:0 0 0 10px rgba(255,214,140,.12),0 0 40px rgba(255,200,110,.35)}
+.orb svg{width:52px;height:52px}
+.orb.talk{animation:talk 1.6s ease-in-out infinite}
+@keyframes talk{0%,100%{box-shadow:0 0 0 8px rgba(255,214,140,.14),0 0 30px rgba(255,200,110,.3)}50%{box-shadow:0 0 0 22px rgba(255,214,140,.06),0 0 60px rgba(255,200,110,.5)}}
+.qtext{margin:8px 4px 4px;text-align:center;font-family:var(--round);font-weight:700;font-size:19px;line-height:1.45;color:#f3f0ff}
+.clouds{display:flex;flex-direction:column;gap:30px;margin-top:34px;transition:opacity .8s ease}
+.clouds.wait{opacity:0;pointer-events:none}
+.cloud{position:relative;border:0;width:100%;min-height:110px;border-radius:56px;background:var(--cloud);color:var(--cloudInk);
+  display:flex;align-items:center;gap:12px;padding:20px 20px 18px 16px;text-align:left;font-size:18px;font-weight:700;line-height:1.35;
+  box-shadow:0 10px 30px rgba(0,0,0,.25);transition:box-shadow .5s ease,opacity .8s ease,transform .8s ease}
+.cloud::before,.cloud::after{content:"";position:absolute;background:var(--cloud);border-radius:50%;z-index:-0}
+.cloud::before{width:74px;height:74px;top:-28px;left:18%}
+.cloud::after{width:100px;height:100px;top:-40px;left:44%}
+.cloud>*{position:relative;z-index:1}
+.cloud .ci{flex:none;width:52px;height:52px;border-radius:50%;background:#c9d1fb;display:grid;place-items:center;color:#24306b}
+.cloud .ci svg{width:28px;height:28px}
+.cloud.sel{box-shadow:0 0 0 4px var(--gold),0 0 36px rgba(255,210,120,.7)}
+.cloud.sel .ci{background:var(--gold)}
+.cloud.off{opacity:.38;transform:scale(.96)}
+.cloud.ok{box-shadow:0 0 0 4px var(--gold),0 0 60px rgba(255,210,120,.9)}
+.pick{align-self:center;margin-top:22px;min-height:60px;padding:0 28px;border-radius:99px;border:0;background:linear-gradient(180deg,#ffe2a2,#f1b04c);color:#2a2350;font-weight:800;font-size:20px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(240,170,70,.3)}
+.pick svg{width:26px;height:26px}
+.hint{margin:16px 6px 0;text-align:center;color:var(--muted);font-size:16px}
+.result{margin-top:24px;display:flex;flex-direction:column;align-items:center;gap:14px;animation:fadein 1s ease}
+.result .rt{display:flex;align-items:center;gap:10px;font-family:var(--round);font-weight:700;font-size:24px;color:var(--gold)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{min-height:56px;padding:0 20px;border-radius:99px;border:1px solid var(--line);background:var(--glass);font-weight:800;font-size:17px;display:inline-flex;align-items:center;gap:8px;color:#f1f3ff}
+.btn svg{width:22px;height:22px;color:var(--gold)}
+.btn.gold{background:linear-gradient(180deg,#ffe2a2,#f1b04c);color:#2a2350;border:0}
+.btn.gold svg{color:#2a2350}
+.fallstar{position:absolute;left:0;top:0;width:64px;height:64px;margin:-32px 0 0 -32px;z-index:15;pointer-events:none;filter:drop-shadow(0 0 14px rgba(255,220,140,.95))}
+.qsky{position:relative;height:0}
+
+/* sky */
+.count{color:var(--muted);font-size:16px;margin:0 4px 4px}
+.skywrap{position:relative;margin:4px -6px 0}
+#skySvg{width:100%;height:auto}
+.cname{font-family:var(--round);font-size:13px;font-weight:700;fill:#6f7bb0;text-anchor:middle}
+.cname.done{fill:var(--gold)}
+.cl{stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;opacity:.85;filter:url(#lineglow)}
+.cl.draw{stroke-dasharray:200;stroke-dashoffset:200;animation:draw 2.4s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.guide{stroke:#3d4a85;stroke-width:1;stroke-dasharray:2 5;fill:none}
+.st-on{fill:#ffe4a6;filter:url(#starglow)}
+.st-off{fill:#55619a}
+.hit{fill:transparent;cursor:pointer}
+.hit:focus-visible{outline:none;stroke:#ffe7ad;stroke-width:2.5}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:12;padding:22px var(--pr) calc(env(safe-area-inset-bottom,0px) + 22px) var(--pl);
+  background:linear-gradient(180deg,#1b2766,#111a4a);border-top:1px solid var(--line);border-radius:28px 28px 0 0;box-shadow:0 -20px 50px rgba(0,0,0,.5);animation:up .6s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet .sq{font-family:var(--round);font-weight:700;font-size:19px;margin:0 0 10px}
+.sheet .sa{font-size:19px;color:#fbe7bb;font-weight:700;margin:0 0 16px;white-space:pre-line}
+.lbl{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);font-weight:800;margin:0 0 4px}
+
+/* week */
+#weekSvg{width:100%;height:auto;margin-top:6px}
+.dayl{font-size:14px;font-weight:800;fill:#aab3dd;text-anchor:middle;font-family:var(--font)}
+.dayl.today{fill:var(--gold)}
+.lamp-hit{fill:transparent;cursor:pointer}
+.lamp-hit:focus-visible{outline:none;stroke:#ffe7ad;stroke-width:2}
+.weeksum{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;font-family:var(--round);font-weight:700;font-size:20px;color:#fbecc8}
+.halo-l{animation:flick 6s ease-in-out infinite}
+@keyframes flick{0%,100%{opacity:.85}50%{opacity:1}}
+
+/* parent */
+.note{color:var(--muted);font-size:15px;margin:0 4px 12px}
+.card{background:rgba(8,14,44,.6);border:1px solid var(--line);border-radius:24px;padding:18px}
+.card + .card{margin-top:14px}
+.ph{display:flex;align-items:flex-start;gap:10px}
+.ph > div{flex:1}
+.pq{font-family:var(--round);font-weight:700;font-size:23px;line-height:1.4;margin:0}
+.pa{font-size:22px;line-height:1.5;margin:0;white-space:pre-line;color:#fbe7bb;font-weight:700}
+.pa .ar{font-size:24px;line-height:1.8;color:#fff3d3;direction:rtl;unicode-bidi:isolate}
+.sep{height:1px;background:var(--line);margin:16px 0}
+.pbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.pbtns .btn{justify-content:center;padding:0 10px;font-size:16px}
+.pmsg{margin:12px 0 0;text-align:center;color:var(--gold);font-weight:800}
+.prog{font-size:14px;color:var(--soft);font-weight:800}
+
+/* sleep */
+.slist{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:12px}
+.slist li{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:22px;background:rgba(8,14,44,.55);border:1px solid var(--line);transition:opacity 2s ease,box-shadow 2s ease}
+.slist li .n{flex:none;width:36px;height:36px;display:grid;place-items:center}
+.slist li .n svg{width:30px;height:30px}
+.slist li p{margin:0;font-size:17px;font-family:var(--round);font-weight:700;line-height:1.4}
+.slist.playing li{opacity:.3}
+.slist.playing li.cur{opacity:1;box-shadow:0 0 0 2px rgba(255,216,140,.6),0 0 30px rgba(255,216,140,.25)}
+.smoon{align-self:center;width:120px;height:120px;margin:4px 0 6px;filter:drop-shadow(0 0 26px rgba(255,220,150,.5))}
+.splay{align-self:center;margin-top:20px}
+.night-msg{text-align:center;font-family:var(--round);font-weight:700;font-size:22px;color:#fbecc8;margin-top:16px}
+
+/* about */
+.about p{margin:0 0 12px;font-size:17px;line-height:1.5;color:#e2e7ff}
+.about .btn{width:100%;justify-content:center;margin-top:10px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .cl.draw{stroke-dashoffset:0}
+}
+</style>
+
+<div id="app">
+  <div id="bgsky" aria-hidden="true"></div>
+  <div class="tag">прототип</div>
+
+  <section class="screen" id="s-home" aria-label="Главный экран">
+    <div class="moon" id="homeMoon" aria-hidden="true"></div>
+    <div class="home-c">
+      <button class="big" id="bigBtn" aria-label="Послушать вопрос дня">
+        <span class="halo"></span><span class="ring"></span><span class="core" data-ic="play"></span>
+      </button>
+      <div class="big-label">Вопрос дня <button class="rb spk" data-say="Послушать вопрос дня" aria-label="Послушать подпись" data-ic="speaker"></button></div>
+      <div class="chips" id="homeChips"></div>
+    </div>
+    <nav class="dock" aria-label="Разделы">
+      <button data-go="sky" data-sayon="Моё небо"><span data-ic="sky"></span>Моё небо</button>
+      <button data-go="week" data-sayon="Фонари"><span data-ic="lantern"></span>Фонари</button>
+      <button data-go="parent"><span data-ic="book"></span>С родителем</button>
+      <button data-go="sleep" data-sayon="Перед сном"><span data-ic="moon"></span>Перед сном</button>
+      <button data-go="about"><span data-ic="info"></span>Что здесь</button>
+    </nav>
+  </section>
+
+  <section class="screen" id="s-q" aria-label="Вопрос дня">
+    <div class="bar"><button class="rb" data-go="home" aria-label="Домой" data-ic="back"></button><h1>Вопрос дня</h1><button class="rb spk" id="qReplay" aria-label="Послушать вопрос ещё раз" data-ic="speaker"></button></div>
+    <button class="orb" id="qOrb" aria-label="Послушать вопрос" data-ic="speaker"></button>
+    <p class="qtext" id="qText"></p>
+    <div class="clouds wait" id="clouds"></div>
+    <button class="pick" id="pickBtn" hidden><span data-ic="check"></span>Это ответ</button>
+    <p class="hint" id="qHint"></p>
+    <div class="result" id="qResult" hidden>
+      <div class="rt">Звезда зажглась! <button class="rb spk" data-say="Звезда зажглась!" aria-label="Послушать" data-ic="speaker"></button></div>
+      <div class="row">
+        <button class="btn gold" data-go="sky"><span data-ic="sky"></span>Моё небо</button>
+        <button class="btn" id="moreBtn"><span data-ic="star"></span>Ещё вопрос</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="s-sky" aria-label="Моё небо">
+    <div class="bar"><button class="rb" data-go="home" aria-label="Домой" data-ic="back"></button><h1>Моё небо</h1><button class="rb spk" id="skySay" aria-label="Послушать" data-ic="speaker"></button></div>
+    <p class="count" id="skyCount"></p>
+    <div class="skywrap"><svg id="skySvg" viewBox="0 0 360 560" role="group" aria-label="Созвездия"></svg></div>
+    <p class="hint">Нажми на звезду — она повторит вопрос и ответ</p>
+  </section>
+
+  <section class="screen" id="s-week" aria-label="Неделя фонарей">
+    <div class="bar"><button class="rb" data-go="home" aria-label="Домой" data-ic="back"></button><h1>Неделя фонарей</h1><button class="rb spk" id="weekSay" aria-label="Послушать" data-ic="speaker"></button></div>
+    <svg id="weekSvg" viewBox="0 84 360 336" role="group" aria-label="Семь фонарей"></svg>
+    <div class="weeksum" id="weekSum"></div>
+    <p class="hint">Фонарь горит в тот день, когда было занятие</p>
+  </section>
+
+  <section class="screen" id="s-parent" aria-label="С родителем">
+    <div class="bar"><button class="rb" data-go="home" aria-label="Домой" data-ic="back"></button><h1>С родителем</h1></div>
+    <p class="note">Для взрослого: задайте вопрос, выслушайте ребёнка и отметьте, как он ответил.</p>
+    <div class="card" id="pCard"></div>
+    <div class="card">
+      <div class="ph"><div><p class="lbl">Вечером</p><p style="margin:0;font-size:17px">Три вопроса из тех, что уже пройдены.</p></div></div>
+      <button class="btn gold" id="pReview" style="width:100%;justify-content:center;margin-top:12px"><span data-ic="refresh"></span>Повторить вечером</button>
+    </div>
+  </section>
+
+  <section class="screen" id="s-sleep" aria-label="Перед сном">
+    <div class="bar"><button class="rb" data-go="home" aria-label="Домой" data-ic="back"></button><h1>Перед сном</h1><button class="rb spk" data-say="Перед сном. Послушаем три вопроса, тихо и спокойно." aria-label="Послушать" data-ic="speaker"></button></div>
+    <div class="smoon" id="sleepMoon" aria-hidden="true"></div>
+    <ul class="slist" id="sList"></ul>
+    <button class="btn gold splay" id="sPlay"><span data-ic="play"></span>Слушать</button>
+    <p class="night-msg" id="sEnd" hidden>Спокойной ночи</p>
+  </section>
+
+  <section class="screen about" id="s-about" aria-label="Что здесь показано">
+    <div class="bar"><button class="rb" data-go="home" aria-label="Домой" data-ic="back"></button><h1>Что здесь показано</h1><button class="rb spk" id="aboutSay" aria-label="Послушать" data-ic="speaker"></button></div>
+    <div class="card" id="aboutText">
+      <p><b>Концепция В «Звёздный вечер»:</b> один вопрос в день, голос прежде всего — для детей 4–6 лет и вечернего занятия с родителем.</p>
+      <p>Вопрос звучит, ребёнок слушает два облака-ответа и выбирает; за верный ответ на небо падает звезда, звёзды одной темы складываются в созвездие. Фонари недели горят в дни занятий. Есть режимы «С родителем» и «Перед сном».</p>
+      <p>Вопросы и ответы — дословно из книги «Детям об Исламе» (ат-Тавиль); неверный вариант — ответ на другой вопрос той же книги.</p>
+    </div>
+    <button class="btn gold" id="demoWeek"><span data-ic="star"></span>Сделать вид, что прошла неделя</button>
+    <button class="btn" id="resetBtn"><span data-ic="refresh"></span>Сбросить прототип</button>
+    <p class="pmsg" id="aboutMsg"></p>
+  </section>
+
+  <div class="sheet" id="sheet" hidden role="dialog" aria-label="Звезда">
+    <div class="ph">
+      <div><p class="lbl">Вопрос</p><p class="sq" id="shQ"></p><p class="lbl">Ответ</p><p class="sa" id="shA"></p></div>
+    </div>
+    <div class="row"><button class="btn gold" id="shSay"><span data-ic="speaker"></span>Послушать</button><button class="btn" id="shClose"><span data-ic="close"></span>Закрыть</button></div>
+  </div>
+  <div id="dim"></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var QA = [{"id": "islam_kids-qa-001", "q": "Кто твой Господь?", "a": "Мой Господь — Аллах, Свят Он и Возвышен.", "a_short": "Мой Господь — Аллах, Свят Он и Возвышен."}, {"id": "islam_kids-qa-002", "q": "Где Аллах?", "a": "Аллах над небесами.", "a_short": "Аллах над небесами."}, {"id": "islam_kids-qa-006", "q": "Какая самая великая обязанность на нас?", "a": "Это единобожие, то есть уединение Аллаха, Свят Он и Возвышен, в том, что присуще только Ему.", "a_short": "Это единобожие, то есть уединение Аллаха, Свят Он и Возвышен, в том, что присуще только Ему."}, {"id": "islam_kids-qa-010", "q": "Какой грех самый великий?", "a": "Придавание Аллаху, Свят Он и Возвышен, сотоварищей (многобожие /ширк/).", "a_short": "Придавание Аллаху, Свят Он и Возвышен, сотоварищей (многобожие /ширк/)."}, {"id": "islam_kids-qa-016", "q": "Кто твой Пророк, да благословит его Аллах и приветствует?", "a": "Посланник Аллаха Мухаммад, да благословит его Аллах и приветствует.", "a_short": "Посланник Аллаха Мухаммад, да благословит его Аллах и приветствует."}, {"id": "islam_kids-qa-020", "q": "Когда и в каком городе родился Пророк (да благословит его Аллах и приветствует)?", "a": "Пророк, да благословит его Аллах и приветствует, родился в год Слона в Мекке.", "a_short": "Пророк, да благословит его Аллах и приветствует, родился в год Слона в Мекке."}, {"id": "islam_kids-qa-021", "q": "Сколько лет было Пророку, да благословит и приветствует его Аллах, когда Всевышний Аллах послал его пророком?", "a": "Пророку, да благословит его Аллах и приветствует, было сорок лет.", "a_short": "Пророку, да благословит его Аллах и приветствует, было сорок лет."}, {"id": "islam_kids-qa-023", "q": "В какой город совершил переселение Пророк, да благословит его Аллах и приветствует?", "a": "В Пророческую Медину.", "a_short": "В Пророческую Медину."}, {"id": "islam_kids-qa-028", "q": "Какая у тебя религия?", "a": "Моя религия – Ислам.", "a_short": "Моя религия – Ислам."}, {"id": "islam_kids-qa-031", "q": "Что является опорой Ислама?", "a": "Молитва.", "a_short": "Молитва."}, {"id": "islam_kids-qa-064", "q": "Кто из людей более других достоин проявления к ним благочестия и почтения с твоей стороны?", "a": "Это – родители.", "a_short": "Это – родители."}, {"id": "islam_kids-qa-085", "q": "Что в человеке является самым опасным для него самого и для других?", "a": "Это язык.", "a_short": "Это язык."}, {"id": "islam_kids-qa-054", "q": "Назови имена трех самых высших ангелов:", "a": "Джибриль, Микаиль, Исрафиль, мир им.", "a_short": "Джибриль, Микаиль, Исрафиль, мир им."}, {"id": "islam_kids-qa-059", "q": "Что называется Обителью Щедрот и сколько в ней ворот?", "a": "Обитель Щедрот — это Рай (аль-Джанна), и у нее восемь врат.", "a_short": "Обитель Щедрот — это Рай (аль-Джанна), и у нее восемь врат."}, {"id": "islam_kids-qa-060", "q": "Какая самая великая милость в Раю?", "a": "Лицезрение Всевышнего Аллаха.", "a_short": "Лицезрение Всевышнего Аллаха."}, {"id": "islam_kids-qa-061", "q": "Обладатели каких нравственных качеств будут большинством обитателей Рая?", "a": "Обладатели богобоязненности и благонравия.", "a_short": "Обладатели богобоязненности и благонравия."}, {"id": "islam_kids-qa-068", "q": "Как называется твоя Великая Книга, и сколько в ней джузов?", "a": "Это Священный Коран, и в ней 30 джузов.", "a_short": "Это Священный Коран, и в ней 30 джузов."}, {"id": "islam_kids-qa-073", "q": "Какая самая лучшая сура в Коране? Прочитай ее наизусть.", "a": "Это сура «аль-Фатиха» /«Открывающая (Книгу)»/.\nبِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ (١)\nالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ (٢)\nالرَّحْمَنِ الرَّحِيمِ (٣)\nمَالِكِ يَوْمِ الدِّينِ (٤)\nإِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ (٥)\nاهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ (٦)\nصِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلا الضَّالِّينَ (٧)\nС именем Аллаха Милостивого, Милосердного\nХвала Аллаху, Господу миров,\nМилостивому, Милосердному,\nВластелину Дня воздаяния!\nТебе одному мы поклоняемся и Тебя одного молим о помощи.\nВеди нас прямым путем,\nпутем тех, кого Ты облагодетельствовал, не тех, на кого пал гнев, и не заблудших.", "a_short": "Это сура «аль-Фатиха» /«Открывающая (Книгу)»/."}, {"id": "islam_kids-qa-074", "q": "Какая самая длинная сура в Коране?", "a": "Это сура «аль-Бакъара».", "a_short": "Это сура «аль-Бакъара»."}, {"id": "islam_kids-qa-075", "q": "Какая самая короткая сура в Коране? Прочитай ее наизусть.", "a": "Это сура «аль-Каусар».\nإِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ\nفَصَلِّ لِرَبِّكَ وَانْحَرْ\nإِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ\nМы даровали тебе Изобилие (реку в Раю, которая называется аль-Каусар).\nПосему совершай намаз ради своего Господа и закалывай жертву.\nВоистину, твой ненавистник сам окажется бездетным.", "a_short": "Это сура «аль-Каусар»."}, {"id": "islam_kids-qa-094", "q": "Какой рукой обязан есть и пить мусульманин?", "a": "Мусульманин ест и пьет правой рукой.", "a_short": "Мусульманин ест и пьет правой рукой."}, {"id": "islam_kids-qa-096", "q": "Когда нужно говорить: «Аль-хамду ли-Ллях» («Вся хвала Аллаху»)?", "a": "1) После еды и питья;\n2) После чихания;\n3) После каждой милости Аллаха, проявленной тебе.\n4) Во всех случаях.", "a_short": "1) После еды и питья; 2) После чихания; 3) После каждой милости Аллаха, проявленной тебе."}, {"id": "islam_kids-qa-097", "q": "Что нужно сказать тому, кто чихнул и восхвалил Аллаха?", "a": "Нужно сказать ему: «Ярхамука-Ллах» /да помилует тебя Аллах/. Женщине говорится: «Ярхамуки-Ллях».", "a_short": "Нужно сказать ему: «Ярхамука-Ллах» /да помилует тебя Аллах/."}, {"id": "islam_kids-qa-099", "q": "Какие места являются самыми любимыми для Аллаха, и какие места – самыми нелюбимыми?", "a": "Самыми любимыми местами для Аллаха являются мечети, а самыми нелюбимыми – рынки.", "a_short": "Самыми любимыми местами для Аллаха являются мечети, а самыми нелюбимыми – рынки."}, {"id": "islam_kids-qa-100", "q": "Какой день является лучшим днем недели, какой – лучшим днем в году?", "a": "Лучшим днем недели является пятница, а лучшим днем года – день Арафа.", "a_short": "Лучшим днем недели является пятница, а лучшим днем года – день Арафа."}];
+var THEMES = [{"name": "Мой Господь", "ids": ["islam_kids-qa-001", "islam_kids-qa-002", "islam_kids-qa-006", "islam_kids-qa-010"], "pts": [[95, 40], [150, 100], [95, 160], [40, 100]], "edges": [[0, 1], [1, 2], [2, 3], [3, 0]], "label": [95, 192]}, {"name": "Наш Пророк ﷺ", "ids": ["islam_kids-qa-016", "islam_kids-qa-020", "islam_kids-qa-021", "islam_kids-qa-023"], "pts": [[205, 70], [252, 50], [300, 80], [318, 150]], "edges": [[0, 1], [1, 2], [2, 3]], "label": [265, 192]}, {"name": "Ислам и добро", "ids": ["islam_kids-qa-028", "islam_kids-qa-031", "islam_kids-qa-064", "islam_kids-qa-085"], "pts": [[48, 232], [140, 222], [146, 316], [54, 308]], "edges": [[0, 1], [1, 2], [2, 3], [3, 0]], "label": [97, 350]}, {"name": "Вера", "ids": ["islam_kids-qa-054", "islam_kids-qa-059", "islam_kids-qa-060", "islam_kids-qa-061"], "pts": [[265, 222], [265, 272], [215, 320], [315, 320]], "edges": [[0, 1], [1, 2], [1, 3]], "label": [265, 350]}, {"name": "Коран", "ids": ["islam_kids-qa-068", "islam_kids-qa-073", "islam_kids-qa-074", "islam_kids-qa-075"], "pts": [[35, 478], [75, 402], [118, 478], [158, 402]], "edges": [[0, 1], [1, 2], [2, 3]], "label": [97, 528]}, {"name": "Каждый день", "ids": ["islam_kids-qa-094", "islam_kids-qa-096", "islam_kids-qa-097", "islam_kids-qa-099", "islam_kids-qa-100"], "pts": [[265.0, 392.0], [320.2, 432.1], [299.1, 496.9], [230.9, 496.9], [209.8, 432.1]], "edges": [[0, 2], [2, 4], [4, 1], [1, 3], [3, 0]], "label": [265, 540]}];
+
+/* ---------- icons (no living beings) ---------- */
+var IC = {
+  speaker:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5H7L11.5 5.5v13L7 14.5H3.5z" fill="currentColor"/><path d="M14.5 9.2a3.8 3.8 0 0 1 0 5.6"/><path d="M17 7a7 7 0 0 1 0 10"/><path d="M19.6 4.6a10.4 10.4 0 0 1 0 14.8"/></svg>',
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  star:'<svg viewBox="0 0 24 24"><path d="M12 2.5Q12.8 11.2 21.5 12 12.8 12.8 12 21.5 11.2 12.8 2.5 12 11.2 11.2 12 2.5Z" fill="currentColor"/></svg>',
+  sky:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 17L10 7l5 6 4-8" stroke-dasharray="2 2"/><circle cx="5" cy="17" r="2" fill="currentColor"/><circle cx="10" cy="7" r="2" fill="currentColor"/><circle cx="15" cy="13" r="2" fill="currentColor"/><circle cx="19" cy="5" r="2" fill="currentColor"/></svg>',
+  lantern:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 1.5v2"/><path d="M8 5.5h8l-1 2H9z" fill="currentColor"/><path d="M9 7.5h6l1 9H8z"/><path d="M10.2 9.5h3.6l.6 5.5h-4.8z" fill="currentColor" opacity=".55"/><path d="M7.5 16.5h9M12 16.5v6"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 6.5C9.5 4.8 6.5 4.5 3 5v13c3.5-.5 6.5-.2 9 1.5 2.5-1.7 5.5-2 9-1.5V5c-3.5-.5-6.5-.2-9 1.5z"/><path d="M12 6.5v13"/></svg>',
+  moon:'<svg viewBox="0 0 24 24"><path d="M15.5 3.2A9 9 0 1 0 20.8 15 7.2 7.2 0 0 1 15.5 3.2z" fill="currentColor"/><path d="M19 3.5Q19.3 5.7 21.5 6 19.3 6.3 19 8.5 18.7 6.3 16.5 6 18.7 5.7 19 3.5Z" fill="currentColor"/></svg>',
+  info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".6" fill="currentColor"/></svg>',
+  refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg>',
+  stop:'<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor"/></svg>'
+};
+function fillIcons(root){
+  (root||document).querySelectorAll("[data-ic]").forEach(function(el){
+    if(!el.getAttribute("data-icdone")){ el.insertAdjacentHTML("afterbegin", IC[el.getAttribute("data-ic")]||""); el.setAttribute("data-icdone","1"); }
+  });
+}
+var moonN=0;
+function moonSvg(){
+  var id="mm"+(moonN++);
+  return '<svg viewBox="0 0 100 100" width="100%" height="100%"><defs><mask id="'+id+'"><rect width="100" height="100" fill="#fff"/><circle cx="64" cy="38" r="33" fill="#000"/></mask>'+
+    '<radialGradient id="'+id+'g" cx="35%" cy="60%" r="70%"><stop offset="0" stop-color="#fff6d8"/><stop offset="1" stop-color="#f3cf7f"/></radialGradient></defs>'+
+    '<circle cx="47" cy="53" r="37" fill="url(#'+id+'g)" mask="url(#'+id+')"/></svg>';
+}
+function sparkle(cx,cy,r){
+  return "M"+cx+","+(cy-r)+" Q"+cx+","+cy+" "+(cx+r)+","+cy+" Q"+cx+","+cy+" "+cx+","+(cy+r)+" Q"+cx+","+cy+" "+(cx-r)+","+cy+" Q"+cx+","+cy+" "+cx+","+(cy-r)+"Z";
+}
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+var reduce = false;
+try{ reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+
+/* ---------- data helpers ---------- */
+var byId={}; QA.forEach(function(x){ byId[x.id]=x; });
+var POOL = QA.map(function(x){return x.id;});
+function themeOf(id){ for(var i=0;i<THEMES.length;i++){ if(THEMES[i].ids.indexOf(id)>=0) return THEMES[i]; } return null; }
+var AR=/[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]/;
+function shortA(x){ return x.a_short; }
+function sleepAnswer(x){ return (x.a.length<=140 && !AR.test(x.a)) ? x.a : x.a_short; }
+
+/* ---------- dates ---------- */
+function pad(n){return (n<10?"0":"")+n;}
+function dstr(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+function today(){ return dstr(new Date()); }
+function dayNum(s){ var p=s.split("-"); return Math.floor(Date.UTC(+p[0],+p[1]-1,+p[2])/864e5); }
+function addDays(s,n){ var p=s.split("-"); var d=new Date(+p[0],+p[1]-1,+p[2]+n); return dstr(d); }
+var WD=["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"];
+var WDS=["Вс","Пн","Вт","Ср","Чт","Пт","Сб"];
+function wdOf(s){ var p=s.split("-"); return new Date(+p[0],+p[1]-1,+p[2]).getDay(); }
+
+/* seeded order of the pool, so «вопрос дня» is stable for a date */
+function rng(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; var t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+var ORDER=(function(){ var a=POOL.slice(), r=rng(1447); for(var i=a.length-1;i>0;i--){ var j=Math.floor(r()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; })();
+function dayQuestion(ds){ return ORDER[dayNum(ds)%ORDER.length]; }
+function distractor(id, salt){
+  var t=themeOf(id), n=ORDER.length, start=(dayNum(today())*7+salt*13+ORDER.indexOf(id)*5)%n;
+  for(var k=0;k<n;k++){ var c=ORDER[(start+k)%n]; if(c!==id && themeOf(c)!==t && byId[c].a_short!==byId[id].a_short) return c; }
+  return ORDER[(ORDER.indexOf(id)+1)%n];
+}
+
+/* ---------- state ---------- */
+var KEY="zvezdny-vecher-v1";
+var S={learned:{},days:{},later:{}};
+function load(){ try{ var raw=localStorage.getItem(KEY); if(raw){ var o=JSON.parse(raw); if(o&&o.learned) S={learned:o.learned||{},days:o.days||{},later:o.later||{}}; } }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+load();
+function markDay(){ S.days[today()]=1; save(); }
+function learn(id){ var fresh=!S.learned[id]; S.learned[id]=S.learned[id]||today(); delete S.later[id]; markDay(); return fresh; }
+function learnedIds(){ return POOL.filter(function(id){return !!S.learned[id];}); }
+function recentLearned(n){
+  return learnedIds().sort(function(a,b){ var d=S.learned[b].localeCompare(S.learned[a]); return d!==0?d:POOL.indexOf(a)-POOL.indexOf(b); }).slice(0,n);
+}
+
+/* ---------- speech ---------- */
+var voice=null, hasVoices=false, speakToken=0;
+function pickVoice(){
+  try{ var vs=window.speechSynthesis.getVoices()||[]; hasVoices=vs.length>0;
+    voice=vs.filter(function(v){return /^ru/i.test(v.lang);})[0]||null; }catch(e){}
+}
+try{ if("speechSynthesis" in window){ pickVoice(); window.speechSynthesis.onvoiceschanged=pickVoice; } }catch(e){}
+function speechText(t){ return String(t).replace(AR," ").replace(/[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]+/g," ").replace(/[\/]/g," ").replace(/\s+/g," ").trim(); }
+function stopSpeech(){ speakToken++; try{ window.speechSynthesis.cancel(); }catch(e){} }
+/* resolves when the phrase ends; never rejects, works with no voices */
+function speak(text, rate){
+  rate=rate||0.9; var t=speechText(text);
+  return new Promise(function(res){
+    var done=false, timer;
+    function fin(){ if(done) return; done=true; clearTimeout(timer); res(); }
+    timer=setTimeout(fin, Math.max(1200, t.length*80/rate)+700);
+    try{
+      if(!("speechSynthesis" in window) || !t) return;
+      var u=new SpeechSynthesisUtterance(t); u.lang="ru-RU"; if(voice) u.voice=voice; u.rate=rate; u.pitch=1;
+      u.onstart=function(){ clearTimeout(timer); timer=setTimeout(fin, t.length*220/rate+4000); };
+      u.onend=fin; u.onerror=fin;
+      window.speechSynthesis.speak(u);
+    }catch(e){ fin(); }
+  });
+}
+function say(text){ stopSpeech(); return speak(text); }
+function wait(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
+
+/* ---------- background stars ---------- */
+(function(){
+  var r=rng(77), s='<svg viewBox="0 0 400 860" preserveAspectRatio="xMidYMid slice">';
+  for(var i=0;i<90;i++){
+    var x=(r()*400).toFixed(1), y=(r()*700).toFixed(1), rad=(0.5+r()*1.3).toFixed(2), d=(r()*7).toFixed(1);
+    s+='<circle cx="'+x+'" cy="'+y+'" r="'+rad+'" fill="#e8ecff" class="'+(i%3===0?"tw":"")+'" style="animation-delay:-'+d+'s" opacity="'+(0.35+r()*0.5).toFixed(2)+'"/>';
+  }
+  for(var k=0;k<7;k++){ var cx=Math.round(r()*380+10), cy=Math.round(r()*520+10); s+='<path d="'+sparkle(cx,cy,4+Math.round(r()*3))+'" fill="#fff2cf" class="tw" style="animation-delay:-'+(k*1.3)+'s"/>'; }
+  s+='</svg>';
+  document.getElementById("bgsky").innerHTML=s;
+})();
+
+/* ---------- navigation ---------- */
+var SCREENS=["home","q","sky","week","parent","sleep","about"];
+var userNav=false;
+function go(name){ userNav=true; if(location.hash==="#"+name){ show(name); } else { location.hash=name; } }
+function route(){ var h=(location.hash||"").replace("#",""); if(SCREENS.indexOf(h)<0) h="home"; show(h); }
+function show(name){
+  stopSpeech(); stopSleep(); closeSheet(); document.getElementById("dim").style.opacity=0;
+  SCREENS.forEach(function(n){ document.getElementById("s-"+n).classList.toggle("on", n===name); });
+  var el=document.getElementById("s-"+name); el.scrollTop=0;
+  if(name==="home") renderHome();
+  if(name==="q") startQuestion(userNav);
+  if(name==="sky") renderSky(null);
+  if(name==="week") renderWeek();
+  if(name==="parent") renderParent();
+  if(name==="sleep") renderSleep();
+  userNav=false;
+}
+window.addEventListener("hashchange", route);
+document.addEventListener("click", function(e){
+  var g=e.target.closest("[data-go]"); if(g){ go(g.getAttribute("data-go")); return; }
+  var s=e.target.closest("[data-say]"); if(s){ say(s.getAttribute("data-say")); }
+});
+
+/* ---------- home ---------- */
+document.getElementById("homeMoon").innerHTML=moonSvg();
+document.getElementById("sleepMoon").innerHTML=moonSvg();
+function weekCount(){ var c=0,t=today(); for(var i=0;i<7;i++){ if(S.days[addDays(t,-i)]) c++; } return c; }
+function renderHome(){
+  var n=learnedIds().length;
+  document.getElementById("homeChips").innerHTML=
+    '<span class="chip" aria-label="Звёзд: '+n+'">'+IC.star+n+'</span>'+
+    '<span class="chip" aria-label="Фонарей горит: '+weekCount()+'">'+IC.lantern+weekCount()+'</span>';
+}
+document.getElementById("bigBtn").addEventListener("click", function(){ curId=dayQuestion(today()); go("q"); });
+
+/* ---------- question of the day ---------- */
+var curId=dayQuestion(today()), curOpts=[], selIdx=-1, answered=false;
+var qText=document.getElementById("qText"), cloudsEl=document.getElementById("clouds"), pickBtn=document.getElementById("pickBtn"),
+    qHint=document.getElementById("qHint"), qResult=document.getElementById("qResult"), qOrb=document.getElementById("qOrb");
+function startQuestion(withVoice){
+  var x=byId[curId]; answered=false; selIdx=-1;
+  var other=byId[distractor(curId, ORDER.indexOf(curId))];
+  var flip=(dayNum(today())+ORDER.indexOf(curId))%2===1;
+  curOpts=flip?[{id:other.id,t:shortA(other),ok:false},{id:x.id,t:shortA(x),ok:true}]:[{id:x.id,t:shortA(x),ok:true},{id:other.id,t:shortA(other),ok:false}];
+  qText.textContent=x.q;
+  cloudsEl.innerHTML=curOpts.map(function(o,i){
+    return '<button class="cloud" data-i="'+i+'" aria-label="Вариант '+(i+1)+': '+esc(o.t)+'"><span class="ci">'+IC.speaker+'</span><span>'+esc(o.t)+'</span></button>';
+  }).join("");
+  pickBtn.hidden=true; qResult.hidden=true;
+  qHint.textContent=S.learned[curId]?"Эта звезда уже горит — можно повторить":"Послушай оба облака и выбери ответ";
+  if(withVoice){ cloudsEl.classList.add("wait"); playQuestion(); }
+  else { cloudsEl.classList.remove("wait"); }
+}
+function playQuestion(){
+  var tok=++speakToken; try{ window.speechSynthesis.cancel(); }catch(e){}
+  qOrb.classList.add("talk");
+  var cap=hasVoices?14000:500;
+  Promise.race([speak(byId[curId].q), wait(cap)]).then(function(){
+    if(tok!==speakToken) return;
+    qOrb.classList.remove("talk"); cloudsEl.classList.remove("wait");
+  });
+  setTimeout(function(){ if(tok===speakToken) cloudsEl.classList.remove("wait"); }, cap);
+}
+qOrb.addEventListener("click", function(){ playQuestion(); });
+document.getElementById("qReplay").addEventListener("click", function(){ playQuestion(); });
+cloudsEl.addEventListener("click", function(e){
+  var b=e.target.closest(".cloud"); if(!b||answered) return;
+  var i=+b.getAttribute("data-i");
+  if(b.classList.contains("off")){ say(curOpts[i].t); return; }
+  if(selIdx===i){ choose(i); return; }
+  selIdx=i;
+  [].forEach.call(cloudsEl.children,function(c,k){ c.classList.toggle("sel",k===i); });
+  pickBtn.hidden=false;
+  qOrb.classList.remove("talk");
+  say(curOpts[i].t);
+});
+pickBtn.addEventListener("click", function(){ if(selIdx>=0) choose(selIdx); });
+function choose(i){
+  var o=curOpts[i], b=cloudsEl.children[i];
+  if(o.ok){
+    answered=true; pickBtn.hidden=true; b.classList.remove("sel"); b.classList.add("ok");
+    [].forEach.call(cloudsEl.children,function(c,k){ if(k!==i) c.classList.add("off"); });
+    learn(curId);
+    say("Верно! Звезда зажглась.");
+    qHint.textContent="";
+    dropStar(b, function(){ qResult.hidden=false; });
+  } else {
+    b.classList.remove("sel"); b.classList.add("off"); selIdx=-1; pickBtn.hidden=true;
+    qHint.textContent="Послушай другое облако";
+    say("Послушай другое облако.");
+  }
+}
+function dropStar(fromEl, done){
+  var app=document.getElementById("app"), ar=app.getBoundingClientRect(), r=fromEl.getBoundingClientRect();
+  var x0=r.left-ar.left+r.width/2, y0=r.top-ar.top+20, x1=ar.width*0.78, y1=70;
+  var st=document.createElement("div"); st.className="fallstar";
+  st.innerHTML='<svg viewBox="0 0 64 64"><path d="'+sparkle(32,32,30)+'" fill="#ffe7a8"/><circle cx="32" cy="32" r="6" fill="#fff8e6"/></svg>';
+  app.appendChild(st);
+  if(reduce || !st.animate){
+    st.style.transform="translate("+x1+"px,"+y1+"px) scale(.45)";
+    setTimeout(done, 300); return;
+  }
+  var a=st.animate([
+    {transform:"translate("+x0+"px,"+y0+"px) scale(0) rotate(0deg)",opacity:0},
+    {transform:"translate("+x0+"px,"+(y0-50)+"px) scale(1.25) rotate(20deg)",opacity:1,offset:.28},
+    {transform:"translate("+((x0+x1)/2)+"px,"+(Math.min(y0,y1)-10)+"px) scale(.8) rotate(50deg)",opacity:1,offset:.7},
+    {transform:"translate("+x1+"px,"+y1+"px) scale(.42) rotate(80deg)",opacity:1}
+  ],{duration:3200,easing:"ease-in-out",fill:"forwards"});
+  a.onfinish=function(){
+    st.animate([{opacity:1},{opacity:.55},{opacity:1}],{duration:3000,iterations:Infinity});
+    done();
+  };
+}
+function clearFallStars(){ document.querySelectorAll(".fallstar").forEach(function(s){ s.remove(); }); }
+window.addEventListener("hashchange", clearFallStars);
+document.getElementById("moreBtn").addEventListener("click", function(){
+  clearFallStars();
+  var i=ORDER.indexOf(curId);
+  var nxt=null;
+  for(var k=1;k<ORDER.length;k++){ var c=ORDER[(i+k)%ORDER.length]; if(!S.learned[c]){ nxt=c; break; } }
+  curId=nxt||ORDER[(i+1)%ORDER.length];
+  document.getElementById("s-q").scrollTop=0;
+  startQuestion(true);
+});
+
+/* ---------- my sky: constellations ---------- */
+var skySvg=document.getElementById("skySvg");
+function renderSky(justTheme){
+  var learnedN=learnedIds().length, doneN=0;
+  var s='<defs><filter id="starglow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'+
+        '<filter id="lineglow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+  THEMES.forEach(function(t){
+    var all=t.ids.every(function(id){return !!S.learned[id];}); if(all) doneN++;
+    t.edges.forEach(function(e){
+      var p=t.pts[e[0]], q=t.pts[e[1]];
+      s+= all ? '<line class="cl'+(reduce?'':' draw')+'" x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'"/>'
+              : '<line class="guide" x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'"/>';
+    });
+    t.ids.forEach(function(id,i){
+      var p=t.pts[i], on=!!S.learned[id];
+      s+= on ? '<path class="st-on" d="'+sparkle(p[0],p[1],11)+'"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.6" fill="#fffaf0"/>'
+             : '<circle class="st-off" cx="'+p[0]+'" cy="'+p[1]+'" r="3.4"/>';
+      s+='<circle class="hit" tabindex="0" role="button" data-star="'+id+'" cx="'+p[0]+'" cy="'+p[1]+'" r="24" aria-label="'+(on?"Звезда: "+esc(byId[id].q):"Звезда ещё не зажглась")+'"/>';
+    });
+    s+='<text class="cname'+(all?' done':'')+'" x="'+t.label[0]+'" y="'+t.label[1]+'">'+esc(t.name).replace("\uFDFA",'<tspan style="font-size:19px;font-family:serif">\uFDFA</tspan>')+'</text>';
+  });
+  skySvg.innerHTML=s;
+  document.getElementById("skyCount").textContent="Звёзд: "+learnedN+" из "+POOL.length+" · созвездий: "+doneN+" из "+THEMES.length;
+}
+function starTap(el){
+  var id=el.getAttribute("data-star");
+  if(!S.learned[id]){ say("Эта звезда ещё не зажглась."); return; }
+  openSheet(id);
+}
+skySvg.addEventListener("click", function(e){ var h=e.target.closest("[data-star]"); if(h) starTap(h); });
+skySvg.addEventListener("keydown", function(e){ if((e.key==="Enter"||e.key===" ")&&e.target.getAttribute("data-star")){ e.preventDefault(); starTap(e.target); } });
+document.getElementById("skySay").addEventListener("click", function(){
+  var n=learnedIds().length; say("Моё небо. Звёзд: "+n+". Нажми на звезду — она повторит вопрос и ответ.");
+});
+var sheet=document.getElementById("sheet"), sheetId=null;
+function openSheet(id){
+  sheetId=id; var x=byId[id];
+  document.getElementById("shQ").textContent=x.q;
+  document.getElementById("shA").textContent=shortA(x);
+  sheet.hidden=false; playSheet();
+}
+function playSheet(){ var x=byId[sheetId]; stopSpeech(); var tok=speakToken; speak(x.q).then(function(){ if(tok===speakToken) return wait(600).then(function(){ if(tok===speakToken) speak(shortA(x)); }); }); }
+function closeSheet(){ sheet.hidden=true; sheetId=null; }
+document.getElementById("shSay").addEventListener("click", playSheet);
+document.getElementById("shClose").addEventListener("click", function(){ stopSpeech(); closeSheet(); });
+
+/* ---------- week of lanterns ---------- */
+var weekSvg=document.getElementById("weekSvg");
+function renderWeek(){
+  var t=today(), lit=0, s='<defs>'+
+    '<radialGradient id="lg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff2c4"/><stop offset=".55" stop-color="#ffcf6e"/><stop offset="1" stop-color="#e48d2c"/></radialGradient>'+
+    '<radialGradient id="lh" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>'+
+    '<radialGradient id="lp" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".4"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>'+
+    '<linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2150"/><stop offset="1" stop-color="#0b1030"/></linearGradient></defs>';
+  /* buildings: domes, arches, houses */
+  s+='<g fill="#18225a">'+
+     '<rect x="0" y="210" width="70" height="150"/><path d="M0 210 L35 180 L70 210Z"/>'+
+     '<rect x="62" y="230" width="60" height="130"/>'+
+     '<rect x="118" y="190" width="110" height="170"/><path d="M128 190 Q173 110 218 190Z"/><rect x="171" y="104" width="4" height="22"/>'+
+     '<rect x="236" y="120" width="22" height="240"/><path d="M234 120 Q247 96 260 120Z"/>'+
+     '<rect x="262" y="220" width="98" height="140"/><path d="M262 220 L311 186 L360 220Z"/></g>';
+  s+='<path d="M173 92 a7 7 0 1 0 6 11 a5.6 5.6 0 1 1 -6 -11z" fill="#f6dc9a"/>';
+  var wins=[[16,240],[40,240],[78,255],[98,255],[140,230],[165,230],[190,230],[278,245],[302,245],[326,245]];
+  wins.forEach(function(w,i){ s+='<path d="M'+w[0]+' '+(w[1]+22)+' V'+(w[1]+8)+' Q'+(w[0]+7)+' '+(w[1]-2)+' '+(w[0]+14)+' '+(w[1]+8)+' V'+(w[1]+22)+'Z" fill="'+(i%3===1?"#2a3266":"#c98f3e")+'" opacity="'+(i%3===1?1:.55)+'"/>'; });
+  s+='<path d="M155 360 V300 Q173 276 191 300 V360Z" fill="#232e6a"/>';
+  s+='<rect x="0" y="358" width="360" height="82" fill="url(#road)"/><rect x="0" y="356" width="360" height="4" fill="#2b3672"/>';
+  for(var i=6;i>=0;i--){
+    var ds=addDays(t,-i), on=!!S.days[ds], k=6-i, x=30+k*50, isT=(i===0);
+    if(on) lit++;
+    if(on){ s+='<ellipse cx="'+x+'" cy="372" rx="30" ry="9" fill="url(#lp)"/><circle class="halo-l" cx="'+x+'" cy="214" r="38" fill="url(#lh)" style="animation-delay:-'+k+'s"/>'; }
+    s+='<rect x="'+(x-2)+'" y="232" width="4" height="128" fill="#3a4580"/><rect x="'+(x-6)+'" y="354" width="12" height="6" rx="2" fill="#3a4580"/>';
+    s+='<path d="M'+(x-11)+' 199 h22 l-4 -7 h-14z" fill="#4a5694"/><rect x="'+(x-1)+'" y="186" width="2" height="6" fill="#4a5694"/>';
+    s+='<path d="M'+(x-10)+' 200 h20 l-3 28 h-14z" fill="'+(on?"url(#lg)":"#1f2858")+'" stroke="'+(on?"#ffdf9c":"#4a5694")+'" stroke-width="1.5"/>';
+    s+='<rect x="'+(x-9)+'" y="228" width="18" height="4" rx="1.5" fill="#4a5694"/>';
+    s+='<text class="dayl'+(isT?' today':'')+'" x="'+x+'" y="398">'+WDS[wdOf(ds)]+'</text>';
+    if(isT) s+='<rect x="'+(x-12)+'" y="405" width="24" height="3" rx="1.5" fill="#ffd88c"/>';
+    s+='<rect class="lamp-hit" tabindex="0" role="button" data-day="'+ds+'" x="'+(x-24)+'" y="180" width="48" height="232" aria-label="'+WD[wdOf(ds)]+(on?": фонарь горит":": фонарь не горит")+'"/>';
+  }
+  weekSvg.innerHTML=s;
+  document.getElementById("weekSum").innerHTML='<span>Горит фонарей: '+lit+' из 7</span>';
+}
+function lampTap(el){ var ds=el.getAttribute("data-day"), on=!!S.days[ds]; say(WD[wdOf(ds)]+(ds===today()?", сегодня":"")+". "+(on?"Фонарь горит.":"Фонарь ещё не горит.")); }
+weekSvg.addEventListener("click", function(e){ var h=e.target.closest("[data-day]"); if(h) lampTap(h); });
+weekSvg.addEventListener("keydown", function(e){ if((e.key==="Enter"||e.key===" ")&&e.target.getAttribute("data-day")){ e.preventDefault(); lampTap(e.target); } });
+document.getElementById("weekSay").addEventListener("click", function(){
+  var c=0,t=today(); for(var i=0;i<7;i++) if(S.days[addDays(t,-i)]) c++;
+  say("Неделя фонарей. Горит фонарей: "+c+" из семи. Фонарь горит в тот день, когда было занятие.");
+});
+
+/* ---------- with a parent ---------- */
+var pCard=document.getElementById("pCard"), pQueue=null, pPos=0, pMsg="";
+function arWrap(txt){
+  return txt.split("\n").map(function(line){ return AR.test(line)&&!/[А-Яа-яЁё]/.test(line) ? '<span class="ar" dir="rtl">'+esc(line)+'</span>' : esc(line); }).join("\n");
+}
+function renderParent(){
+  var id, head;
+  if(pQueue){ id=pQueue[pPos]; head='<p class="prog">Повторяем вечером · '+(pPos+1)+' из '+pQueue.length+'</p>'; }
+  else { id=dayQuestion(today()); head='<p class="prog">Вопрос дня'+(S.learned[id]?' · звезда уже горит':'')+'</p>'; }
+  var x=byId[id];
+  pCard.innerHTML=head+
+    '<div class="ph" style="margin-top:8px"><div><p class="lbl">Вопрос</p><p class="pq">'+esc(x.q)+'</p></div><button class="rb spk" data-sayid="q" aria-label="Послушать вопрос">'+IC.speaker+'</button></div>'+
+    '<div class="sep"></div>'+
+    '<div class="ph"><div><p class="lbl">Ответ полностью</p><p class="pa">'+arWrap(x.a)+'</p></div><button class="rb spk" data-sayid="a" aria-label="Послушать ответ">'+IC.speaker+'</button></div>'+
+    '<div class="pbtns"><button class="btn gold" id="pOk">'+IC.check+'Сказал верно</button><button class="btn" id="pLater">'+IC.moon+'Повторим завтра</button></div>'+
+    (pMsg?'<p class="pmsg">'+esc(pMsg)+'</p>':'');
+  pCard.setAttribute("data-id", id);
+}
+pCard.addEventListener("click", function(e){
+  var id=pCard.getAttribute("data-id"), x=byId[id];
+  var sp=e.target.closest("[data-sayid]"); if(sp){ say(sp.getAttribute("data-sayid")==="q"?x.q:x.a); return; }
+  if(e.target.closest("#pOk")){ var fresh=learn(id); pMsg=fresh?"Звезда зажглась на небе ребёнка.":"Отлично, звезда горит."; next(); }
+  else if(e.target.closest("#pLater")){ S.later[id]=today(); markDay(); pMsg="Хорошо, повторим завтра."; next(); }
+  function next(){
+    stopSpeech();
+    if(pQueue){ if(pPos<pQueue.length-1){ pPos++; } else { pQueue=null; pMsg="Повторили. Можно идти спать."; } }
+    renderParent();
+  }
+});
+document.getElementById("pReview").addEventListener("click", function(){
+  var later=POOL.filter(function(id){return !!S.later[id];});
+  var list=later.concat(recentLearned(3).filter(function(id){return later.indexOf(id)<0;})).slice(0,3);
+  if(!list.length){ pQueue=null; pMsg="Пока нет пройденных вопросов — начните с вопроса дня."; renderParent(); return; }
+  pQueue=list; pPos=0; pMsg=""; renderParent();
+  document.getElementById("s-parent").scrollTop=0;
+});
+
+/* ---------- before sleep ---------- */
+var sList=document.getElementById("sList"), sPlay=document.getElementById("sPlay"), sEnd=document.getElementById("sEnd"), dim=document.getElementById("dim");
+var sleepIds=[], sleeping=false;
+function renderSleep(){
+  sleepIds=recentLearned(3);
+  sEnd.hidden=true; sList.classList.remove("playing");
+  if(!sleepIds.length){
+    sList.innerHTML='<li><span class="n" style="color:#ffd88c">'+IC.star+'</span><p>Сначала зажги звёзды — послушай вопрос дня.</p></li>';
+    sPlay.hidden=true; return;
+  }
+  sPlay.hidden=false; setPlayBtn(false);
+  sList.innerHTML=sleepIds.map(function(id){ return '<li data-id="'+id+'"><span class="n" style="color:#ffd88c">'+IC.star+'</span><p>'+esc(byId[id].q)+'</p></li>'; }).join("");
+}
+function setPlayBtn(playing){ sPlay.innerHTML=(playing?IC.stop+"Тише, стоп":IC.play+"Слушать"); }
+function stopSleep(){ if(!sleeping) return; sleeping=false; dim.style.opacity=0; sList.classList.remove("playing"); [].forEach.call(sList.children,function(li){li.classList.remove("cur");}); setPlayBtn(false); }
+sPlay.addEventListener("click", function(){
+  if(sleeping){ stopSpeech(); stopSleep(); return; }
+  stopSpeech(); sleeping=true; var tok=speakToken; setPlayBtn(true); sEnd.hidden=true;
+  sList.classList.add("playing"); dim.style.opacity=.25;
+  var i=0, R=0.85;
+  function step(){
+    if(!sleeping||tok!==speakToken) return;
+    if(i>=sleepIds.length){
+      [].forEach.call(sList.children,function(li){li.classList.remove("cur");});
+      dim.style.opacity=.62; sEnd.hidden=false; sleeping=false; setPlayBtn(false); sPlay.hidden=true;
+      speak("Спокойной ночи.", R); return;
+    }
+    var x=byId[sleepIds[i]];
+    [].forEach.call(sList.children,function(li,k){ li.classList.toggle("cur",k===i); });
+    dim.style.opacity=(0.25+0.12*i).toFixed(2);
+    speak(x.q,R).then(function(){ return wait(1500); }).then(function(){ if(!sleeping||tok!==speakToken) return; return speak(sleepAnswer(x),R); })
+      .then(function(){ return wait(2500); }).then(function(){ i++; step(); });
+  }
+  step();
+});
+
+/* ---------- about + demo ---------- */
+document.getElementById("aboutSay").addEventListener("click", function(){ say(document.getElementById("aboutText").textContent); });
+document.getElementById("demoWeek").addEventListener("click", function(){
+  var t=today();
+  for(var i=0;i<7;i++) S.days[addDays(t,-i)]=1;
+  var plan=THEMES[0].ids.concat(THEMES[4].ids, [THEMES[1].ids[0],THEMES[1].ids[2],THEMES[3].ids[1],THEMES[5].ids[0]]);
+  plan.forEach(function(id,k){ if(!S.learned[id]) S.learned[id]=addDays(t,-(6-Math.floor(k*7/plan.length))); });
+  save();
+  document.getElementById("aboutMsg").textContent="Готово: 7 фонарей и "+learnedIds().length+" звёзд, два созвездия закрыты.";
+});
+document.getElementById("resetBtn").addEventListener("click", function(){
+  S={learned:{},days:{},later:{}}; save(); pQueue=null; pMsg="";
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  document.getElementById("aboutMsg").textContent="Прототип сброшен.";
+});
+
+fillIcons(document);
+route();
+})();
+</script>
+</body></html>
