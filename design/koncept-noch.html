@@ -243,8 +243,8 @@ svg{display:block}
     <div class="bar"><button class="rb" data-go="home" aria-label="Домой" data-ic="back"></button><h1>Что здесь показано</h1><button class="rb spk" id="aboutSay" aria-label="Послушать" data-ic="speaker"></button></div>
     <div class="card" id="aboutText">
       <p><b>Концепция В «Звёздный вечер»:</b> один вопрос в день, голос прежде всего — для детей 4–6 лет и вечернего занятия с родителем.</p>
-      <p>Вопрос звучит, ребёнок слушает два облака-ответа и выбирает; за верный ответ на небо падает звезда, звёзды одной темы складываются в созвездие. Фонари недели горят в дни занятий. Есть режимы «С родителем» и «Перед сном».</p>
-      <p>Вопросы и ответы — дословно из книги «Детям об Исламе» (ат-Тавиль); неверный вариант — ответ на другой вопрос той же книги.</p>
+      <p>Вопрос звучит, ребёнок отвечает вслух, потом слушает облако с ответом книги и повторяет; на небо падает звезда, звёзды одной темы складываются в созвездие. Фонари недели горят в дни занятий. Есть режимы «С родителем» и «Перед сном».</p>
+      <p>Вопросы и ответы — дословно из книги «Детям об Исламе» (ат-Тавиль); выбор из двух облаков оставлен только для названий сур.</p>
     </div>
     <button class="btn gold" id="demoWeek"><span data-ic="star"></span>Сделать вид, что прошла неделя</button>
     <button class="btn" id="resetBtn"><span data-ic="refresh"></span>Сбросить прототип</button>
@@ -264,7 +264,7 @@ svg{display:block}
 (function(){
 "use strict";
 var QA = [{"id": "islam_kids-qa-001", "q": "Кто твой Господь?", "a": "Мой Господь — Аллах, Свят Он и Возвышен.", "a_short": "Мой Господь — Аллах, Свят Он и Возвышен."}, {"id": "islam_kids-qa-002", "q": "Где Аллах?", "a": "Аллах над небесами.", "a_short": "Аллах над небесами."}, {"id": "islam_kids-qa-006", "q": "Какая самая великая обязанность на нас?", "a": "Это единобожие, то есть уединение Аллаха, Свят Он и Возвышен, в том, что присуще только Ему.", "a_short": "Это единобожие, то есть уединение Аллаха, Свят Он и Возвышен, в том, что присуще только Ему."}, {"id": "islam_kids-qa-010", "q": "Какой грех самый великий?", "a": "Придавание Аллаху, Свят Он и Возвышен, сотоварищей (многобожие /ширк/).", "a_short": "Придавание Аллаху, Свят Он и Возвышен, сотоварищей (многобожие /ширк/)."}, {"id": "islam_kids-qa-016", "q": "Кто твой Пророк, да благословит его Аллах и приветствует?", "a": "Посланник Аллаха Мухаммад, да благословит его Аллах и приветствует.", "a_short": "Посланник Аллаха Мухаммад, да благословит его Аллах и приветствует."}, {"id": "islam_kids-qa-020", "q": "Когда и в каком городе родился Пророк (да благословит его Аллах и приветствует)?", "a": "Пророк, да благословит его Аллах и приветствует, родился в год Слона в Мекке.", "a_short": "Пророк, да благословит его Аллах и приветствует, родился в год Слона в Мекке."}, {"id": "islam_kids-qa-021", "q": "Сколько лет было Пророку, да благословит и приветствует его Аллах, когда Всевышний Аллах послал его пророком?", "a": "Пророку, да благословит его Аллах и приветствует, было сорок лет.", "a_short": "Пророку, да благословит его Аллах и приветствует, было сорок лет."}, {"id": "islam_kids-qa-023", "q": "В какой город совершил переселение Пророк, да благословит его Аллах и приветствует?", "a": "В Пророческую Медину.", "a_short": "В Пророческую Медину."}, {"id": "islam_kids-qa-028", "q": "Какая у тебя религия?", "a": "Моя религия – Ислам.", "a_short": "Моя религия – Ислам."}, {"id": "islam_kids-qa-031", "q": "Что является опорой Ислама?", "a": "Молитва.", "a_short": "Молитва."}, {"id": "islam_kids-qa-064", "q": "Кто из людей более других достоин проявления к ним благочестия и почтения с твоей стороны?", "a": "Это – родители.", "a_short": "Это – родители."}, {"id": "islam_kids-qa-085", "q": "Что в человеке является самым опасным для него самого и для других?", "a": "Это язык.", "a_short": "Это язык."}, {"id": "islam_kids-qa-054", "q": "Назови имена трех самых высших ангелов:", "a": "Джибриль, Микаиль, Исрафиль, мир им.", "a_short": "Джибриль, Микаиль, Исрафиль, мир им."}, {"id": "islam_kids-qa-059", "q": "Что называется Обителью Щедрот и сколько в ней ворот?", "a": "Обитель Щедрот — это Рай (аль-Джанна), и у нее восемь врат.", "a_short": "Обитель Щедрот — это Рай (аль-Джанна), и у нее восемь врат."}, {"id": "islam_kids-qa-060", "q": "Какая самая великая милость в Раю?", "a": "Лицезрение Всевышнего Аллаха.", "a_short": "Лицезрение Всевышнего Аллаха."}, {"id": "islam_kids-qa-061", "q": "Обладатели каких нравственных качеств будут большинством обитателей Рая?", "a": "Обладатели богобоязненности и благонравия.", "a_short": "Обладатели богобоязненности и благонравия."}, {"id": "islam_kids-qa-068", "q": "Как называется твоя Великая Книга, и сколько в ней джузов?", "a": "Это Священный Коран, и в ней 30 джузов.", "a_short": "Это Священный Коран, и в ней 30 джузов."}, {"id": "islam_kids-qa-073", "q": "Какая самая лучшая сура в Коране? Прочитай ее наизусть.", "a": "Это сура «аль-Фатиха» /«Открывающая (Книгу)»/.\nبِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ (١)\nالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ (٢)\nالرَّحْمَنِ الرَّحِيمِ (٣)\nمَالِكِ يَوْمِ الدِّينِ (٤)\nإِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ (٥)\nاهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ (٦)\nصِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلا الضَّالِّينَ (٧)\nС именем Аллаха Милостивого, Милосердного\nХвала Аллаху, Господу миров,\nМилостивому, Милосердному,\nВластелину Дня воздаяния!\nТебе одному мы поклоняемся и Тебя одного молим о помощи.\nВеди нас прямым путем,\nпутем тех, кого Ты облагодетельствовал, не тех, на кого пал гнев, и не заблудших.", "a_short": "Это сура «аль-Фатиха» /«Открывающая (Книгу)»/."}, {"id": "islam_kids-qa-074", "q": "Какая самая длинная сура в Коране?", "a": "Это сура «аль-Бакъара».", "a_short": "Это сура «аль-Бакъара»."}, {"id": "islam_kids-qa-075", "q": "Какая самая короткая сура в Коране? Прочитай ее наизусть.", "a": "Это сура «аль-Каусар».\nإِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ\nفَصَلِّ لِرَبِّكَ وَانْحَرْ\nإِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ\nМы даровали тебе Изобилие (реку в Раю, которая называется аль-Каусар).\nПосему совершай намаз ради своего Господа и закалывай жертву.\nВоистину, твой ненавистник сам окажется бездетным.", "a_short": "Это сура «аль-Каусар»."}, {"id": "islam_kids-qa-094", "q": "Какой рукой обязан есть и пить мусульманин?", "a": "Мусульманин ест и пьет правой рукой.", "a_short": "Мусульманин ест и пьет правой рукой."}, {"id": "islam_kids-qa-096", "q": "Когда нужно говорить: «Аль-хамду ли-Ллях» («Вся хвала Аллаху»)?", "a": "1) После еды и питья;\n2) После чихания;\n3) После каждой милости Аллаха, проявленной тебе.\n4) Во всех случаях.", "a_short": "1) После еды и питья; 2) После чихания; 3) После каждой милости Аллаха, проявленной тебе."}, {"id": "islam_kids-qa-097", "q": "Что нужно сказать тому, кто чихнул и восхвалил Аллаха?", "a": "Нужно сказать ему: «Ярхамука-Ллах» /да помилует тебя Аллах/. Женщине говорится: «Ярхамуки-Ллях».", "a_short": "Нужно сказать ему: «Ярхамука-Ллах» /да помилует тебя Аллах/."}, {"id": "islam_kids-qa-099", "q": "Какие места являются самыми любимыми для Аллаха, и какие места – самыми нелюбимыми?", "a": "Самыми любимыми местами для Аллаха являются мечети, а самыми нелюбимыми – рынки.", "a_short": "Самыми любимыми местами для Аллаха являются мечети, а самыми нелюбимыми – рынки."}, {"id": "islam_kids-qa-100", "q": "Какой день является лучшим днем недели, какой – лучшим днем в году?", "a": "Лучшим днем недели является пятница, а лучшим днем года – день Арафа.", "a_short": "Лучшим днем недели является пятница, а лучшим днем года – день Арафа."}];
-var THEMES = [{"name": "Мой Господь", "ids": ["islam_kids-qa-001", "islam_kids-qa-002", "islam_kids-qa-006", "islam_kids-qa-010"], "pts": [[95, 40], [150, 100], [95, 160], [40, 100]], "edges": [[0, 1], [1, 2], [2, 3], [3, 0]], "label": [95, 192]}, {"name": "Наш Пророк ﷺ", "ids": ["islam_kids-qa-016", "islam_kids-qa-020", "islam_kids-qa-021", "islam_kids-qa-023"], "pts": [[205, 70], [252, 50], [300, 80], [318, 150]], "edges": [[0, 1], [1, 2], [2, 3]], "label": [265, 192]}, {"name": "Ислам и добро", "ids": ["islam_kids-qa-028", "islam_kids-qa-031", "islam_kids-qa-064", "islam_kids-qa-085"], "pts": [[48, 232], [140, 222], [146, 316], [54, 308]], "edges": [[0, 1], [1, 2], [2, 3], [3, 0]], "label": [97, 350]}, {"name": "Вера", "ids": ["islam_kids-qa-054", "islam_kids-qa-059", "islam_kids-qa-060", "islam_kids-qa-061"], "pts": [[265, 222], [265, 272], [215, 320], [315, 320]], "edges": [[0, 1], [1, 2], [1, 3]], "label": [265, 350]}, {"name": "Коран", "ids": ["islam_kids-qa-068", "islam_kids-qa-073", "islam_kids-qa-074", "islam_kids-qa-075"], "pts": [[35, 478], [75, 402], [118, 478], [158, 402]], "edges": [[0, 1], [1, 2], [2, 3]], "label": [97, 528]}, {"name": "Каждый день", "ids": ["islam_kids-qa-094", "islam_kids-qa-096", "islam_kids-qa-097", "islam_kids-qa-099", "islam_kids-qa-100"], "pts": [[265.0, 392.0], [320.2, 432.1], [299.1, 496.9], [230.9, 496.9], [209.8, 432.1]], "edges": [[0, 2], [2, 4], [4, 1], [1, 3], [3, 0]], "label": [265, 540]}];
+var THEMES = [{"name": "Единобожие", "ids": ["islam_kids-qa-001", "islam_kids-qa-002", "islam_kids-qa-006", "islam_kids-qa-010"], "pts": [[95, 40], [150, 100], [95, 160], [40, 100]], "edges": [[0, 1], [1, 2], [2, 3], [3, 0]], "label": [95, 192]}, {"name": "О Пророке ﷺ", "ids": ["islam_kids-qa-016", "islam_kids-qa-020", "islam_kids-qa-021", "islam_kids-qa-023"], "pts": [[205, 70], [252, 50], [300, 80], [318, 150]], "edges": [[0, 1], [1, 2], [2, 3]], "label": [265, 192]}, {"name": "Ислам и добро", "ids": ["islam_kids-qa-028", "islam_kids-qa-031", "islam_kids-qa-064", "islam_kids-qa-085"], "pts": [[48, 232], [140, 222], [146, 316], [54, 308]], "edges": [[0, 1], [1, 2], [2, 3], [3, 0]], "label": [97, 350]}, {"name": "Вера", "ids": ["islam_kids-qa-054", "islam_kids-qa-059", "islam_kids-qa-060", "islam_kids-qa-061"], "pts": [[265, 222], [265, 272], [215, 320], [315, 320]], "edges": [[0, 1], [1, 2], [1, 3]], "label": [265, 350]}, {"name": "Коран", "ids": ["islam_kids-qa-068", "islam_kids-qa-073", "islam_kids-qa-074", "islam_kids-qa-075"], "pts": [[35, 478], [75, 402], [118, 478], [158, 402]], "edges": [[0, 1], [1, 2], [2, 3]], "label": [97, 528]}, {"name": "Каждый день", "ids": ["islam_kids-qa-094", "islam_kids-qa-096", "islam_kids-qa-097", "islam_kids-qa-099", "islam_kids-qa-100"], "pts": [[265.0, 392.0], [320.2, 432.1], [299.1, 496.9], [230.9, 496.9], [209.8, 432.1]], "edges": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0]], "label": [265, 540]}];
 
 /* ---------- icons (no living beings) ---------- */
 var IC = {
@@ -306,7 +306,8 @@ var byId={}; QA.forEach(function(x){ byId[x.id]=x; });
 var POOL = QA.map(function(x){return x.id;});
 function themeOf(id){ for(var i=0;i<THEMES.length;i++){ if(THEMES[i].ids.indexOf(id)>=0) return THEMES[i]; } return null; }
 var AR=/[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]/;
-function shortA(x){ return x.a_short; }
+/* короткий ответ — только если он полный; иначе весь ответ книги */
+function shortA(x){ return x.a.length<=140 && !AR.test(x.a) ? x.a : x.a_short; }
 function sleepAnswer(x){ return (x.a.length<=140 && !AR.test(x.a)) ? x.a : x.a_short; }
 
 /* ---------- dates ---------- */
@@ -323,11 +324,9 @@ function wdOf(s){ var p=s.split("-"); return new Date(+p[0],+p[1]-1,+p[2]).getDa
 function rng(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; var t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
 var ORDER=(function(){ var a=POOL.slice(), r=rng(1447); for(var i=a.length-1;i>0;i--){ var j=Math.floor(r()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; })();
 function dayQuestion(ds){ return ORDER[dayNum(ds)%ORDER.length]; }
-function distractor(id, salt){
-  var t=themeOf(id), n=ORDER.length, start=(dayNum(today())*7+salt*13+ORDER.indexOf(id)*5)%n;
-  for(var k=0;k<n;k++){ var c=ORDER[(start+k)%n]; if(c!==id && themeOf(c)!==t && byId[c].a_short!==byId[id].a_short) return c; }
-  return ORDER[(ORDER.indexOf(id)+1)%n];
-}
+/* второе облако — только если есть ответ того же рода (названия сур); иначе ребёнок отвечает вслух и слушает ответ */
+var KIN=["073","074","075"].map(function(n){return "islam_kids-qa-"+n;});
+function distractor(id){ if(KIN.indexOf(id)<0) return null; var k=KIN.filter(function(c){return c!==id && byId[c];}); return k.length?k[dayNum(today())%k.length]:null; }
 
 /* ---------- state ---------- */
 var KEY="zvezdny-vecher-v1";
@@ -423,15 +422,15 @@ var qText=document.getElementById("qText"), cloudsEl=document.getElementById("cl
     qHint=document.getElementById("qHint"), qResult=document.getElementById("qResult"), qOrb=document.getElementById("qOrb");
 function startQuestion(withVoice){
   var x=byId[curId]; answered=false; selIdx=-1;
-  var other=byId[distractor(curId, ORDER.indexOf(curId))];
+  var oid=distractor(curId), other=oid?byId[oid]:null;
   var flip=(dayNum(today())+ORDER.indexOf(curId))%2===1;
-  curOpts=flip?[{id:other.id,t:shortA(other),ok:false},{id:x.id,t:shortA(x),ok:true}]:[{id:x.id,t:shortA(x),ok:true},{id:other.id,t:shortA(other),ok:false}];
+  curOpts=!other?[{id:x.id,t:shortA(x),ok:true,hide:true}]:flip?[{id:other.id,t:shortA(other),ok:false},{id:x.id,t:shortA(x),ok:true}]:[{id:x.id,t:shortA(x),ok:true},{id:other.id,t:shortA(other),ok:false}];
   qText.textContent=x.q;
   cloudsEl.innerHTML=curOpts.map(function(o,i){
-    return '<button class="cloud" data-i="'+i+'" aria-label="Вариант '+(i+1)+': '+esc(o.t)+'"><span class="ci">'+IC.speaker+'</span><span>'+esc(o.t)+'</span></button>';
+    return '<button class="cloud" data-i="'+i+'" aria-label="'+(o.hide?'Послушать ответ':'Вариант '+(i+1)+': '+esc(o.t))+'"><span class="ci">'+IC.speaker+'</span><span>'+(o.hide?'Послушать ответ':esc(o.t))+'</span></button>';
   }).join("");
   pickBtn.hidden=true; qResult.hidden=true;
-  qHint.textContent=S.learned[curId]?"Эта звезда уже горит — можно повторить":"Послушай оба облака и выбери ответ";
+  qHint.textContent=S.learned[curId]?"Эта звезда уже горит — можно повторить":(other?"Послушай оба облака и выбери ответ":"Ответь вслух, потом нажми на облако");
   if(withVoice){ cloudsEl.classList.add("wait"); playQuestion(); }
   else { cloudsEl.classList.remove("wait"); }
 }
@@ -454,6 +453,8 @@ cloudsEl.addEventListener("click", function(e){
   if(selIdx===i){ choose(i); return; }
   selIdx=i;
   [].forEach.call(cloudsEl.children,function(c,k){ c.classList.toggle("sel",k===i); });
+  if(curOpts[i].hide){ b.querySelector("span:last-child").textContent=curOpts[i].t; b.setAttribute("aria-label",curOpts[i].t); pickBtn.lastChild.textContent="Ответ совпал"; qHint.textContent="Повтори ответ вслух"; }
+  else pickBtn.lastChild.textContent="Это ответ";
   pickBtn.hidden=false;
   qOrb.classList.remove("talk");
   say(curOpts[i].t);
@@ -465,7 +466,7 @@ function choose(i){
     answered=true; pickBtn.hidden=true; b.classList.remove("sel"); b.classList.add("ok");
     [].forEach.call(cloudsEl.children,function(c,k){ if(k!==i) c.classList.add("off"); });
     learn(curId);
-    say("Верно! Звезда зажглась.");
+    say("Звезда зажглась!");
     qHint.textContent="";
     dropStar(b, function(){ qResult.hidden=false; });
   } else {
@@ -610,7 +611,7 @@ function renderParent(){
     '<div class="ph" style="margin-top:8px"><div><p class="lbl">Вопрос</p><p class="pq">'+esc(x.q)+'</p></div><button class="rb spk" data-sayid="q" aria-label="Послушать вопрос">'+IC.speaker+'</button></div>'+
     '<div class="sep"></div>'+
     '<div class="ph"><div><p class="lbl">Ответ полностью</p><p class="pa">'+arWrap(x.a)+'</p></div><button class="rb spk" data-sayid="a" aria-label="Послушать ответ">'+IC.speaker+'</button></div>'+
-    '<div class="pbtns"><button class="btn gold" id="pOk">'+IC.check+'Сказал верно</button><button class="btn" id="pLater">'+IC.moon+'Повторим завтра</button></div>'+
+    '<div class="pbtns"><button class="btn gold" id="pOk">'+IC.check+'Ответ верный</button><button class="btn" id="pLater">'+IC.moon+'Повторим завтра</button></div>'+
     (pMsg?'<p class="pmsg">'+esc(pMsg)+'</p>':'');
   pCard.setAttribute("data-id", id);
 }

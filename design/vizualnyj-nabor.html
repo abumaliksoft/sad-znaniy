@@ -451,7 +451,6 @@ function crescent(cx,cy,R,ix,iy,r){
    ========================================================= */
 var OCT=ptsD(regPoly(24,24,23.5,8,Math.PI/8)), OCT2=ptsD(regPoly(24,24,20.5,8,Math.PI/8));
 var petals=[0,60,120,180,240,300].map(function(a){return '<ellipse cx="24" cy="12.6" rx="4.4" ry="6.6" transform="rotate('+a+' 24 24)"/>';}).join('');
-var beads=(function(){var s='';for(var i=0;i<15;i++){var t=(115+i*(310/14))*Math.PI/180;s+='<circle cx="'+R1(24+14*Math.cos(t))+'" cy="'+R1(21+13*Math.sin(t))+'" r="2.3"/>';}return s;})();
 var ICONS=[
   {id:'allah',name:'Аллах / Господь',body:['<circle cx="24" cy="24" r="20"/>'],text:'الله',fs:17,ty:30},
   {id:'prophet',name:'Пророк ﷺ',body:['<circle cx="24" cy="24" r="20"/>'],text:'محمد <tspan font-size="10">ﷺ</tspan>',fs:13,ty:28},
@@ -463,7 +462,7 @@ var ICONS=[
   {id:'wudu',name:'Омовение',body:['<path d="M24 5C24 5 11 19.5 11 29C11 36.2 16.8 42 24 42C31.2 42 37 36.2 37 29C37 19.5 24 5 24 5Z"/>'],det:['<path d="M17.5 30C17.5 34 20 36.5 23.5 37"/>']},
   {id:'zakat',name:'Закят',body:['<rect x="6" y="35" width="23" height="6" rx="3"/>','<rect x="9" y="28" width="23" height="6" rx="3"/>','<rect x="6" y="21" width="23" height="6" rx="3"/>','<circle cx="35" cy="14" r="8"/>'],det:['<circle cx="35" cy="14" r="4"/>']},
   {id:'sawm',name:'Пост',body:['<path d="'+crescent(21,24,15,28,19,12.5)+'"/>','<ellipse cx="37" cy="35" rx="4" ry="6.2" transform="rotate(28 37 35)"/>'],det:['<path d="M35.2 31C36.5 33.5 37 36 36.6 39"/>'],mdots:['<path d="'+ptsD(starPts(38,10,3.6,1.5,4,-Math.PI/2))+'"/>']},
-  {id:'dua',name:'Дуа и поминание',lines:['<ellipse cx="24" cy="21" rx="14" ry="13"/>','<path d="M24 37.5L20.5 45.5M24 37.5V46M24 37.5L27.5 45.5"/>'],mdots:[beads,'<circle cx="24" cy="35.5" r="3.2"/>']},
+  {id:'dua',name:'Дуа и поминание',body:['<path d="M15 17H33L36 24V36L33 41H15L12 36V24Z"/>','<path d="M17 15.5C17 11 20.5 9 24 7C27.5 9 31 11 31 15.5Z"/>'],det:['<path d="M24 22C27 26 28 28.5 28 31A4 4 0 0 1 20 31C20 28.5 21 26 24 22Z"/>'],lines:['<path d="M24 7V3.5M16 44H32"/>']},
   {id:'birr',name:'Благочестие к людям',body:['<path d="M4.5 26L14 18 23.5 26V41H4.5Z"/>','<path d="M25 21L34 12.5 43 21V41H25Z"/>'],det:['<path d="M11.5 41V34H16.5V41"/>','<path d="M34 35C29.5 32 29.5 27.5 31.8 27.1C33 26.9 34 27.8 34 29C34 27.8 35 26.9 36.2 27.1C38.5 27.5 38.5 32 34 35Z"/>'],lines:['<path d="M2.5 43.5H45.5"/>']}
 ];
 function iconSVG(ic,style,size){

@@ -277,7 +277,7 @@ const DUAS = [
 {"id": "dua-strah-01", "occasion": "strah", "occasion_title": "При страхе, опасности", "kind": "dua", "text_ar": "حَسْبُنَا اللّهُ وَنِعْمَ الْوَكِيلُ", "translit": "Хасбуна-Ллаху уа ни’маль-Уакиль", "text_ru": "Достаточно нам Аллаха, прекрасный Он Покровитель!", "context_ru": "такие слова произнес Ибрахим, мир ему, когда его бросили в огонь", "ref": "Али Имран 3: 173; аль-Бухари 4563", "book": "toislam.ws, рубрика «Азкары и дуа»: «Деяния, оберегающие раба Аллаха (статья)» (https://toislam.ws/athkar_ua_dua/190-deyaniya)"},
 {"id": "dua-son-03", "occasion": "son", "occasion_title": "Перед сном", "kind": "surah", "text_ar": "", "translit": "", "text_ru": "", "context_ru": "Чтение аята “аль-Курсий” перед сном", "ref": "аль-Бухари 2311", "book": "toislam.ws, рубрика «Азкары и дуа»: «Деяния, оберегающие раба Аллаха (статья)» (https://toislam.ws/athkar_ua_dua/190-deyaniya)"},
 {"id": "dua-vozvrashchenie_iz_poezdki-01", "occasion": "vozvrashchenie_iz_poezdki", "occasion_title": "Возвращаясь из поездки", "kind": "dua", "text_ar": "", "translit": "Айибуна, тааибуна, 'абидуна ли-Раббина хамидун!", "text_ru": "Мы возвращаемся, каемся, поклоняемся и воздаём хвалу Господу нашему!", "context_ru": "При возвращении обратно следует произнести те же самые слова, добавив к ним следующее", "ref": "", "book": "№408 «Мольбы из Корана и Сунны» (по сборнику шейха Абдуль-Мухсина; PDF), разд. 1"}
-];
+].filter(function(d){ return d.translit || d.text_ru; });
 
 const BY_ID = {};
 DUAS.forEach(function(d){ BY_ID[d.id] = d; });
@@ -327,7 +327,7 @@ const ICON = {
 
 /* ---------- моменты дня ---------- */
 const DAY = [
-  {key:'wake',    phase:'dawn',    title:'Проснулся',            icon:'sunrise',  occ:['probuzhdenie']},
+  {key:'wake',    phase:'dawn',    title:'После пробуждения',            icon:'sunrise',  occ:['probuzhdenie']},
   {key:'morning', phase:'dawn',    title:'Утренние поминания',   icon:'sun',      occ:['utro','utro_vecher'], link:'m'},
   {key:'toilet',  phase:'morning', title:'Туалет',               icon:'door',     occ:['tualet_vhod']},
   {key:'wudu',    phase:'morning', title:'Омовение',             icon:'drop',     occ:['pered_omoveniem','posle_omoveniya']},
@@ -502,7 +502,7 @@ function renderDua(id){
   h += '<div class="actions">';
   if (d.text_ru) h += '<button class="btn primary" type="button" id="sayRu">' + ICON.speaker + 'Послушать перевод</button>';
   if (partsFrom) h += '<button class="btn" type="button" id="partsBtn">' + ICON.parts + 'Повторяю по частям</button>';
-  h += '<button class="btn' + (on ? ' on' : '') + '" type="button" id="learnBtn" aria-pressed="' + on + '">' + ICON.check + '<span>' + (on ? 'Выучил' : 'Я выучил') + '</span></button></div>';
+  h += '<button class="btn' + (on ? ' on' : '') + '" type="button" id="learnBtn" aria-pressed="' + on + '">' + ICON.check + '<span>' + (on ? 'Знаю' : 'Уже знаю') + '</span></button></div>';
   h += '<p class="src">' + srcLine(d) + '</p></article>';
   if (sibs.length) h += '<section class="sib"><h3>Ещё в этот момент</h3><ul class="m-list">' + sibs.map(duaRow).join('') + '</ul></section>';
   h += '</div>';
@@ -515,7 +515,7 @@ function renderDua(id){
     toggleLearned(d.id);
     var now = learned.has(d.id);
     this.classList.toggle('on', now); this.setAttribute('aria-pressed', String(now));
-    this.querySelector('span').textContent = now ? 'Выучил' : 'Я выучил';
+    this.querySelector('span').textContent = now ? 'Знаю' : 'Уже знаю';
   };
   if ((el = document.getElementById('partsBtn'))) el.onclick = function(){ startParts(d, partsFrom); };
 }
@@ -586,81 +586,43 @@ function renderAE(part){
 /* ---------- игры: меню ---------- */
 function renderGames(){
   main.innerHTML = '<div class="screen-title pad"><h1>Игры</h1><p class="small" style="margin:0 0 14px">Ошибаться можно — пробуй ещё.</p></div><div class="pad">' +
-    gTile('#say', 'ask', 'Что сказать?', 'Ситуация — выбери нужное дуа') +
+    gTile('#say', 'ask', 'Что сказать?', 'Вспомни дуа к ситуации и скажи вслух') +
     gTile('#build', 'blocks', 'Собери дуа', 'Сложи части по порядку') +
-    gTile('#routine', 'order', 'Мой распорядок', 'Расставь день и подбери дуа') +
-    gTile('#learned', 'medal', 'Я выучил', 'Отметь, что уже знаешь') + '</div>';
+    gTile('#routine', 'order', 'Мой распорядок', 'Расставь день и вспомни дуа') +
+    gTile('#learned', 'medal', 'Уже знаю', 'Отметь, что уже знаешь') + '</div>';
 }
 function gTile(href, icon, t, s){ return '<a class="g-tile" href="' + href + '"><span class="m-ico">' + ICON[icon] + '</span><span><b>' + esc(t) + '</b><span>' + esc(s) + '</span></span></a>'; }
 
 /* ---------- «Что сказать?» ---------- */
-const NEVER_WRONG = ['zikr','blagodarnost','eda_posle','chihanie'];   /* общие слова — не делаем их «неверными» */
-const FAMILY = {utro:'uv', vecher:'uv', utro_vecher:'uv', probuzhdenie:'uv', son:'uv', pechal:'hard', beda:'hard', strah:'hard', bol:'hard',
-  vhod_v_dom:'home', privetstvie:'home', posle_omoveniya:'shah', posle_sobraniya:'shah'};
-function fam(oc){ return FAMILY[oc] || oc; }
-function distractors(d, n){
-  var f = fam(d.occasion);
-  var own = DUAS.filter(function(x){ return fam(x.occasion) === f && x.text_ru; }).map(function(x){ return norm(x.text_ru); });
-  var cand = shuffle(DUAS.filter(function(x){ return x.text_ru && x.text_ru.length <= 130 && fam(x.occasion) !== f && NEVER_WRONG.indexOf(x.occasion) < 0; }));
-  var out = [], used = own.slice();
-  for (var i = 0; i < cand.length && out.length < n; i++){
-    var t = norm(cand[i].text_ru);
-    if (used.some(function(u){ return u === t || u.indexOf(t) >= 0 || t.indexOf(u) >= 0; })) continue;
-    used.push(t); out.push(cand[i]);
-  }
-  return out;
-}
+/* Неверных вариантов нет: зикр и общие мольбы уместны всегда, поэтому ребёнок вспоминает сам и сверяется с книгой */
 const SAY_POOL = DUAS.filter(function(d){ return d.text_ru && d.text_ru.length <= 130 && d.occasion !== 'zikr' && d.occasion_title.indexOf('продолжение') < 0; });
 var say = null;
 function newSayRound(){
   var seen = {}, qs = [];
   shuffle(SAY_POOL).forEach(function(d){ if (!seen[d.occasion_title] && qs.length < 6){ seen[d.occasion_title] = 1; qs.push(d); } });
-  say = {qs:qs, i:0, first:0, tried:false, answered:false, opts:null};
+  say = {qs:qs, i:0, open:false};
 }
 function renderSay(){
   if (!say) newSayRound();
   if (say.i >= say.qs.length){
     main.innerHTML = topBar('Что сказать?', '#games') + '<div class="pad"><div class="card done-box">' + ICON.star.replace('class="i"', 'class="i big"') +
-      '<h2>Готово!</h2><p>Ты прошёл ' + say.qs.length + ' ситуаций. С первого раза: ' + say.first + '.</p><div class="row2"><button class="btn primary" type="button" id="again">Ещё раз</button><a class="btn" href="#games">К играм</a></div></div></div>';
+      '<h2>Готово!</h2><p>Пройдено ситуаций: ' + say.qs.length + '.</p><div class="row2"><button class="btn primary" type="button" id="again">Ещё раз</button><a class="btn" href="#games">К играм</a></div></div></div>';
     document.getElementById('again').onclick = function(){ newSayRound(); renderSay(); };
     return;
   }
   var d = say.qs[say.i], g = groupOf(d);
-  if (!say.opts) say.opts = shuffle([d].concat(distractors(d, 2)));
   var h = topBar('Что сказать?', '#games') + '<div class="pad"><div class="steps">Ситуация ' + (say.i + 1) + ' из ' + say.qs.length + '</div>' +
-    '<div class="q-card"><span class="m-ico">' + ICON[g.icon] + '</span><div class="q-body"><div class="q-lbl">Ситуация</div><h2>' + esc(d.occasion_title) + '</h2></div><button class="ib" type="button" id="sayQ" aria-label="Послушать ситуацию">' + ICON.speaker + '</button></div>' +
-    '<div class="ask"><span>Что сказать?</span><button class="btn ghost" type="button" id="sayOpts" style="min-height:44px;padding:6px 12px;font-size:15px">' + ICON.speaker + 'Варианты</button></div><div id="opts">';
-  say.opts.forEach(function(o, k){ h += '<button class="opt" type="button" data-k="' + k + '">' + esc(o.text_ru) + '</button>'; });
-  h += '</div><div class="fb" id="fb" aria-live="polite"></div><div class="row2" id="after" hidden><a class="btn" href="#dua/' + d.id + '">Карточка</a><button class="btn primary" type="button" id="nextQ">Дальше</button></div></div>';
+    '<div class="q-card"><span class="m-ico">' + ICON[g.icon] + '</span><div class="q-body"><div class="q-lbl">Ситуация</div><h2>' + esc(d.occasion_title) + '</h2></div><button class="ib" type="button" id="sayQ" aria-label="Послушать ситуацию">' + ICON.speaker + '</button></div>' + revealHTML(d, say.open);
+  h += say.open ? '<div class="row2"><a class="btn" href="#dua/' + d.id + '">Карточка</a><button class="btn primary" type="button" id="nextQ">Дальше</button></div></div>' : '</div>';
   main.innerHTML = h;
-  say.tried = false; say.answered = false;
   document.getElementById('sayQ').onclick = function(){ speak(d.occasion_title + '. Что сказать?'); };
-  document.getElementById('sayOpts').onclick = function(){
-    var nm = ['Первый', 'Второй', 'Третий'];
-    speak(say.opts.map(function(o, k){ return nm[k] + ': ' + o.text_ru; }).join('. '));
-  };
-  main.querySelectorAll('.opt').forEach(function(b){
-    b.onclick = function(){
-      if (say.answered) return;
-      var o = say.opts[+b.getAttribute('data-k')];
-      var fb = document.getElementById('fb');
-      if (o.id === d.id){
-        say.answered = true; if (!say.tried) say.first++;
-        b.classList.add('right');
-        fb.innerHTML = 'Верно!' + (d.translit ? '<span class="tr2">' + esc(d.translit) + '</span>' : '');
-        document.getElementById('after').hidden = false;
-        document.getElementById('nextQ').focus();
-      } else {
-        say.tried = true;
-        if (!b.classList.contains('miss')){
-          b.classList.add('miss');
-          b.insertAdjacentHTML('beforeend', '<span class="why">Это говорят: ' + esc(o.occasion_title) + '</span>');
-        }
-        fb.textContent = 'Почти. Попробуй другой вариант.';
-      }
-    };
-  });
-  document.getElementById('nextQ').onclick = function(){ say.i++; say.opts = null; renderSay(); window.scrollTo(0, 0); };
+  if (say.open) document.getElementById('nextQ').onclick = function(){ say.i++; say.open = false; renderSay(); window.scrollTo(0, 0); };
+  else document.getElementById('openD').onclick = function(){ say.open = true; renderSay(); document.getElementById('nextQ').focus(); };
+}
+function revealHTML(d, open){
+  if (!open) return '<p class="small" style="text-align:center;margin:18px 0 12px">Вспомни и скажи вслух, потом открой.</p><button class="btn primary wide" type="button" id="openD">Открыть дуа</button>';
+  return '<div class="card">' + (d.text_ar ? '<p class="ar" dir="rtl" lang="ar" style="font-size:24px;margin-top:0">' + esc(d.text_ar) + '</p>' : '') +
+    (d.translit ? '<p><b>' + esc(d.translit) + '</b></p>' : '') + (d.text_ru ? '<p>' + esc(d.text_ru) + '</p>' : '') + '</div>';
 }
 
 /* ---------- «Собери дуа» ---------- */
@@ -674,11 +636,13 @@ function pieces(s){
   }
   return (p.length >= 3 && p.length <= 6) ? p : null;
 }
+/* не режем аяты и слова с отрицанием: половина фразы «нет божества, кроме…» на экране недопустима */
+const NO_CUT = /(^|[\s«"(])(не|нет|никто|никого|ничто|ля)(?=[\s,.!»")-])|скажи:/i;
 function buildPool(mode){
   var seen = {}, out = [];
   DUAS.forEach(function(d){
     var s = mode === 'tr' ? d.translit : d.text_ru;
-    if (!s || seen[s] || !pieces(s)) return;
+    if (!s || seen[s] || !pieces(s) || NO_CUT.test(d.text_ru + ' ' + d.translit) || d.kind === 'surah') return;
     seen[s] = 1; out.push(d);
   });
   return out;
@@ -736,7 +700,7 @@ function renderBuild(){
 const ROUTINE = ['wake','eat1','eat2','out','home','sleep'];
 const SLOT_COLORS = ['#E9A27A','#E7B35E','#8BB8A0','#7FA8C9','#9A86C2','#4A4E8C'];
 var rt = null;
-function newRoutine(){ rt = {pool:shuffle(ROUTINE), slots:[], step:1, bad:[], msg:'', pick:0, picks:{}, opts:{}}; }
+function newRoutine(){ rt = {pool:shuffle(ROUTINE), slots:[], step:1, bad:[], msg:'', pick:0, picks:{}}; }
 function routineCheck(){
   var s = rt.slots, bad = [], msg = '';
   var pos = function(k){ return s.indexOf(k); };
@@ -748,15 +712,6 @@ function routineCheck(){
   return !bad.length;
 }
 function rtDua(key){ return duasOf(GROUP_BY_KEY[key])[0]; }
-function rtOptions(key){
-  if (rt.opts[key]) return rt.opts[key];
-  var right = rtDua(key), used = [norm(right.text_ru)], out = [right];
-  shuffle(ROUTINE.filter(function(k){ return k !== key; })).forEach(function(k){
-    var x = rtDua(k), t = norm(x.text_ru);
-    if (out.length < 3 && used.indexOf(t) < 0){ used.push(t); out.push(x); }
-  });
-  return (rt.opts[key] = shuffle(out));
-}
 function renderRoutine(){
   if (!rt) newRoutine();
   var h = topBar('Мой распорядок', '#games') + '<div class="pad">';
@@ -772,14 +727,9 @@ function renderRoutine(){
     h += '</div><div class="fb" aria-live="polite">' + esc(rt.msg) + '</div>';
     if (rt.slots.length === ROUTINE.length) h += '<button class="btn primary wide" type="button" id="rtCheck">Готово — дальше</button>';
   } else if (rt.step === 2){
-    var key = rt.slots[rt.pick], g2 = GROUP_BY_KEY[key], right = rtDua(key), opts = rtOptions(key), chosen = rt.picks[key];
+    var key = rt.slots[rt.pick], g2 = GROUP_BY_KEY[key], right = rtDua(key), chosen = rt.picks[key];
     h += '<div class="steps">Шаг 2 из 2 — дуа для момента ' + (rt.pick + 1) + ' из ' + ROUTINE.length + '</div>' +
-      '<div class="q-card"><span class="m-ico">' + ICON[g2.icon] + '</span><div class="q-body"><div class="q-lbl">' + (rt.pick + 1) + '. ' + esc(g2.title) + '</div><h2>Что скажешь?</h2></div><button class="ib" type="button" id="rtSay" aria-label="Послушать варианты">' + ICON.speaker + '</button></div><div>';
-    opts.forEach(function(o, j){
-      var cls = chosen ? (o.id === right.id ? ' right' : (rt.miss && rt.miss[o.id] ? ' miss' : '')) : (rt.miss && rt.miss[o.id] ? ' miss' : '');
-      h += '<button class="opt' + cls + '" type="button" data-j="' + j + '">' + esc(o.translit) + '<span class="why">' + esc(o.text_ru) + '</span>' + (rt.miss && rt.miss[o.id] && o.id !== right.id ? '<span class="why">Это говорят: ' + esc(o.occasion_title) + '</span>' : '') + '</button>';
-    });
-    h += '</div><div class="fb" aria-live="polite">' + (chosen ? 'Верно!' : (rt.miss && Object.keys(rt.miss).length ? 'Почти. Попробуй другой вариант.' : '')) + '</div>' +
+      '<div class="q-card"><span class="m-ico">' + ICON[g2.icon] + '</span><div class="q-body"><div class="q-lbl">' + (rt.pick + 1) + '. ' + esc(g2.title) + '</div><h2>Что скажешь?</h2></div></div>' + revealHTML(right, chosen) +
       (chosen ? '<button class="btn primary wide" type="button" id="rtNext">' + (rt.pick + 1 < ROUTINE.length ? 'Следующий момент' : 'Мой день готов') + '</button>' : '');
   } else {
     h += '<div class="card"><h2>Мой день</h2><p class="small">Вот что ты говоришь в эти моменты.</p>';
@@ -796,31 +746,22 @@ function renderRoutine(){
     main.querySelectorAll('.mchip').forEach(function(b){ b.onclick = function(){ rt.slots.push(b.getAttribute('data-k')); rt.bad = []; rt.msg = ''; renderRoutine(); var f = main.querySelector('.mchip') || document.getElementById('rtCheck'); if (f) f.focus(); }; });
     main.querySelectorAll('.slot.full').forEach(function(b){ b.onclick = function(){ rt.slots.splice(+b.getAttribute('data-i'), 1); rt.bad = []; rt.msg = ''; renderRoutine(); }; });
     var c = document.getElementById('rtCheck');
-    if (c) c.onclick = function(){ if (routineCheck()){ rt.step = 2; rt.pick = 0; rt.miss = {}; } renderRoutine(); window.scrollTo(0, 0); };
+    if (c) c.onclick = function(){ if (routineCheck()){ rt.step = 2; rt.pick = 0; } renderRoutine(); window.scrollTo(0, 0); };
   } else if (rt.step === 2){
-    var key2 = rt.slots[rt.pick], right2 = rtDua(key2), opts2 = rtOptions(key2);
-    document.getElementById('rtSay').onclick = function(){ var nm = ['Первый','Второй','Третий']; speak(GROUP_BY_KEY[key2].title + '. ' + opts2.map(function(o, j){ return nm[j] + ': ' + o.text_ru; }).join('. ')); };
-    main.querySelectorAll('.opt').forEach(function(b){
-      b.onclick = function(){
-        if (rt.picks[key2]) return;
-        var o = opts2[+b.getAttribute('data-j')];
-        if (o.id === right2.id) rt.picks[key2] = o.id; else rt.miss[o.id] = 1;
-        renderRoutine();
-        var n = document.getElementById('rtNext'); if (n) n.focus();
-      };
-    });
+    var od = document.getElementById('openD');
+    if (od) od.onclick = function(){ rt.picks[rt.slots[rt.pick]] = 1; renderRoutine(); document.getElementById('rtNext').focus(); };
     var nx = document.getElementById('rtNext');
-    if (nx) nx.onclick = function(){ rt.miss = {}; if (rt.pick + 1 < ROUTINE.length) rt.pick++; else rt.step = 3; renderRoutine(); window.scrollTo(0, 0); };
+    if (nx) nx.onclick = function(){ if (rt.pick + 1 < ROUTINE.length) rt.pick++; else rt.step = 3; renderRoutine(); window.scrollTo(0, 0); };
   } else {
     document.getElementById('rtAgain').onclick = function(){ newRoutine(); renderRoutine(); };
   }
 }
 
-/* ---------- «Я выучил» ---------- */
+/* ---------- «Уже знаю» ---------- */
 var openLg = {};
 function renderLearned(){
   var total = DUAS.length, n = learned.size;
-  var h = topBar('Я выучил', '#games') + '<div class="pad"><div class="card"><div class="prog" style="margin:0"><span>Выучено ' + n + ' из ' + total + '</span><span class="bar" aria-hidden="true"><i style="width:' + Math.round(n / total * 100) + '%"></i></span></div>' +
+  var h = topBar('Уже знаю', '#games') + '<div class="pad"><div class="card"><div class="prog" style="margin:0"><span>Выучено ' + n + ' из ' + total + '</span><span class="bar" aria-hidden="true"><i style="width:' + Math.round(n / total * 100) + '%"></i></span></div>' +
     '<p class="small" style="margin:8px 0 0">Отмечай, что знаешь наизусть. Без спешки — по одному.</p></div>';
   ALL_GROUPS.forEach(function(g){
     var ds = duasOf(g), k = learnedIn(ds);
@@ -856,7 +797,7 @@ function wireReset(btnId, msgId, after){
 function renderAbout(){
   var withAr = DUAS.filter(function(d){ return d.text_ar; }).length;
   main.innerHTML = '<div class="screen-title pad"><h1>Что здесь показано</h1></div><div class="pad"><div class="card about">' +
-    '<p><b>Концепция:</b> дуа, привязанные к моментам дня — лента от пробуждения до сна, у каждого момента свои слова. Игры: «Что сказать?», «Собери дуа», «Мой распорядок», «Я выучил»; раздел «Утро и вечер» с отметками на сегодня.</p>' +
+    '<p><b>Концепция:</b> дуа, привязанные к моментам дня — лента от пробуждения до сна, у каждого момента свои слова. Игры: «Что сказать?», «Собери дуа», «Мой распорядок», «Уже знаю»; раздел «Утро и вечер» с отметками на сегодня.</p>' +
     '<h3>Откуда дуа</h3><ul>' +
     '<li>Книга приложения «Детям об Исламе» (Салим ат-Тавиль) и «Молитва и омовение».</li>' +
     '<li>Книги @sfkitab: №93 «Утренние и вечерние поминания Аллаха», №408 «Мольбы из Корана и Сунны», №569 «Избранные мольбы Пророка Мухаммада ﷺ».</li>' +
@@ -864,7 +805,7 @@ function renderAbout(){
     '<p>Здесь только записи, отмеченные как подходящие детям: ' + DUAS.length + '. Тексты взяты дословно; под каждым дуа — источник.</p>' +
     '<h3>Чего не нашлось в источниках</h3><ul><li>дуа при дожде, ветре и громе;</li><li>дуа при выходе из туалета;</li><li>дуа при надевании одежды — есть только «Бисми-Ллях» перед снятием.</li></ul>' +
     '<h3>Арабский текст</h3><p>Показан у ' + withAr + ' из ' + DUAS.length + '. У остальных в источнике его нет или он испорчен — там только транскрипция и перевод. Арабский из «Детям об Исламе» напечатан без огласовок.</p>' +
-    '<h3>Голос</h3><p>Кнопка с динамиком читает русским голосом перевод и подсказки. Арабский и транскрипцию голос не читает — для них нужна запись чтеца.</p>' +
+    '<h3>Почему нет вариантов ответа</h3><p>Поминание Аллаха уместно всегда, поэтому называть чужое дуа ошибкой нельзя. Ребёнок вспоминает сам и сверяется с книгой. Слова с отрицанием и аяты в «Собери дуа» не режем.</p><h3>Голос</h3><p>Кнопка с динамиком читает русским голосом перевод и подсказки. Арабский и транскрипцию голос не читает — для них нужна запись чтеца.</p>' +
     '<p><b>Все тексты перед выпуском проверит владелец.</b></p></div>' +
     '<button class="btn wide" type="button" id="resetA">Сбросить прототип</button><p class="small" id="resetMsgA" aria-live="polite" style="text-align:center;margin-top:6px"></p></div>';
   wireReset('resetA', 'resetMsgA', function(){});
